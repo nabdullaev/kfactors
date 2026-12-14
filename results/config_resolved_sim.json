@@ -64,10 +64,15 @@
           "rebalance": 1,
           "cost_bps": 0.0,
           "min_assets": 100,
-          "start": "1992-01-01"
+          "start": "1992-01-01",
+          "kmax": 40
         },
         "rolling": {
-          "step": 12
+          "step": 12,
+          "kmax": 40
+        },
+        "report": {
+          "kmax": 40
         },
         "experiments": [
           {
@@ -83,6 +88,25 @@
             "k_grid": "1..40",
             "walkforward": {
               "window": 120
+            }
+          },
+          {
+            "name": "tangency_w240_cost10",
+            "strategy": "kfactors.strategies.sdf:TangencyPCA",
+            "metric": "sharpe_net",
+            "k_grid": "1..40",
+            "walkforward": {
+              "cost_bps": 10.0
+            }
+          },
+          {
+            "name": "tangency_w120_cost10",
+            "strategy": "kfactors.strategies.sdf:TangencyPCA",
+            "metric": "sharpe_net",
+            "k_grid": "1..40",
+            "walkforward": {
+              "window": 120,
+              "cost_bps": 10.0
             }
           }
         ]

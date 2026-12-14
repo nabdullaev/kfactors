@@ -1,0 +1,8 @@
+results,panel,experiment,use,metric,oracle_k,oracle_set,recommended,rec_k_median,rec_in_set,rec_regret,best_rule,best_regret,kaiser_k_median,kaiser_in_set,kaiser_regret,variance_share_k_median,variance_share_in_set,variance_share_regret
+results,binance_top100,statarb_w60,trading,sharpe_net,0,0,onatski,1.0,False,0.8351764545450482,onatski,0.8351764545450482,15.0,False,1.8519237267764492,20.0,False,1.5265389845759816
+results,binance_top100,statarb_w90,trading,sharpe_net,0,0,onatski,1.0,False,1.1554747907260783,mp,1.0529967205820532,14.0,False,2.0906371584916537,20.0,False,1.60657808096052
+results,french_100_daily,minvar_w126,risk,neg_vol,7,7 8 9 11,onatski,3.0,False,0.004603517850467101,gavish_donoho,-4.26082778451492e-05,6.0,False,0.002660995977544031,20.0,False,0.00889734849155939
+results,jkp_usa_monthly,tangency_w120,pricing,sharpe_net,33,18 19 26 32 33 36 40,onatski,2.0,False,1.6274461220777923,gavish_donoho,0.053004603588574284,18.0,True,0.1846315931207445,18.0,True,0.18559530583404782
+results,jkp_usa_monthly,tangency_w120_cost10,pricing,sharpe_net,18,13 14 15 17 18 19 26 32 33 36,onatski,2.0,False,1.406708751028091,kaiser,0.07037582868081294,18.0,True,0.07037582868081294,18.0,True,0.07723278414626455
+results,jkp_usa_monthly,tangency_w240,pricing,sharpe_net,38,23 27 29 30 31 36 38 40,onatski,2.0,False,1.7649922473562385,gavish_donoho,0.038334454544521224,18.0,False,0.2669955849116208,18.0,False,0.2689773980594492
+results,jkp_usa_monthly,tangency_w240_cost10,pricing,sharpe_net,38,17 23 28 29 30 31 36 38 40,onatski,2.0,False,1.6399672198295199,gavish_donoho,0.04927270831652919,18.0,False,0.21064963753273247,18.0,False,0.23126478876700074

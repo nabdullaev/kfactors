@@ -13,3 +13,4 @@ build/
 dist/
 site/
 results/examples/
+results/statarb_sensitivity/cache/

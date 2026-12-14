@@ -54,7 +54,19 @@
   "mean_block": null,
   "seed": 0,
   "fingerprint": "af0dabbb46884f18f0e2",
-  "status": "skipped",
-  "message": "strategy kfactors.strategies.statarb:ResidualReversion is not implemented yet (NotImplementedError: Card B: ResidualReversion.weights is not implemented yet (see docs/tasks/card_B_statarb.md)); experiment skipped",
-  "seconds": 0.044
+  "status": "ok",
+  "message": "",
+  "cached": false,
+  "seconds": 33.819,
+  "oracle_k": 0,
+  "oracle_set": [
+    0
+  ],
+  "metric_name": "sharpe_net",
+  "n_common": 1459,
+  "common_start": "2022-01-03T00:00:00",
+  "common_end": "2025-12-31T00:00:00",
+  "periods_per_year": 365,
+  "strategy_name": "residual_reversion",
+  "warnings": {}
 }

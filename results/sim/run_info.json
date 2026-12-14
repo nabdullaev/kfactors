@@ -27,15 +27,15 @@
   "n_rows": 37740,
   "n_failed": 0,
   "kfactors_version": "0.1.0a1",
-  "seconds": 305.516,
+  "seconds": 276.896,
   "steps": [
     {
       "step": "sim: 111 designs",
-      "seconds": 303.5404
+      "seconds": 274.9905
     },
     {
       "step": "sim: heatmaps",
-      "seconds": 0.8511
+      "seconds": 0.814
     }
   ]
 }

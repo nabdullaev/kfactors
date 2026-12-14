@@ -94,11 +94,61 @@ Pooled over all designs and replications (rank by MAE, then exact %).
 
 ## Real data: what does the choice of k cost?
 
-Oracle k = best fixed k in hindsight; oracle set = smallest set of k covering the bootstrap argmax draws at the configured level. A rule is *in set* when its median k lies in the oracle set; regret = metric(oracle k) - metric(rule).
+Oracle k = best fixed k in hindsight; oracle set = smallest set of k covering the bootstrap argmax draws at the configured level. A rule is *in set* when its median k lies in the oracle set; dist to oracle = |median k - oracle k|; regret = metric(oracle k) - metric(rule).
 
 ### All experiments
 
-| rank | rule | experiments | in set % | mean |k - oracle| | mean regret |
+Pooled over every successful experiment (rank by in set %, then mean dist to oracle). Regret is not pooled: it is in the units of each experiment's metric, so it is averaged only within one use (strategy and metric) in the tables below.
+
+| rank | rule | experiments | in set % | mean dist to oracle |
+|---|---|---|---|---|
+| 1 | bai_ng | 7 | 43 | 3.86 |
+| 2 | gavish_donoho | 7 | 29 | 4.71 |
+| 3 | kaiser | 7 | 29 | 12.14 |
+| 4 | variance_share | 7 | 29 | 15.43 |
+| 5 | mp_market | 7 | 0 | 14.57 |
+| 6 | parallel | 7 | 0 | 14.86 |
+| 7 | mp | 7 | 0 | 15.43 |
+| 8 | onatski | 7 | 0 | 17.86 |
+| 9 | ahn_horenstein | 7 | 0 | 18.71 |
+
+### By use: `kfactors.strategies.statarb:ResidualReversion`, metric `sharpe_net` (binance_top100)
+
+Experiments: binance_top100/statarb_w60, binance_top100/statarb_w90. Mean regret is in the units of `sharpe_net`; rank by in set %, then mean dist to oracle, then mean regret.
+
+| rank | rule | experiments | in set % | mean dist to oracle | mean regret |
+|---|---|---|---|---|---|
+| 1 | mp | 2 | 0 | 1.00 | 0.971 |
+| 2 | onatski | 2 | 0 | 1.00 | 0.995 |
+| 3 | parallel | 2 | 0 | 1.00 | 1.018 |
+| 4 | bai_ng | 2 | 0 | 1.00 | 1.084 |
+| 5 | ahn_horenstein | 2 | 0 | 1.00 | 1.194 |
+| 6 | mp_market | 2 | 0 | 5.50 | 1.665 |
+| 7 | gavish_donoho | 2 | 0 | 6.00 | 1.779 |
+| 8 | kaiser | 2 | 0 | 14.50 | 1.971 |
+| 9 | variance_share | 2 | 0 | 20.00 | 1.567 |
+
+### By use: `kfactors.strategies.minvar:MinVariance`, metric `neg_vol` (french_100_daily)
+
+Experiments: french_100_daily/minvar_w126. Mean regret is in the units of `neg_vol`; rank by in set %, then mean dist to oracle, then mean regret.
+
+| rank | rule | experiments | in set % | mean dist to oracle | mean regret |
+|---|---|---|---|---|---|
+| 1 | kaiser | 1 | 0 | 1.00 | 0.003 |
+| 2 | gavish_donoho | 1 | 0 | 2.00 | -0.000 |
+| 3 | mp_market | 1 | 0 | 2.00 | 0.001 |
+| 4 | bai_ng | 1 | 0 | 4.00 | 0.003 |
+| 5 | onatski | 1 | 0 | 4.00 | 0.005 |
+| 6 | parallel | 1 | 0 | 5.00 | 0.018 |
+| 7 | mp | 1 | 0 | 5.00 | 0.019 |
+| 8 | ahn_horenstein | 1 | 0 | 6.00 | 0.028 |
+| 9 | variance_share | 1 | 0 | 13.00 | 0.009 |
+
+### By use: `kfactors.strategies.sdf:TangencyPCA`, metric `sharpe_net` (jkp_usa_monthly)
+
+Experiments: jkp_usa_monthly/tangency_w120, jkp_usa_monthly/tangency_w120_cost10, jkp_usa_monthly/tangency_w240, jkp_usa_monthly/tangency_w240_cost10. Mean regret is in the units of `sharpe_net`; rank by in set %, then mean dist to oracle, then mean regret.
+
+| rank | rule | experiments | in set % | mean dist to oracle | mean regret |
 |---|---|---|---|---|---|
 | 1 | bai_ng | 4 | 75 | 5.25 | 0.179 |
 | 2 | gavish_donoho | 4 | 50 | 4.75 | 0.059 |
@@ -112,15 +162,51 @@ Oracle k = best fixed k in hindsight; oracle set = smallest set of k covering th
 
 ### binance_top100 / statarb_w60
 
-**skipped** (kfactors.strategies.statarb:ResidualReversion): strategy kfactors.strategies.statarb:ResidualReversion is not implemented yet (NotImplementedError: Card B: ResidualReversion.weights is not implemented yet (see docs/tasks/card_B_statarb.md)); experiment skipped
+Strategy `kfactors.strategies.statarb:ResidualReversion`, metric `sharpe_net`: oracle k = **0**, oracle set = {0}.
+
+| rule | k_median | k_mean | metric | low | high | dist_to_oracle | in_set | regret |
+|---|---|---|---|---|---|---|---|---|
+| ahn_horenstein | 1.0 | 1.00 | -1.073 | -1.857 | -0.293 | 1.0 | no | 1.129 |
+| bai_ng | 1.0 | 1.23 | -0.980 | -1.781 | -0.203 | 1.0 | no | 1.035 |
+| mp | 1.0 | 1.09 | -0.834 | -1.592 | -0.063 | 1.0 | no | 0.889 |
+| onatski | 1.0 | 1.36 | -0.780 | -1.571 | -0.025 | 1.0 | no | 0.835 |
+| parallel | 1.0 | 1.20 | -0.869 | -1.630 | -0.101 | 1.0 | no | 0.925 |
+| gavish_donoho | 5.0 | 4.78 | -1.674 | -2.518 | -0.835 | 5.0 | no | 1.729 |
+| mp_market | 5.0 | 4.64 | -1.472 | -2.296 | -0.664 | 5.0 | no | 1.527 |
+| kaiser | 15.0 | 15.31 | -1.797 | -2.525 | -1.113 | 15.0 | no | 1.852 |
+| variance_share | 20.0 | 18.92 | -1.471 | -2.249 | -0.695 | 20.0 | no | 1.527 |
 
 ### binance_top100 / statarb_w90
 
-**skipped** (kfactors.strategies.statarb:ResidualReversion): strategy kfactors.strategies.statarb:ResidualReversion is not implemented yet (NotImplementedError: Card B: ResidualReversion.weights is not implemented yet (see docs/tasks/card_B_statarb.md)); experiment skipped
+Strategy `kfactors.strategies.statarb:ResidualReversion`, metric `sharpe_net`: oracle k = **0**, oracle set = {0}.
+
+| rule | k_median | k_mean | metric | low | high | dist_to_oracle | in_set | regret |
+|---|---|---|---|---|---|---|---|---|
+| ahn_horenstein | 1.0 | 1.00 | -1.213 | -2.000 | -0.434 | 1.0 | no | 1.259 |
+| bai_ng | 1.0 | 1.29 | -1.087 | -1.883 | -0.333 | 1.0 | no | 1.133 |
+| mp | 1.0 | 1.18 | -1.007 | -1.770 | -0.304 | 1.0 | no | 1.053 |
+| onatski | 1.0 | 1.35 | -1.109 | -1.896 | -0.367 | 1.0 | no | 1.155 |
+| parallel | 1.0 | 1.31 | -1.066 | -1.800 | -0.367 | 1.0 | no | 1.112 |
+| mp_market | 6.0 | 5.59 | -1.757 | -2.575 | -0.963 | 6.0 | no | 1.803 |
+| gavish_donoho | 7.0 | 7.45 | -1.783 | -2.582 | -0.994 | 7.0 | no | 1.829 |
+| kaiser | 14.0 | 14.32 | -2.044 | -2.955 | -1.231 | 14.0 | no | 2.091 |
+| variance_share | 20.0 | 19.83 | -1.560 | -2.386 | -0.839 | 20.0 | no | 1.607 |
 
 ### french_100_daily / minvar_w126
 
-**skipped** (kfactors.strategies.minvar:MinVariance): strategy kfactors.strategies.minvar:MinVariance is not implemented yet (NotImplementedError: Card A: MinVariance.weights is not implemented yet (see docs/tasks/card_A_minvar.md)); experiment skipped
+Strategy `kfactors.strategies.minvar:MinVariance`, metric `neg_vol`: oracle k = **7**, oracle set = {7,8,9,11}.
+
+| rule | k_median | k_mean | metric | low | high | dist_to_oracle | in_set | regret |
+|---|---|---|---|---|---|---|---|---|
+| kaiser | 6.0 | 7.76 | -0.092 | -0.102 | -0.084 | 1.0 | no | 0.003 |
+| gavish_donoho | 5.0 | 5.72 | -0.089 | -0.099 | -0.081 | 2.0 | no | -0.000 |
+| mp_market | 5.0 | 4.63 | -0.090 | -0.100 | -0.082 | 2.0 | no | 0.001 |
+| bai_ng | 3.0 | 2.73 | -0.093 | -0.102 | -0.085 | 4.0 | no | 0.003 |
+| onatski | 3.0 | 2.79 | -0.094 | -0.104 | -0.086 | 4.0 | no | 0.005 |
+| mp | 2.0 | 1.70 | -0.108 | -0.123 | -0.096 | 5.0 | no | 0.019 |
+| parallel | 2.0 | 1.82 | -0.107 | -0.121 | -0.095 | 5.0 | no | 0.018 |
+| ahn_horenstein | 1.0 | 1.00 | -0.118 | -0.131 | -0.105 | 6.0 | no | 0.028 |
+| variance_share | 20.0 | 16.20 | -0.098 | -0.112 | -0.087 | 13.0 | no | 0.009 |
 
 ### jkp_usa_monthly / tangency_w120
 

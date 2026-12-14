@@ -6,6 +6,8 @@
 **Choose the number of factors *k* in high-dimensional financial return panels, and measure what
 the choice costs.**
 
+Documentation: [nabdullaev.github.io/kfactors](https://nabdullaev.github.io/kfactors/)
+
 kfactors targets panels where the textbook assumptions fail: more series than observations
 (`p >= n`), heavy tails, serial dependence and one dominant market factor. It provides
 
@@ -40,9 +42,13 @@ choose it in the `p >= n` regime or hide the choice:
 | statsmodels 0.15.0 | `PCA.ic` (the Bai-Ng criteria) sits under the source comment `# TODO: This needs careful testing`. No file in `statsmodels/multivariate/tests/` references `.ic`, and nothing returns the chosen `k`. | Checked in the source and test suite of statsmodels 0.15.0. |
 | skfolio, arbitragelab | skfolio's `DenoiseCovariance` computes a Marchenko-Pastur count internally but never exposes it. arbitragelab's `PCAStrategy` hard-codes `n_components=15`. | From a review of both packages' source code. Neither package is a kfactors dependency, so this row is not tied to a pinned version. |
 
-The choice also matters economically. On anomaly factors, pricing typically needs more PCs than
-the statistical rules detect, while trading residuals may need fewer. kfactors makes that gap
-measurable instead of anecdotal ("detectable vs useful").
+The choice also matters economically, and the best k differed across the three uses tested
+(each on its own panel). In the benchmark below, pricing anomaly factors needed 18-38 PCs while
+the five spectrum-based detection rules (Ahn-Horenstein, Onatski, Marchenko-Pastur plain and
+market-adjusted, parallel analysis) picked 1-11, and a minimum-variance portfolio was best with
+7. In the crypto stat-arb test no k >= 1 was profitable after costs, while k = 0 (no hedge) had
+a net Sharpe ratio of about 0.05, indistinguishable from zero (see [Results](#results)).
+kfactors makes that gap measurable instead of anecdotal ("detectable vs useful").
 
 ## Install
 
@@ -243,6 +249,9 @@ python -m kfactors.bench all --config configs/ci.yaml --out /tmp/kfactors_ci
 kfactors-bench {sim,real,all,leaderboard} --config ... --out ...
 ```
 
+The exact commands behind `results/` (including `--calibrate` and the trading design check) are
+in [`results/RESULTS.md`](results/RESULTS.md), Section 1.2.
+
 * `sim` applies every rule to every design of `kfactors.sim.design_grid("default")` and every
   replication. The grid has 111 designs:
   * pervasive or spiked factors;
@@ -265,6 +274,54 @@ filters), and intermediate results are cached under `<out>/cache/`. The configs 
 the installed package: `kfactors-bench` needs a repository checkout (or your own YAML file), and
 the default `--config configs/default.yaml` is resolved relative to the working directory. The config keys are
 documented in the `kfactors.bench` module docstring; see also `python -m kfactors.bench --help`.
+
+## Results
+
+The full results, with the exact commands, data hashes, per-rule tables and limitations, are in
+[`results/RESULTS.md`](results/RESULTS.md). The documentation site, with three worked examples, is at
+[nabdullaev.github.io/kfactors](https://nabdullaev.github.io/kfactors/). In short:
+
+* **No rule is always right, even when the true k is known.** Over 111 simulated designs
+  (2,220 panels), `onatski` has the lowest mean absolute error (0.776) and `mp_market` the most
+  exact hits (59.6%), but each fails in some regime (spiked or weak factors, autocorrelated
+  noise). No rule is exact in more than 11.2% of the panels with AR(1) 0.9 noise, and Kaiser and
+  the 90% variance share are never exact.
+* **The detectable k is not the useful k: clearly for pricing, weakly for risk.** The gap
+  differs across the three uses (each tested on its own panel). Pricing the JKP factor zoo
+  needs 18-38 PCs while the five spectrum-based detection rules pick 1-11. A minimum-variance
+  portfolio of the Ken French 100 portfolios is best at k = 7 and no rule's median k is in its
+  oracle set, but the volatility is nearly flat between 5 and 15, and `gavish_donoho` and
+  `mp_market` come within 0.07 volatility points of the best. In the crypto stat-arb test the
+  best choice is no hedge at all (k = 0), but that is an unhedged market bet with a Sharpe
+  ratio indistinguishable from zero, so this test says more about the strategy than about k.
+* **The crypto stat-arb test found no working strategy.** The Avellaneda-Lee residual reversion
+  strategy on the Binance top 100 (2022-2025) loses after 10 bps costs for every k >= 1, in the
+  main run and in all six design variants (PCA window 60 / 90 / 252 days, trading on the signal
+  day or the next day). With trading on the next day every 90% interval of k >= 1 lies below
+  zero; with trading on the signal day some reach slightly above zero. Turnover is 29-48% of
+  the book per day.
+* **Simple statistics did not tell us which rule to trust.** `report()` recommends `onatski` on
+  all three panels; its k is in none of the seven oracle sets, against two of seven for Kaiser
+  and the variance share. A rule chooser calibrated on simulations does not generalise to
+  held-out design families (MAE 0.890 against 0.776 for `onatski` alone). The results suggest
+  checking the k-curve of the intended use on past data rather than trusting a detection rule;
+  whether a k chosen this way holds up out of sample was not tested.
+* **Reproducible.** Plain-numpy replays of the pricing and trading backtests reproduce the
+  benchmark's return series exactly, and the whole benchmark runs in about 11 minutes on a
+  laptop (8 jobs, data cached).
+
+| use (panel, strategy, metric) | best k in hindsight | k chosen by the rules (median) | regret of the best rule | regret of the worst rule |
+|---|---|---|---|---|
+| pricing (JKP 153 factors, tangency portfolio, Sharpe ratio; 4 experiments) | 18-38 | 1-11 (detection rules), 18 (Kaiser, variance share), 17-40 (Bai-Ng, Gavish-Donoho) | 0.04-0.07 | 1.46-1.79 (Ahn-Horenstein) |
+| risk (French 100 daily, minimum variance, volatility) | 7 (volatility 8.93%) | 1-6; variance share 20 | 0.00 points (Gavish-Donoho) | +2.84 points (Ahn-Horenstein) |
+| trading (Binance top 100, residual stat-arb, net Sharpe ratio; 2 windows) | 0 (no hedge; net Sharpe 0.05) | 1-20 | 0.84-1.05 (Onatski, MP) | 1.85-2.09 (Kaiser) |
+
+Regret is the metric at the best fixed k minus the metric of the rule's choices (Sharpe units,
+or annualised volatility points for risk). None of these numbers is a claim of investable
+performance: the JKP factor signs and the factor list are known only ex post, and the
+best k is chosen in hindsight (see the limitations in `results/RESULTS.md`). The trading design
+check is run with `python -m kfactors.bench real --config configs/statarb_sensitivity.yaml
+--out results/statarb_sensitivity`.
 
 ## Project structure
 
@@ -291,7 +348,8 @@ tests/            one test file per module (e.g. test_minvar.py, test_statarb.py
 docs/             design.md (interfaces, conventions, leakage contract)
 configs/          benchmark configurations
 results/          benchmark outputs of configs/default.yaml: RESULTS.md, leaderboard.{csv,md}, sim/,
-                  real/<panel>/, derived/
+                  real/<panel>/, derived/ (derived tables and replay scripts); statarb_sensitivity/
+                  holds the outputs of configs/statarb_sensitivity.yaml (trading design check)
 .github/workflows/ci.yml   ruff + pytest with coverage on Python 3.11 / 3.12 / 3.13; tests against the built wheel
 ```
 

@@ -1,0 +1,11 @@
+panel,step,status,seconds,message
+binance_top100,load,ok,2.697,
+binance_top100,spectrum,ok,0.312,
+binance_top100,rolling_k,ok,3.181,
+binance_top100,report,ok,2.238,
+binance_top100,kcurve:statarb_w60_lag1,ok,24.771,
+binance_top100,kcurve:statarb_w60_lag0,ok,24.44,
+binance_top100,kcurve:statarb_w90_lag1,ok,32.529,
+binance_top100,kcurve:statarb_w90_lag0,ok,32.526,
+binance_top100,kcurve:statarb_w252_lag1,ok,34.664,
+binance_top100,kcurve:statarb_w252_lag0,ok,34.623,

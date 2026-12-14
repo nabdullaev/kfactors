@@ -59,7 +59,22 @@
   "mean_block": null,
   "seed": 0,
   "fingerprint": "a431e5887d7112a1484e",
-  "status": "skipped",
-  "message": "strategy kfactors.strategies.minvar:MinVariance is not implemented yet (NotImplementedError: Card A: MinVariance.weights is not implemented yet (see docs/tasks/card_A_minvar.md)); experiment skipped",
-  "seconds": 0.03
+  "status": "ok",
+  "message": "",
+  "cached": false,
+  "seconds": 16.756,
+  "oracle_k": 7,
+  "oracle_set": [
+    7,
+    8,
+    9,
+    11
+  ],
+  "metric_name": "neg_vol",
+  "n_common": 15792,
+  "common_start": "1964-01-02T00:00:00",
+  "common_end": "2026-09-30T00:00:00",
+  "periods_per_year": 252,
+  "strategy_name": "min_variance",
+  "warnings": {}
 }

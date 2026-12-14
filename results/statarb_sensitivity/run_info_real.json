@@ -1,0 +1,7 @@
+{
+  "command": "real",
+  "config": "configs/statarb_sensitivity.yaml",
+  "seconds": 192.491,
+  "n_failed": 0,
+  "kfactors_version": "0.1.0a1"
+}
