@@ -1,3 +1,9 @@
+"""Factor zoo example: how many PCs of the JKP factors does a tangency investor need?
+
+Run from any directory; outputs go to ``results/examples/`` in the repository (ignored by git,
+so the committed benchmark results in ``results/`` are not touched). The first run downloads
+the JKP file (about 2.7 MB) into the kfactors data cache.
+"""
 
 from pathlib import Path
 
@@ -7,17 +13,21 @@ from kfactors.evaluate import k_curve
 from kfactors.plots import plot_spectrum
 from kfactors.report import report
 from kfactors.strategies.sdf import TangencyPCA
-from kfactors.utils import preprocess, eigvals_desc
+from kfactors.utils import eigvals_desc, preprocess
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "results" / "examples"
 
 
 def main():
-    out = Path("results/examples")
-    out.mkdir(parents=True, exist_ok=True)
+    # Create the output directory before the long run (a fresh clone has no results/examples).
+    OUT.mkdir(parents=True, exist_ok=True)
 
     # Load the monthly US Factor Zoo panel.
     panel = load_jkp("usa", "monthly")
 
-    # Configure the walk-forward experiment.
+    # Configure the walk-forward experiment. kmax (the cap of the selection rules) keeps its
+    # default of 20, the same as the top of the k grid below.
     config = WalkForwardConfig(
         window=120,
         rebalance=1,
@@ -37,12 +47,12 @@ def main():
     )
 
     # Save the performance curve and factor-selection rules.
-    result.curve.to_csv(out / "factor_zoo_curve.csv")
-    result.rules.to_csv(out / "factor_zoo_rules.csv")
+    result.curve.to_csv(OUT / "factor_zoo_curve.csv")
+    result.rules.to_csv(OUT / "factor_zoo_rules.csv")
 
     ax = result.plot()
     ax.figure.savefig(
-        out / "factor_zoo_k_curve.png",
+        OUT / "factor_zoo_k_curve.png",
         dpi=150,
         bbox_inches="tight",
     )
@@ -63,14 +73,14 @@ def main():
     )
 
     # Save the diagnostic report and its plots.
-    (out / "factor_zoo_report.md").write_text(
+    (OUT / "factor_zoo_report.md").write_text(
         diagnostic.to_markdown(),
         encoding="utf-8",
     )
 
     report_axes = diagnostic.plot()
     report_axes[0].figure.savefig(
-        out / "factor_zoo_diagnostics.png",
+        OUT / "factor_zoo_diagnostics.png",
         dpi=150,
         bbox_inches="tight",
     )
@@ -88,18 +98,25 @@ def main():
         p=Z.shape[1],
     )
     spectrum_ax.figure.savefig(
-        out / "factor_zoo_spectrum.png",
+        OUT / "factor_zoo_spectrum.png",
         dpi=150,
         bbox_inches="tight",
     )
 
+    meta = result.meta
+    print(
+        f"Evaluation period: {meta['common_start']:%Y-%m} .. {meta['common_end']:%Y-%m} "
+        f"({meta['n_common']} months)"
+    )
     print("Oracle k:", result.oracle_k)
     print("Oracle set:", result.oracle_set)
+    print("\nk-curve (fixed k; k = 0 holds no position, so it has no Sharpe ratio):")
+    print(result.curve[["metric", "low", "high"]].to_string())
     print("\nFactor-selection rules:")
-    print(result.rules)
+    print(result.rules.to_string())
     print("\nDiagnostic recommendations:")
     print(diagnostic.recommended)
-    print("\nResults saved to:", out.resolve())
+    print("\nResults saved to:", OUT)
 
 
 if __name__ == "__main__":

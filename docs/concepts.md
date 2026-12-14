@@ -2,68 +2,117 @@
 
 ## Factor models
 
-Factor models describe the returns of multiple assets using a smaller number of common factors.
+A factor model describes the returns of many assets with a small number of common factors:
 
-A typical factor model can be written as:
-
-\[
-R_{it} = \alpha_i + \beta_i^T f_t + \varepsilon_{it}
-\]
+$$
+R_{it} = \alpha_i + \beta_i^\top f_t + \varepsilon_{it}
+$$
 
 where:
 
-- \(R_{it}\) is the return of asset \(i\) at time \(t\).
-- \(\alpha_i\) is the asset-specific intercept.
-- \(\beta_i\) represents factor loadings.
-- \(f_t\) is the vector of common factors.
-- \(\varepsilon_{it}\) is the idiosyncratic component.
+- $R_{it}$ is the return of asset $i$ at time $t$;
+- $\alpha_i$ is the asset-specific intercept;
+- $\beta_i$ is the vector of the asset's factor loadings;
+- $f_t$ is the vector of the $k$ common factors at time $t$;
+- $\varepsilon_{it}$ is the idiosyncratic component.
+
+The covariance matrix of the returns then splits into a low-rank common part and an
+idiosyncratic part, $\Sigma = B \operatorname{Cov}(f) B^\top + D$, where $B$ stacks the loadings
+$\beta_i^\top$ of all assets and $D$ is the covariance matrix of the idiosyncratic components.
+kfactors uses statistical factors: both $f_t$ and $\beta_i$ are estimated from the returns by
+principal component analysis, so the key modelling choice is the number of factors $k$.
+
+## Principal component analysis
+
+A return panel is an $n \times p$ matrix: $n$ periods (rows) and $p$ assets (columns). kfactors
+centres every column and, by default, standardises it, so PCA runs on the correlation matrix
+(`standardize=False` uses the covariance matrix). The eigenvalues
+$\lambda_1 \ge \lambda_2 \ge \dots$ of $S = Z^\top Z / n$, where $Z$ is the pre-processed panel,
+measure the variance explained by each principal component. The first $k$ components are the
+factors, and their eigenvectors give the loadings.
+
+Centring removes one degree of freedom, so only $m = \min(n - 1, p)$ eigenvalues are
+non-trivial. When $p \ge n$, as is common with many assets and short windows, the sample
+covariance matrix is singular. This is the regime kfactors targets.
 
 ## Number of factors
 
-An important problem in factor modeling is determining how many factors should be included.
+With too few factors, common variation stays in the residuals: a risk model misses part of the
+covariance, and a residual strategy trades common factor moves that do not mean-revert. With
+too many factors, components that are mostly estimation noise are treated as structure, and a
+residual strategy loses the idiosyncratic moves it wants to trade.
 
-Using too few factors may fail to capture important common variation. Using too many factors may introduce noise and reduce the stability of estimates.
+## Selection rules
 
-The `kfactors` library provides different methods for estimating the appropriate number of factors.
+A selection rule chooses $k$ from the data alone. kfactors offers nine rules behind one
+function, `select_k(X, method)`. They fall into four families:
 
-## Principal Component Analysis
+- **Simple baselines**: `variance_share` (share of total variance) and `kaiser` (eigenvalues
+  above their mean).
+- **Random matrix theory**: `mp`, `mp_market` and `gavish_donoho` count the eigenvalues (or
+  singular values) above a threshold derived from the spectrum of pure noise.
+- **Econometric estimators**: `bai_ng` (information criteria), `ahn_horenstein` (eigenvalue
+  ratios) and `onatski` (eigenvalue differences).
+- **Permutation**: `parallel` compares the eigenvalues with those of resampled data without
+  cross-sectional dependence.
 
-Principal Component Analysis (PCA) transforms correlated variables into a set of orthogonal components.
-
-The components are ordered by the amount of variance they explain. The first components capture the largest share of variation in the data.
-
-PCA can be used to construct latent factors from a financial panel.
-
-## Factor selection rules
-
-Factor selection rules determine how many components or factors should be retained.
-
-Different rules use different criteria, such as:
-
-- Eigenvalue thresholds.
-- Information criteria.
-- Statistical tests.
-- Portfolio performance.
-
-The estimated number of factors may differ depending on the selected rule and dataset.
+Different rules often give different $k$ on the same panel. [Choosing a rule](rules.md) explains
+the differences and how the rules perform in simulations.
 
 ## Walk-forward evaluation
 
-Walk-forward evaluation tests a strategy over time using a rolling or expanding historical window.
+The walk-forward engine (`kfactors.engine.WalkForward`) measures what a choice of $k$ costs a
+strategy out of sample. It uses a rolling window of fixed length (`window` rows). At every
+decision row $t$, taken every `rebalance` rows:
 
-At each evaluation step:
+1. The universe is the set of assets tradable at $t$ with no missing return in the window.
+2. A factor model with $k$ factors is fitted on rows $t - \text{window} + 1, \dots, t$. Here $k$
+   is fixed, or chosen by a selection rule inside the window.
+3. The strategy turns the window and the model into portfolio weights.
+4. The weights earn the returns of the following `rebalance` rows (after an optional execution
+   `lag`). Trading costs are linear in turnover (`cost_bps`).
 
-1. Historical data are used to estimate the model.
-2. The strategy constructs portfolio weights.
-3. The portfolio is evaluated on subsequent observations.
-4. The process moves forward through time.
+The strategy never sees rows after $t$, so there is no look-ahead bias inside the engine. A test
+corrupts every row after $t$ and checks that the weights at $t$ do not change. Choosing the asset
+universe or $k$ outside the engine with full-sample statistics would still leak future
+information.
 
-This approach helps avoid look-ahead bias because future observations are not used to make past investment decisions.
+## The k-curve and the oracle
+
+`kfactors.evaluate.k_curve` runs the walk-forward backtest for every $k$ in a grid and for each
+selection rule. It reports:
+
+- **The k-curve**: an out-of-sample metric for every fixed $k$, with bootstrap percentile
+  intervals (90% by default). The metrics are `sharpe_net` and `sharpe_gross` (annualised Sharpe
+  ratio after and before costs) and `neg_vol` (minus the annualised volatility, for risk
+  strategies). Higher is always better.
+- **The oracle $k$**: the $k$ with the best metric in hindsight.
+- **The oracle set**: the smallest set of $k$ that contains the best $k$ in at least 90% of the
+  bootstrap draws (with the default `alpha=0.10`). It shows how uncertain the best $k$ is.
+- **For every rule**: the median $k$ it chose across the windows, whether that $k$ is in the
+  oracle set, and its regret, the metric lost against the oracle $k$.
+
+The oracle uses the whole evaluation period, so it is a benchmark and not a rule you could use in
+real time.
 
 ## Portfolio strategies
 
-The library includes portfolio strategies such as Minimum Variance and Tangency PCA.
+Each strategy measures a different cost of $k$:
 
-These strategies use estimated information from financial data to construct portfolio weights.
+| Strategy | What it does | Cost measured | Metric |
+|---|---|---|---|
+| `TangencyPCA` (`kfactors.strategies.sdf`) | Tangency (maximum-Sharpe) portfolio of the first $k$ principal component portfolios, following Kozak, Nagel and Santosh (2020) | pricing | `sharpe_net` |
+| `MinVariance` (`kfactors.strategies.minvar`) | Global minimum-variance portfolio on the $k$-factor covariance matrix | risk | `neg_vol` |
+| `ResidualReversion` (`kfactors.strategies.statarb`) | Avellaneda and Lee (2010) mean-reversion trading on the PCA residuals, hedged with the factor portfolios | trading | `sharpe_net` |
 
-Their performance can be compared using metrics such as the Sharpe ratio.
+To add a strategy, subclass `kfactors.strategy.Strategy` and implement
+`weights(window, model, context)`; see the [API reference](api/strategy.md).
+
+## References
+
+- S. Kozak, S. Nagel, S. Santosh (2020). Shrinking the cross-section. *Journal of Financial
+  Economics* 135(2), 271-292.
+- M. Avellaneda, J.-H. Lee (2010). Statistical arbitrage in the US equities market.
+  *Quantitative Finance* 10(7), 761-782.
+
+The papers behind the selection rules are listed in [Choosing a rule](rules.md#references).

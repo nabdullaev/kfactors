@@ -1,26 +1,35 @@
 # kfactors
 
-**kfactors** is a Python library for estimating the number of latent factors in financial panels and evaluating factor-based portfolio strategies.
+**kfactors** is a Python library for choosing k, the number of principal components (factors)
+in high-dimensional financial return panels, and for measuring what the choice of k costs.
 
-The library provides:
+With many assets and relatively few observations (`p >= n`), PCA on returns is the standard way
+to build a statistical factor model. Its key parameter is k, the number of components treated
+as real structure. kfactors provides:
 
-- Factor-number selection rules and estimators.
-- Portfolio strategies, including Minimum Variance and Tangency PCA.
-- Walk-forward backtesting.
-- Performance evaluation and statistical diagnostics.
-- Baseline methods for comparison.
+- **Nine selection rules** behind one entry point, `select_k(X, method)`, and `report(X)`,
+  which runs every rule, bootstraps each rule's k and recommends one rule for the panel.
+- **A leakage-safe walk-forward engine** (`WalkForward`) and **k-curves** (`k_curve`). For a
+  strategy they report an out-of-sample metric for every k with bootstrap intervals, the best k
+  in hindsight (the oracle), its confidence set, and whether each rule's k lands in that set.
+- **Three strategies** that measure the cost of k for pricing (`TangencyPCA`), risk
+  (`MinVariance`) and trading (`ResidualReversion`, Avellaneda-Lee stat-arb).
+- **Public data loaders** for the JKP factor zoo, Ken French portfolios and Binance spot prices,
+  with a download cache and point-in-time tradability masks.
+- **Baselines** from scikit-learn, statsmodels and optht (and horns, if installed) for
+  comparison.
 
 ## Getting started
 
-To install the project and run your first example, follow the [Installation](install.md) and [Quick start](quickstart.md) guides.
+Follow the [Installation](install.md) and [Quick start](quickstart.md) guides.
 
 ## Documentation
 
-- [Concepts](concepts.md) — key ideas behind factor models.
-- [Choosing a rule](rules.md) — an overview of factor-number selection methods.
-- [Examples](examples/factor_zoo.md) — practical applications of the library.
-- [API reference](api/rules.md) — documentation of Python modules.
+- [Concepts](concepts.md): factor models, PCA, the k-curve and the oracle.
+- [Choosing a rule](rules.md): the selection rules and when to use them.
+- [Examples](examples/factor_zoo.md): worked analyses on real data.
+- [API reference](api/rules.md): generated from the docstrings.
 
 ## Project
 
-See the [Contributing guide](contributing.md) for information about contributing to the project.
+See the [Contributing guide](contributing.md) to contribute to the project.

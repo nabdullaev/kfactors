@@ -1,5 +1,7 @@
-
 site_name: kfactors
+site_url: https://nabdullaev.github.io/kfactors/
+repo_url: https://github.com/nabdullaev/kfactors
+repo_name: nabdullaev/kfactors
 
 theme:
   name: material
@@ -16,9 +18,16 @@ plugins:
 markdown_extensions:
   - pymdownx.snippets:
       check_paths: true
+  - pymdownx.arithmatex:
+      generic: true
 
-not_in_nav: |
-  tasks/*
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+# Internal task cards for contributors: never part of the published site.
+exclude_docs: |
+  tasks/
 
 nav:
   - Home: index.md

@@ -12,4 +12,4 @@ coverage.xml
 build/
 dist/
 site/
-results/
+results/examples/
