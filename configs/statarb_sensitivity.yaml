@@ -1,0 +1,72 @@
+# Trading-test design check: does the residual stat-arb result depend on the PCA window or on
+# the one-day trade delay?
+#   python -m kfactors.bench real --config configs/statarb_sensitivity.yaml \
+#       --out results/statarb_sensitivity --n-jobs 8
+# Same Binance top-100 panel, strategy, k grid and 10 bps cost as configs/default.yaml. The only
+# changes are the walk-forward window (60 / 90 / 252 days; 252 is the window of Avellaneda and
+# Lee 2010) and the delay between signal and trade (lag 1 = trade the day after the signal,
+# lag 0 = trade at the signal close). All six experiments start on the same date, the first date
+# on which the 252-day window is available, so their numbers are comparable with each other;
+# the main run in configs/default.yaml starts earlier (2022-01-01).
+name: statarb_sensitivity
+seed: 0
+n_jobs: 1
+
+real:
+  rules: all
+  n_boot: 1000
+  alpha: 0.10
+  walkforward:
+    lag: 0
+    standardize: true
+    kmax: 20
+  report: {n_boot: 200, kmax: 20}
+  panels:
+    - name: binance_top100
+      source: binance
+      args: {top: 100, start: "2022-01-01", end: "2025-12-31", history_start: "2021-06-01",
+             n_jobs: 32}
+      walkforward:
+        window: 90
+        rebalance: 1
+        cost_bps: 10.0
+        min_assets: 30
+        start: "2022-03-01"
+        lag: 1
+      rolling: {step: 7}
+      experiments:
+        - name: statarb_w60_lag1
+          strategy: kfactors.strategies.statarb:ResidualReversion
+          strategy_kwargs: {estimation_window: 60}
+          metric: sharpe_net
+          k_grid: "0..15"
+          walkforward: {window: 60}
+        - name: statarb_w60_lag0
+          strategy: kfactors.strategies.statarb:ResidualReversion
+          strategy_kwargs: {estimation_window: 60}
+          metric: sharpe_net
+          k_grid: "0..15"
+          walkforward: {window: 60, lag: 0}
+        - name: statarb_w90_lag1
+          strategy: kfactors.strategies.statarb:ResidualReversion
+          strategy_kwargs: {estimation_window: 60}
+          metric: sharpe_net
+          k_grid: "0..15"
+        - name: statarb_w90_lag0
+          strategy: kfactors.strategies.statarb:ResidualReversion
+          strategy_kwargs: {estimation_window: 60}
+          metric: sharpe_net
+          k_grid: "0..15"
+          walkforward: {lag: 0}
+        - name: statarb_w252_lag1
+          strategy: kfactors.strategies.statarb:ResidualReversion
+          strategy_kwargs: {estimation_window: 60}
+          metric: sharpe_net
+          k_grid: "0..15"
+          walkforward: {window: 252}
+        - name: statarb_w252_lag0
+          strategy: kfactors.strategies.statarb:ResidualReversion
+          strategy_kwargs: {estimation_window: 60}
+          metric: sharpe_net
+          k_grid: "0..15"
+          walkforward: {window: 252, lag: 0}
