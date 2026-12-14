@@ -1,4 +1,4 @@
-"""Strategy plug-in interface (the only thing contributors implement)."""
+"""Strategy plug-in interface: the base class every strategy implements."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

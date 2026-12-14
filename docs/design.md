@@ -1,39 +1,34 @@
 # kfactors: design and interfaces (v0.1)
 
-This document is the contract between modules and between the core team and contributors. It
-describes the behaviour that is **actually implemented** (version `0.1.0a1`, updated
-2026-11-03 from the code and the builders' notes). Implementations must not change public
-signatures without updating this file. Additions are allowed only as backwards-compatible
-keyword arguments or trailing dataclass fields with defaults, and they must be listed here.
+This document describes the module interfaces, the shared conventions and the leakage contract
+of kfactors, as **actually implemented** in version `0.1.0a1`. Public signatures must not
+change without updating this file. Additions are allowed only as backwards-compatible keyword
+arguments or trailing dataclass fields with defaults, and they must be listed here.
 
-## Ownership
+## Modules
 
-| Area | Owner | Files |
-|---|---|---|
-| Selection rules + sklearn API | core | `rules/`, `sklearn_api.py` |
-| Shared helpers (`check_random_state`, `as_2d_array`, `preprocess`, `eigvals_desc`) | core | `utils.py` |
-| Simulator | core | `sim.py` |
-| Data loaders + `Panel` + download cache | core | `data/` |
-| Factor model | core | `model.py` |
-| Metrics (Sharpe, bootstrap, PSR/DSR, PBO) | core | `metrics.py` |
-| Walk-forward engine + `Strategy` base | core | `engine.py`, `strategy.py` |
-| k-curve evaluation (economic optimum, confidence set) | core | `evaluate.py` |
-| Reference strategy: factor-zoo SDF (PCA tangency) + plug-in template | core | `strategies/sdf.py`, `strategies/_template.py`, `strategies/__init__.py` |
-| `report()` diagnostic | core | `report.py`, `resources/decision_table.json` |
-| Benchmark suite | core | `bench/`, benchmark configs in `configs/` |
-| Plots | core | `plots.py` |
-| CI, README, licence, this document, contributor guide and cards | core | `.github/`, `README.md`, `LICENSE`, `docs/design.md`, `CONTRIBUTING.md`, `docs/tasks/`, `pyproject.toml` |
-| **Card A**: minimum-variance strategy (risk evaluator) | teammate | `strategies/minvar.py` |
-| **Card B**: stat-arb trading rule | teammate | `strategies/statarb.py` |
-| **Card C**: baseline selectors (sklearn, statsmodels, horns, optht) | teammate | `baselines.py` |
-| **Card D**: docs site, worked examples, Ken French robustness runs | teammate | `mkdocs.yml`, `docs/**` (except `design.md` and `tasks/`), `examples/**`, new robustness configs in `configs/` (e.g. `configs/french_robustness.yaml`), the `site/` line in `.gitignore` |
+Paths are relative to `src/kfactors/` unless stated otherwise.
 
-Teammate files must only import public core APIs. Acceptance tests for cards live in
-`tests/teammates/`. They are skipped while the card is unimplemented:
-`tests/teammates/conftest.py` turns a `NotImplementedError` whose message contains "Card" into
-a skip. `kfactors.strategies` re-exports only `TangencyPCA` for now. Import the others from
-their modules: `kfactors.strategies.minvar.MinVariance`,
-`kfactors.strategies.statarb.ResidualReversion` and `kfactors.strategies._template.EqualWeight`.
+| Area | Files |
+|---|---|
+| Selection rules + sklearn API | `rules/`, `sklearn_api.py` |
+| Shared helpers (`check_random_state`, `as_2d_array`, `preprocess`, `eigvals_desc`) | `utils.py` |
+| Simulator | `sim.py` |
+| Data loaders + `Panel` + download cache | `data/` |
+| Factor model | `model.py` |
+| Metrics (Sharpe, bootstrap, PSR/DSR, PBO) | `metrics.py` |
+| Walk-forward engine + `Strategy` base | `engine.py`, `strategy.py` |
+| k-curve evaluation (economic optimum, confidence set) | `evaluate.py` |
+| Strategies: factor-zoo SDF (PCA tangency, pricing), minimum variance (risk), Avellaneda-Lee residual stat-arb (trading), plug-in template | `strategies/sdf.py`, `strategies/minvar.py`, `strategies/statarb.py`, `strategies/_template.py`, `strategies/__init__.py` |
+| Baseline selectors (scikit-learn, statsmodels, horns, optht) | `baselines.py` |
+| `report()` diagnostic | `report.py`, `resources/decision_table.json` |
+| Benchmark suite | `bench/`, benchmark configs in the top-level `configs/` |
+| Plots | `plots.py` |
+
+Strategies and baselines use only the public APIs of the other modules. `kfactors.strategies`
+re-exports only `TangencyPCA`. Import the others from their modules:
+`kfactors.strategies.minvar.MinVariance`, `kfactors.strategies.statarb.ResidualReversion` and
+`kfactors.strategies._template.EqualWeight`.
 
 ## Conventions
 
@@ -63,8 +58,7 @@ their modules: `kfactors.strategies.minvar.MinVariance`,
   A rule that cannot be applied as designed emits `kfactors.rules.base.RuleWarning` (a
   `UserWarning`) and records it in `info`. `select_k` re-issues warnings raised inside rules
   with `stacklevel=2`, so they point at the caller of `select_k`.
-* Citations in docstrings are by paper and section. Where an equation number could not be
-  checked against the PDF, the builders' reports flag it as unverified.
+* Citations in docstrings are by paper and section.
 
 ## Core types
 
@@ -103,13 +97,13 @@ already pre-processed `Z`.
 |---|---|---|---|
 | `variance_share` | `baseline` | `share=0.9` | Jolliffe (2002) |
 | `kaiser` | `baseline` | none | eigenvalue > mean eigenvalue (Kaiser 1960) |
-| `mp` | `rmt` | `noise="mean"` (default) or `"median"`, `max_iter=100` | `mean` = `max(1, gamma) * trace(S)/p`, no iteration; `median` = iterated MP-median matching (opt-in; default until 2026-11-03) |
+| `mp` | `rmt` | `noise="mean"` (default) or `"median"`, `max_iter=100` | `mean` = `max(1, gamma) * trace(S)/p`, no iteration; `median` = iterated MP-median matching (opt-in) |
 | `mp_market` | `rmt` | `market="auto"` (default) or `"always"` | Laloux et al. (1999): `sigma2 = (trace(S) - lambda_1)/p`. `"auto"` removes `lambda_1` only if it exceeds the plain MP edge (else the edge of `mp(noise="mean")`); `"always"` always removes it. `info["market_removed"]` |
 | `gavish_donoho` | `rmt` | none | unknown-noise optimal hard threshold; `info["sv_cutoff"]`; returns 0 when nothing survives |
 | `bai_ng` | `econometric` | `criterion="IC_p2"` (`IC_p1..3`, `PC_p1..3`) | `V(k)` floored at `1e-12 V(0)`; searches `k <= kmax_bn = min(kmax_effective, max(1, m // 2))`; `m < 3`: `k = 0`, `RuleWarning`, `info["degenerate"]` |
 | `ahn_horenstein` | `econometric` | `stat="ER"` or `"GR"` | mock eigenvalue uses `log(min(n, p))` as in the paper; `m < 3`: `k = 0`, `RuleWarning`, `info["degenerate"]` |
 | `onatski` | `econometric` | `max_iter=20` | `rmax = min(kmax_effective, m - 5)`. For `m < 6` it returns `k = 0` with a `RuleWarning` and `info["degenerate"] = True` |
-| `parallel` | `permutation` | `null="iid"`, `"circular"` or `"block"`; `n_perm=100`, `quantile=0.95`, `block_size=None` (= `ceil(sqrt(n))`; `ceil(n^(1/3))` until 2026-11-03), `devolatilize=False`, `random_state` | the block null restores each column's mean and sd after the moving-block bootstrap. The circular null is a random shift plus random time reversal per column, with distinct transforms for `p <= 2n`; for `p > 2n` columns share transforms and a `RuleWarning` is emitted (`info["max_shared"]`). `block` is unreliable for `p >= n`; prefer `circular` there. `devolatilize=True` divides every row by its cross-sectional RMS (restoring column means and sds) before the observed and null spectra, against market-wide volatility clustering |
+| `parallel` | `permutation` | `null="iid"`, `"circular"` or `"block"`; `n_perm=100`, `quantile=0.95`, `block_size=None` (= `ceil(sqrt(n))`), `devolatilize=False`, `random_state` | the block null restores each column's mean and sd after the moving-block bootstrap. The circular null is a random shift plus random time reversal per column, with distinct transforms for `p <= 2n`; for `p > 2n` columns share transforms and a `RuleWarning` is emitted (`info["max_shared"]`). `block` is unreliable for `p >= n`; prefer `circular` there. `devolatilize=True` divides every row by its cross-sectional RMS (restoring column means and sds) before the observed and null spectra, against market-wide volatility clustering |
 
 Public helpers: `rules.base.effective_kmax`, `RuleWarning`, `register`;
 `rules.rmt.mp_cdf`, `mp_median`, `gd_lambda_star`, `gd_omega`, `gd_omega_approx`;
@@ -296,18 +290,22 @@ Implemented strategies:
     `F = X @ model.eigenportfolios()`. `model.factors_` has mean exactly 0, so it cannot be used.
   * `w = (eigenvectors_ @ b) / scale_`, normalised to `sum |w| = 1`.
   * Zero weights when `k = 0` or when every factor mean is zero up to round-off.
-* `strategies._template.EqualWeight(gross=1.0)`: the contributor template.
-* Card stubs:
-  * `strategies.minvar.MinVariance(residual="diag")`: GMV on `model.covariance(residual)`.
-  * `strategies.statarb.ResidualReversion(estimation_window=60, s_open=1.25,
-    s_close_long=0.50, s_close_short=0.75, max_tau=None, center=True)`, plus the step
-    functions `fit_ar1`, `s_scores`, `update_positions` and `hedge_weights`. Its `__init__` is
-    core code and validates the parameters (`TypeError` for a non-integer
-    `estimation_window`; `ValueError` for `estimation_window < MIN_ESTIMATION_ROWS`, invalid
-    thresholds or `max_tau` not `None` and not `> 0`). `max_tau=None` means `L_eff / 2`.
-  * `baselines` (`sklearn_variance_share`, `sklearn_mle`, `statsmodels_bai_ng`,
-    `horns_parallel`, `optht_threshold`, `BaselineUnavailableWarning`).
-  * Unimplemented entry points raise `NotImplementedError("Card X: ...")`.
+* `strategies.minvar.MinVariance(residual="diag")`, name `min_variance`: the global
+  minimum-variance portfolio on `model.covariance(residual)` (`"diag"` or `"ledoit_wolf"`),
+  `w = S^-1 1 / (1' S^-1 1)`, so the weights sum to 1. This is the risk evaluator; score it
+  with `metric="neg_vol"`.
+* `strategies.statarb.ResidualReversion(estimation_window=60, s_open=1.25,
+  s_close_long=0.50, s_close_short=0.75, max_tau=None, center=True)`, name
+  `residual_reversion`: the Avellaneda & Lee (2010) s-score stat-arb on PCA residuals, built
+  from the step functions `fit_ar1`, `s_scores`, `update_positions` and `hedge_weights`.
+  `__init__` validates the parameters (`TypeError` for a non-integer `estimation_window`;
+  `ValueError` for `estimation_window < MIN_ESTIMATION_ROWS`, invalid thresholds or `max_tau`
+  not `None` and not `> 0`). `max_tau=None` means `L_eff / 2`. The residual positions are kept
+  in `context.state["positions"]` between decisions.
+* `strategies._template.EqualWeight(gross=1.0)`: a minimal plug-in template.
+
+Baseline selectors (`kfactors.baselines`): `sklearn_variance_share`, `sklearn_mle`,
+`statsmodels_bai_ng`, `horns_parallel`, `optht_threshold` and `BaselineUnavailableWarning`.
 
 ## Engine timing (leakage contract)
 
@@ -485,13 +483,14 @@ leakage-free, but the draws are correlated across dates.
   * The packaged `resources/decision_table.json` is a **heuristic draft**, as its
     `meta.status` says:
     * `mean_abs_acf1 > 0.2` → `parallel(devolatilize=true, null=circular)`;
-    * `gap_ratio_1 > 4` or `spike_share > 0.3` → `onatski` (`mp_market` until 2026-11-03; it
+    * `gap_ratio_1 > 4` or `spike_share > 0.3` → `onatski` (not `mp_market`, which
       over-counts with dispersed betas or idiosyncratic volatilities);
     * `p_over_n > 1` → `parallel(devolatilize=true)`;
     * otherwise → `onatski`.
-    * The evidence for the 2026-11-03 changes is in the table's `meta.revisions`.
-  * Replace it with `calibrate_decision_table(sim_results, features=None, max_depth=3,
-    random_state=0, *, priority=None, min_samples_leaf=1)` output once the benchmark exists.
+    * The evidence for these branches is in the table's `meta.revisions`.
+  * A calibrated table can replace it: `calibrate_decision_table(sim_results, features=None,
+    max_depth=3, random_state=0, *, priority=None, min_samples_leaf=1)` learns one from the
+    benchmark's `sim/raw.csv` (`kfactors-bench sim --calibrate`).
 * `report(X, *, kmax=20, rules=None, n_boot=200, mean_block=None, standardize=True,
   random_state=0, table=None, boot_n_perm=20, boot_unique_rows=True) -> Report`
   * Runs every rule plus the recommended configuration.
@@ -517,8 +516,9 @@ CLI: `python -m kfactors.bench {sim,real,all,leaderboard} --config configs/<name
 results/` (console script `kfactors-bench`). Options: `--reps`, `--n-jobs`, `--calibrate`,
 `--panels`, `--designs`, `--seed`, `--no-cache`, `--fail-fast`, `--log-level`. Modules:
 `bench/__init__.py` (config, seeds, cache, orchestration), `sim_bench.py`, `real_bench.py`,
-`leaderboard.py`, `__main__.py`. Configs: `configs/default.yaml` (full study) and
-`configs/ci.yaml` (tiny, offline, synthetic panels only).
+`leaderboard.py`, `__main__.py`. Configs: `configs/default.yaml` (full study),
+`configs/ci.yaml` (tiny, offline, synthetic panels only) and
+`configs/statarb_sensitivity.yaml` (window and lag sensitivity of the Binance stat-arb).
 
 * `sim` writes `<out>/sim/raw.csv`, with one row per design x rep x rule and columns `design`,
   `rep`, `rule` (rule label), `k_hat`, `k_true` and the diagnostics. This is the input format
@@ -527,7 +527,8 @@ results/` (console script `kfactors-bench`). Options: `--reps`, `--n-jobs`, `--c
   packaged resource.
 * `real` writes, per panel, the spectrum, the rolling `k_t`, the report markdown and the
   k-curves of the configured experiments (`strategy: "module:Class"`, `metric`, `k_grid`).
-  Strategies that raise `NotImplementedError` (unfinished cards) are skipped with a message.
+  Strategies that raise `NotImplementedError` (unfinished strategies) are skipped with a
+  message.
   Other failures are recorded and make the exit code 1.
 * Seeds are `derive_seed(seed, "sim", design, rep)`, independent of grid order, filters and
   `--n-jobs`. The cache lives under `<out>/cache/`, keyed by a hash of every input, the data

@@ -22,7 +22,7 @@ Command line
   (:func:`kfactors.plots.plot_spectrum`), the rolling ``k_t`` of every rule over walk-forward
   windows (CSV + line plot), :func:`kfactors.report.report` on the latest window (markdown) and
   the k-curve of every listed strategy (:func:`kfactors.evaluate.k_curve` semantics). Strategies
-  whose ``weights`` raise :class:`NotImplementedError` (unfinished contributor cards) are
+  whose ``weights`` raise :class:`NotImplementedError` (unfinished strategies) are
   skipped with a message; other failures are recorded and make the exit code 1.
 * ``all`` -- ``sim`` then ``real``. Every command rebuilds ``<out>/leaderboard.csv`` and
   ``<out>/leaderboard.md`` from whatever results exist in ``<out>`` (``leaderboard`` does only

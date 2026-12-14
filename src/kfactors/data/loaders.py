@@ -23,8 +23,8 @@ load_binance: Binance Vision spot daily klines for {quote} pairs from
   moves by more than a factor ``max_jump`` (LUNA -> LUNA 2.0: 17-day gap, 177,400x).
   Timestamps auto-detected (ms vs us). meta periods_per_year = 365.
 
-Verified formats (downloaded 2026-11-03)
-----------------------------------------
+Verified formats
+----------------
 * JKP ``[usa]_[all_factors]_[monthly]_[vw_cap].zip``: one CSV member of the same name, header
   ``location,name,freq,weighting,direction,n_stocks,n_stocks_min,date,ret``; ``date`` is the
   calendar month end (``YYYY-MM-DD``), ``ret`` a decimal return; 153 factors, 1926-01..2025-12, no
@@ -481,7 +481,7 @@ def binance_candidates(symbols, quote: str = "USDT", *, exclude_derivatives: boo
     ----------
     exclude_derivatives : bool, default True
         Drop wrapped / liquid-staking duplicates (WBTC, WBETH, BETH, BNSOL, ...). Pass ``False``
-        to keep them (the pre-2026-11 behaviour).
+        to keep them.
 
     Returns
     -------
@@ -629,11 +629,11 @@ def load_binance(top: int = 100, start: str = "2022-01-01", end: str = "2025-12-
         LUNA classic (last bar 2022-05-13) from LUNA 2.0 (first bar 2022-05-31, a 17-day gap
         with a 177,400x price ratio), which ``max_gap=30`` alone does not, and redenominations
         such as QUICK, SUN, BNX, STRAX (1:1000 .. 1:10). Bars on consecutive days are never split
-        on price. ``None`` disables the rule (the pre-2026-11 behaviour). Must be > 1.
+        on price. ``None`` disables the rule (splits on ``max_gap`` only). Must be > 1.
     exclude_derivatives : bool, default True
         Drop wrapped / liquid-staking duplicates of other listed coins (:data:`DERIVATIVE_BASES`:
         WBTC, WBETH, BETH, BNSOL, ...), reported in ``meta['excluded']['derivative']``. ``False``
-        keeps them (the pre-2026-11 behaviour).
+        keeps them.
 
     Returns
     -------

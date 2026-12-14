@@ -111,7 +111,7 @@ def mp(Z, *, kmax: int, noise: str = "mean", max_iter: int = 100) -> KResult:
 
     Noise estimation
     ----------------
-    ``noise="mean"`` (default; development versions before 2026-11-03 defaulted to ``"median"``):
+    ``noise="mean"`` (default):
     ``s = max(1, gamma) * trace(S) / p``, i.e. the noise variance is the average variance (equal
     to 1 for standardised data, giving the classic edge ``(1 + sqrt(gamma))^2`` used for
     correlation matrices by Laloux et al. 1999 and Plerou et al. 2002). Strong factors inflate it,

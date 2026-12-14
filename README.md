@@ -36,9 +36,9 @@ choose it in the `p >= n` regime or hide the choice:
 
 | Library | What happens | Evidence |
 |---|---|---|
-| scikit-learn 1.9.1 | The only automatic choices are a variance share and `PCA(n_components="mle")`. `"mle"` raises `ValueError: n_components='mle' is only supported if n_samples >= n_features`, which rules out exactly the `p > n` regime. | Reproduced in this repo's venv on a 50 x 100 matrix (2026-11-03). |
-| statsmodels 0.15.0 | `PCA.ic` (the Bai-Ng criteria) sits under the source comment `# TODO: This needs careful testing`. No file in `statsmodels/multivariate/tests/` references `.ic`, and nothing returns the chosen `k`. | Checked on the installed package (2026-11-03). |
-| skfolio, arbitragelab | skfolio's `DenoiseCovariance` computes a Marchenko-Pastur count internally but never exposes it. arbitragelab's `PCAStrategy` hard-codes `n_components=15`. | From our proposal's source review (Sept. 2026). Neither package is installed here, so this was not re-checked for this README. |
+| scikit-learn 1.9.1 | The only automatic choices are a variance share and `PCA(n_components="mle")`. `"mle"` raises `ValueError: n_components='mle' is only supported if n_samples >= n_features`, which rules out exactly the `p > n` regime. | Reproduced with scikit-learn 1.9.1 on a 50 x 100 matrix. |
+| statsmodels 0.15.0 | `PCA.ic` (the Bai-Ng criteria) sits under the source comment `# TODO: This needs careful testing`. No file in `statsmodels/multivariate/tests/` references `.ic`, and nothing returns the chosen `k`. | Checked in the source and test suite of statsmodels 0.15.0. |
+| skfolio, arbitragelab | skfolio's `DenoiseCovariance` computes a Marchenko-Pastur count internally but never exposes it. arbitragelab's `PCAStrategy` hard-codes `n_components=15`. | From a review of both packages' source code. Neither package is a kfactors dependency, so this row is not tied to a pinned version. |
 
 The choice also matters economically. On anomaly factors, pricing typically needs more PCs than
 the statistical rules detect, while trading residuals may need fewer. kfactors makes that gap
@@ -49,7 +49,7 @@ measurable instead of anecdotal ("detectable vs useful").
 Requires Python >= 3.11.
 
 ```bash
-git clone <repository-url> kfactors && cd kfactors
+git clone https://github.com/nabdullaev/kfactors.git && cd kfactors
 python -m venv .venv
 .venv/bin/python -m pip install -e ".[dev]"     # dev = pytest, pytest-cov, ruff, statsmodels, optht
 .venv/bin/python -m pytest -q                    # offline suite; network/slow tests are excluded
@@ -128,7 +128,7 @@ kc.plot()
 ```
 
 The numbers in the comments come from running these snippets with the pinned seeds (whole
-script about 5 s on a laptop; re-checked 2026-11-03). On real data, load a panel instead of simulating one:
+script about 5 s on a laptop). On real data, load a panel instead of simulating one:
 `load_jkp()`, `load_french("49_industries", "monthly")` or `load_binance(top=100)`.
 
 There is also a scikit-learn interface: `kfactors.sklearn_api.FactorCountSelector` and
@@ -179,15 +179,15 @@ Known behaviour, documented and tested:
   None of the nulls preserves a volatility path shared by all series; use `devolatilize=True`.
 
 `kfactors.baselines` wraps the library baselines for comparison: the sklearn variance share and
-`'mle'`, statsmodels `PCA.ic`, `horns` and `optht`. It is contributor Card C.
+`'mle'`, statsmodels `PCA.ic`, `horns` and `optht`.
 
 ## Strategies and evaluation
 
 | Strategy | Module | Loss it measures |
 |---|---|---|
 | `TangencyPCA(gamma=0)`: tangency portfolio of the first k PC portfolios (Kozak, Nagel & Santosh 2018, 2020) | `kfactors.strategies.sdf` | pricing: net Sharpe of the SDF |
-| `MinVariance(residual="diag")`: global minimum variance with the k-factor covariance | `kfactors.strategies.minvar` (Card A) | risk: `metric="neg_vol"` |
-| `ResidualReversion(...)`: Avellaneda & Lee (2010) s-score stat-arb on PCA residuals | `kfactors.strategies.statarb` (Card B) | trading: net Sharpe |
+| `MinVariance(residual="diag")`: global minimum variance with the k-factor covariance | `kfactors.strategies.minvar` | risk: `metric="neg_vol"` |
+| `ResidualReversion(...)`: Avellaneda & Lee (2010) s-score stat-arb on PCA residuals | `kfactors.strategies.statarb` | trading: net Sharpe |
 | `EqualWeight`: minimal plug-in template | `kfactors.strategies._template` | none (template) |
 
 Engine timing (the leakage contract): at decision row `t` the universe is the set of assets
@@ -279,44 +279,29 @@ src/kfactors/
   strategy.py     Strategy plug-in base + Context
   engine.py       WalkForward, WalkForwardConfig, BacktestResult
   evaluate.py     k_curve, KCurve, oracle confidence set, metric registry
-  strategies/     sdf.py (TangencyPCA), minvar.py (Card A), statarb.py (Card B), _template.py
-  baselines.py    library baselines (Card C)
+  strategies/     sdf.py (TangencyPCA), minvar.py (MinVariance), statarb.py (ResidualReversion),
+                  _template.py (EqualWeight)
+  baselines.py    library baselines (scikit-learn, statsmodels, horns, optht)
   report.py       diagnose / recommend / report / calibrate_decision_table
   resources/      decision_table.json (heuristic draft, see its meta.status)
   plots.py        spectrum, heatmap, k-curve plots
   bench/          benchmark CLI
-tests/            one test file per module; tests/teammates/ = card acceptance tests; tests/fixtures/
-docs/             design.md (interfaces + ownership), tasks/ (contributor cards)
+tests/            one test file per module (e.g. test_minvar.py, test_statarb.py, test_baselines.py);
+                  tests/fixtures/ holds tiny synthetic data files
+docs/             design.md (interfaces, conventions, leakage contract)
 configs/          benchmark configurations
+results/          benchmark outputs of configs/default.yaml: RESULTS.md, leaderboard.{csv,md}, sim/,
+                  real/<panel>/, derived/
 .github/workflows/ci.yml   ruff + pytest with coverage on Python 3.11 / 3.12 / 3.13; tests against the built wheel
 ```
 
-### Ownership
-
-| Area | Owner | Files |
-|---|---|---|
-| Rules, sklearn API, simulator, data, model, metrics, engine, evaluation, SDF strategy, report, benchmark, plots | core team | everything in `src/kfactors/` not listed below |
-| **Card A**: minimum-variance strategy | teammate | `strategies/minvar.py` |
-| **Card B**: Avellaneda-Lee stat-arb | teammate | `strategies/statarb.py` |
-| **Card C**: library baselines | teammate | `baselines.py` |
-| **Card D**: docs site, worked examples, Ken French robustness runs | teammate | `mkdocs.yml`, `docs/**` (not `design.md`, not `tasks/`), `examples/**`, new robustness configs in `configs/` (not `ci.yaml` / `default.yaml`) |
-
-The full table, the interfaces and the leakage contract are in
+The interfaces, the conventions and the leakage contract are documented in
 [`docs/design.md`](docs/design.md).
 
 ## Contributing
 
-Start with [`CONTRIBUTING.md`](CONTRIBUTING.md) (setup, branch/PR workflow, code standards, rules
-for using AI assistants). Each contributor card is self-contained:
-
-**New team members: read [docs/tasks/START_HERE.md](docs/tasks/START_HERE.md) first.**
-
-* [Card A: minimum-variance strategy](docs/tasks/card_A_minvar.md)
-* [Card B: Avellaneda-Lee residual stat-arb](docs/tasks/card_B_statarb.md)
-* [Card C: library baselines](docs/tasks/card_C_baselines.md)
-* [Card D: docs site, examples, Ken French robustness](docs/tasks/card_D_docs_examples.md)
-
-Card acceptance tests live in `tests/teammates/`. They skip while a card is unimplemented.
+Bug reports and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+development setup, how to run the tests and the linter, and the pull-request checklist.
 
 ## Citation
 

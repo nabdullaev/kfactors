@@ -567,7 +567,7 @@ class TestReport:
 
 
 def test_market_branch_does_not_overcount_with_dispersed_idiosyncratic_variance():
-    """Regression (2026-11-03): branches 2/3 used mp_market, which returned 3-6 on a one-factor
+    """Regression: branches 2/3 used mp_market, which returned 3-6 on a one-factor
     market panel with dispersed betas and idiosyncratic volatilities; onatski gives 1."""
     rng = np.random.default_rng(0)
     n, p = 250, 300

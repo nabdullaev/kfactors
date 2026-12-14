@@ -1,157 +1,139 @@
 # Contributing to kfactors
 
-This guide is for team members working on a **task card** (`docs/tasks/card_*.md`). No prior
-experience with open-source workflows is assumed. If something here is unclear, ask in your pull
-request: that is what pull requests are for.
+Bug reports, documentation fixes and pull requests are welcome. This guide covers the
+development setup, the tests and the linter, the coding conventions and the pull-request
+workflow.
 
-## 1. Who edits what
-
-kfactors has a **core**, maintained by the core team, and four **contributor cards**. To avoid
-conflicts, every file has exactly one owner (see the ownership table in `docs/design.md`).
-
-| Card | You may edit | Tests that must pass |
-|---|---|---|
-| A: minimum-variance strategy | `src/kfactors/strategies/minvar.py` | `tests/teammates/test_card_A_minvar.py` |
-| B: Avellaneda-Lee stat-arb | `src/kfactors/strategies/statarb.py` | `tests/teammates/test_card_B_statarb.py` |
-| C: library baselines | `src/kfactors/baselines.py` | `tests/teammates/test_card_C_baselines.py` |
-| D: docs site and examples | `mkdocs.yml`, `docs/**` (not `docs/design.md`, not `docs/tasks/`), `examples/**`, new robustness config files in `configs/` (e.g. `configs/french_robustness.yaml`; not `ci.yaml` / `default.yaml`), adding `site/` to `.gitignore` | `mkdocs build --strict`, the examples run |
-
-**Never edit**:
-* core files: everything else in `src/kfactors/`, e.g. `model.py`, `engine.py`, `rules/`,
-  `data/`;
-* the acceptance tests in `tests/teammates/`;
-* `pyproject.toml`, `docs/design.md`, `docs/tasks/`;
-* the core benchmark configs `configs/ci.yaml` and `configs/default.yaml` (the tests use them).
-
-If you think a core file or a test is wrong, say so in your PR or open an issue. The core team
-will fix it. Your code may only use the **public** core API described in `docs/design.md` and
-in the docstrings.
-
-## 2. One-time setup
+## Development setup
 
 ```bash
 git clone https://github.com/nabdullaev/kfactors.git
 cd kfactors
-python3.11 -m venv .venv                   # Python 3.11 or newer
-.venv/bin/python -m pip install -e ".[dev]"
-.venv/bin/python -m pytest -q              # should end with "passed" (card tests are skipped)
+python3.11 -m venv .venv                     # Python 3.11 or newer
+.venv/bin/python -m pip install -e ".[dev]"  # dev = pytest, pytest-cov, ruff, statsmodels, optht
+.venv/bin/python -m pytest -q                # should end with "N passed"
 ```
 
-On Windows replace `.venv/bin/python` with `.venv\Scripts\python`. Always run Python through
-the project's `.venv`, so that everyone uses the same package versions.
+On Windows replace `.venv/bin/python` with `.venv\Scripts\python`. The `dev` extra pins the
+ruff version, so the linter gives the same result locally and in CI.
 
-## 3. The branch / pull-request workflow
-
-Never commit directly to `main`. Every card is developed on its own branch and merged through a
-pull request (PR) that a core team member reviews.
+## Running the tests
 
 ```bash
-# 1. start from an up-to-date main
-git switch main
-git pull
-
-# 2. create your branch (one per card)
-git switch -c card-a-minvar               # card-b-statarb, card-c-baselines, card-d-docs
-
-# 3. work, test, and commit small steps with clear messages
-git status                                # what changed?
-git diff                                  # how did it change?
-git add src/kfactors/strategies/minvar.py # add ONLY your card's files, never `git add .`
-git commit -m "Card A: GMV weights via np.linalg.solve"
-
-# 4. push the branch and open a PR on the repository web page ("Compare & pull request")
-git push -u origin card-a-minvar
-```
-
-**While the PR is open**: push more commits to the same branch and the PR updates
-automatically. Reply to every review comment. Mark a conversation "resolved" only after you have
-changed the code.
-
-**When `main` has moved on** (someone else's PR was merged):
-
-```bash
-git switch main && git pull
-git switch card-a-minvar
-git merge main                            # resolve conflicts if any, then:
-.venv/bin/python -m pytest tests/teammates -q
-git push
-```
-
-Conflicts should be rare, because cards do not share files. If you get one in a file you do not
-own, stop and ask; do not resolve it by deleting someone else's code.
-
-**Never**:
-* `git push --force` to `main`;
-* commit data, caches, `.venv/`, `results/` outputs larger than 1 MB, API keys or passwords;
-* rewrite history on a branch someone else is also using.
-
-## 4. Running tests and the linter
-
-```bash
-# your card's acceptance tests (verbose: shows PASSED / SKIPPED / FAILED per test)
-.venv/bin/python -m pytest tests/teammates/test_card_A_minvar.py -v
-
-# one test, or the tests whose name matches a keyword
-.venv/bin/python -m pytest tests/teammates/test_card_B_statarb.py -v -k fit_ar1
-
-# the full suite (network and slow tests are excluded by default)
+# the offline suite (network and slow tests are excluded by pyproject.toml)
 .venv/bin/python -m pytest -q
 
-# tests that download data (needs internet; optional)
+# one file, or the tests whose name matches a keyword
+.venv/bin/python -m pytest tests/test_engine.py -v
+.venv/bin/python -m pytest -q -k leakage
+
+# tests that download public data (needs internet) and long-running tests
 .venv/bin/python -m pytest -q -m network
+.venv/bin/python -m pytest -q -m slow
 
-# style / common-bug checks on the files you changed
-.venv/bin/ruff check src/kfactors/strategies/minvar.py
+# coverage, with the same threshold as CI
+.venv/bin/python -m pytest -q --cov=kfactors --cov-report=term-missing --cov-fail-under=85
 ```
 
-How to read the results:
-* `SKIPPED (Card X not implemented yet ...)` means you have not implemented that function yet.
-  This is normal at the start.
-* `FAILED` means your implementation does not meet the specification. Read the assertion
-  message: it shows the expected and the actual values.
-* A card is done when its test file shows **0 failed and 0 skipped**. The only exception is
-  Card C's `horns` test, which skips because the optional package cannot be installed.
+Downloaded data is cached under `$KFACTORS_DATA` (default `~/.cache/kfactors`). Point it at a
+scratch directory if you want network tests to start from an empty cache.
 
-## 5. Code standards (what reviewers check)
+The benchmark has a tiny offline configuration that runs in a few seconds:
 
-* **Follow the docstring.** The stub's docstring is the specification: inputs, outputs, edge
-  cases and errors. Do not change function signatures.
-* **numpy-style docstrings** that cite the paper/equation the code implements (already
-  provided in the stubs; keep them accurate if you change behaviour).
-* **No look-ahead.** A strategy may only use the `window` and `model` it receives. Never reach
-  for the full panel or future rows.
-* **No silent failure.** Invalid input raises `ValueError`/`TypeError` with a clear message;
-  never return NaN weights or swallow exceptions with a bare `except:`.
-* **Deterministic.** The same inputs (and seed) give the same outputs. No global random state.
-* **No new dependencies** without asking the core team. No `print` in library code.
-* **Units**: returns are simple returns in decimals (0.01 = 1%); data matrices are `n x p`
-  (rows = dates, columns = assets).
-
-## 6. Using ChatGPT / Claude (encouraged, with rules)
-
-AI assistants are allowed and useful. Each card has suggested prompts. Rules:
-
-1. Paste the **docstring** (the specification) and ask for an implementation of that one
-   function. Small, focused requests work best.
-2. Make sure you understand every line you commit. Reviewers will ask "why this line?".
-3. Never let the assistant edit tests or core files, weaken assertions, or hard-code expected
-   values to "make tests pass".
-4. Do not paste secrets, tokens or private data into an assistant.
-5. If the assistant claims a fact about a paper, check it in the paper before you put it in a
-   docstring or the docs.
-
-## 7. Pull request checklist (copy into your PR description)
-
-```
-- [ ] Only my card's files changed (`git diff --stat main`)
-- [ ] `pytest tests/teammates/<my card test file> -v`: all passed, 0 skipped (paste the summary line)
-- [ ] `ruff check <my files>`: All checks passed!
-- [ ] Docstrings still match the behaviour
-- [ ] No data / cache / large files committed
+```bash
+.venv/bin/python -m kfactors.bench all --config configs/ci.yaml --out /tmp/kfactors_ci
 ```
 
-## 8. Getting help
+## Linting
 
-* Read your card in `docs/tasks/`, then `docs/design.md` for the interfaces.
-* If you are stuck for more than about 30 minutes, push your branch and open a **draft** PR with
-  a question. Showing the failing output is the fastest way to get help.
+```bash
+.venv/bin/ruff check src tests
+.venv/bin/ruff check --fix src tests   # apply the automatic fixes
+```
+
+The ruff settings are in `pyproject.toml` (line length 100, Python 3.11 target).
+
+## Coding conventions
+
+* **Docstrings.** Public functions and classes have numpy-style docstrings with parameters,
+  return values and raised exceptions. Where the code implements a method from a paper, cite
+  the paper and the section or equation. Keep docstrings in sync with the behaviour.
+* **Units and shapes.** Returns are simple returns in decimals (0.01 = 1%). Data matrices are
+  `n x p`: rows are dates, columns are assets.
+* **No look-ahead.** A strategy may only use the `window`, `model` and `context` it receives.
+  The leakage test in `tests/test_engine.py` must keep passing.
+* **Fail loudly.** Invalid input raises `ValueError` or `TypeError` with a clear message. Do not
+  return NaN weights or swallow exceptions with a bare `except:`. A rule that cannot be applied
+  as designed emits a `kfactors.rules.base.RuleWarning`.
+* **Deterministic.** Every stochastic function takes `random_state` and normalises it with
+  `kfactors.utils.check_random_state`. Never use the global numpy random state.
+* **No `print` in library code.** Use warnings, or `logging` in the benchmark CLI.
+* **Public API.** Keep signatures backwards compatible: add new options as keyword arguments
+  with defaults. Update [`docs/design.md`](https://github.com/nabdullaev/kfactors/blob/main/docs/design.md) in the same pull request when an
+  interface or a documented behaviour changes.
+* **Dependencies.** The runtime dependency list is short on purpose. Open an issue before
+  adding a new one.
+* **Tests.** Every bug fix and every new feature comes with a test. Offline tests use the small
+  synthetic files in `tests/fixtures/` or monkeypatch the download layer
+  (`kfactors.data.cache._http_get`). Mark tests that need internet with
+  `@pytest.mark.network` and long-running ones with `@pytest.mark.slow`.
+* **Repository hygiene.** Do not commit downloaded data, caches (`results/cache/` is ignored),
+  `.venv/`, API keys or passwords; benchmark outputs belong in `results/` only.
+
+New selection rules are registered with the `kfactors.rules.base.register` decorator and have
+the signature `rule(Z, *, kmax, **options) -> KResult`. New strategies subclass
+`kfactors.strategy.Strategy` and implement `weights(window, model, context)`;
+`src/kfactors/strategies/_template.py` is a minimal working example. Per-run state belongs in
+`context.state`, not on `self`.
+
+## Pull requests
+
+1. Fork the repository (or create a branch if you have write access) and start from an
+   up-to-date `main`:
+
+   ```bash
+   git switch main && git pull
+   git switch -c fix-onatski-small-panels
+   ```
+
+2. Make focused commits with clear messages. Keep unrelated changes in separate pull requests.
+3. Before pushing, run `ruff check src tests` and `pytest -q`.
+4. Push the branch and open a pull request against `main`. Describe what changed and why, link
+   the related issue, and paste the pytest summary line.
+5. CI must pass before a maintainer reviews. Address review comments by pushing more commits to
+   the same branch; the pull request updates automatically.
+
+Checklist for the pull-request description:
+
+```
+- [ ] `ruff check src tests`: All checks passed!
+- [ ] `pytest -q`: all passed (summary line pasted below)
+- [ ] New or changed behaviour is covered by tests
+- [ ] Docstrings and docs/design.md match the behaviour
+- [ ] No data, caches or large files committed
+```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `main` and on every pull request:
+
+* **tests** (Python 3.11, 3.12 and 3.13 on ubuntu-latest): `pip install -e ".[dev]"`,
+  `ruff check src tests`, then
+  `pytest -m "not network and not slow" --cov=kfactors --cov-report=term-missing --cov-fail-under=85`.
+* **wheel install** (Python 3.11): builds the wheel, installs it into a clean virtual
+  environment and runs the test suite from a directory outside the checkout, so a missing
+  package-data file fails the build.
+
+CI does not run the `network` and `slow` tests. Run them locally when you change the data
+loaders or the benchmark.
+
+## Reporting bugs
+
+Open an issue with a minimal example that reproduces the problem (a synthetic panel from
+`kfactors.sim.simulate` is ideal), the expected and the actual result, and the versions of
+kfactors (`python -c "import kfactors; print(kfactors.__version__)"`), Python and numpy.
+
+## Licence
+
+By contributing you agree that your contribution is released under the project's
+[MIT License](https://github.com/nabdullaev/kfactors/blob/main/LICENSE).

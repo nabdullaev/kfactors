@@ -112,9 +112,9 @@ def parallel(Z, *, kmax: int, null: str = "iid", n_perm: int = 100, quantile: fl
       periodogram, not of a Marchenko-Pastur bulk): at 250 x 500 with a market factor the
       second null quantile was ~15% above the ``"iid"`` one, so weak factors can be missed.
     * ``"block"`` - moving-block bootstrap of each column (Kunsch 1989), block length
-      ``block_size`` (default ``ceil(sqrt(n))``; development versions before 2026-11-03 used
-      ``ceil(n ** (1/3))``, which was far too short when ``p >= n``: 14-20 spurious factors on
-      AR(0.5) noise at 250 x 250 / 250 x 500). Columns are re-centred and rescaled to their
+      ``block_size`` (default ``ceil(sqrt(n))``; the shorter ``ceil(n ** (1/3))`` is far too
+      short when ``p >= n``: 14-20 spurious factors on AR(0.5) noise at 250 x 250 /
+      250 x 500). Columns are re-centred and rescaled to their
       original standard deviation. Blocks cut the autocorrelation at their joins and understate
       low-frequency power, which drives the top eigenvalues when ``p >= n``; even the longer
       default still over-counts on AR(0.5) noise at 250 x 500. Prefer ``"circular"`` there.

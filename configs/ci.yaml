@@ -45,7 +45,7 @@ real:
           strategy: kfactors.strategies.sdf:TangencyPCA
           metric: sharpe_net
           k_grid: "0..6"
-        # card A (teammate): skipped with a message until MinVariance.weights is implemented
+        # minimum-variance risk evaluator on the same panel
         - name: minvar_w60
           strategy: kfactors.strategies.minvar:MinVariance
           strategy_kwargs: {residual: diag}
