@@ -1,8 +1,4 @@
-"""Acceptance tests for Card A: ``kfactors.strategies.minvar.MinVariance``.
-
-All tests skip while ``MinVariance.weights`` raises ``NotImplementedError``.
-Run: ``.venv/bin/python -m pytest tests/teammates/test_card_A_minvar.py -v``
-"""
+"""Tests for ``kfactors.strategies.minvar.MinVariance`` (global minimum-variance portfolio)."""
 from __future__ import annotations
 
 import numpy as np
@@ -13,20 +9,6 @@ from kfactors.model import FactorModel
 from kfactors.sim import SimSpec, simulate
 from kfactors.strategies.minvar import MinVariance
 from kfactors.strategy import Context, Strategy
-
-
-@pytest.fixture(autouse=True)
-def _skip_until_implemented(make_panel):
-    """Skip the whole module while the card is a stub (any other error still fails)."""
-    R = np.random.default_rng(0).normal(0, 0.01, (20, 4))
-    window = make_panel(R)
-    model = FactorModel(1).fit(R)
-    try:
-        MinVariance().weights(window, model, Context(date=window.returns.index[-1], k=1))
-    except NotImplementedError:
-        pytest.skip("Card A not implemented yet: MinVariance.weights raises NotImplementedError")
-    except Exception:
-        pass
 
 
 def _gmv(window, k, residual="diag"):

@@ -1,17 +1,20 @@
-"""Card C (teammate): baseline k-selectors built on established third-party libraries.
+"""Baseline k-selectors built on established third-party libraries.
 
-These wrappers let us cross-check :mod:`kfactors.rules` against independent implementations
+These wrappers cross-check :mod:`kfactors.rules` against independent implementations
 (scikit-learn, statsmodels, optht, horns) and add them to the benchmark leaderboard as
 "what a practitioner would do with off-the-shelf tools". Every function takes an ``n x p``
 returns matrix (rows = time, columns = assets; ndarray or DataFrame, no NaN) and returns an
 ``int`` number of factors, or ``None`` when the method cannot be applied (the reason is reported
 with a :class:`BaselineUnavailableWarning`).
 
-Pre-processing convention (must match ``kfactors.select_k`` so results are comparable): when
-``standardize=True`` (default) use ``Z, _, _ = kfactors.utils.preprocess(X, standardize=True)``
-(column-centred, divided by the ddof=0 standard deviation, i.e. the correlation matrix); with
-``standardize=False`` only centre the columns. ``preprocess`` already raises ``ValueError`` on
-NaN/inf, fewer than 3 rows or 2 columns and zero-variance columns.
+Pre-processing matches ``kfactors.select_k`` so that results are comparable.
+:func:`sklearn_variance_share`, :func:`sklearn_mle` and :func:`optht_threshold` use
+``Z, _, _ = kfactors.utils.preprocess(X, standardize=standardize)``: with
+``standardize=True`` (default) the columns are centred and divided by their ddof=0 standard
+deviation (correlation PCA); with ``standardize=False`` they are only centred. ``preprocess``
+raises ``ValueError`` on NaN/inf, fewer than 3 rows or 2 columns and zero-variance columns.
+:func:`statsmodels_bai_ng` and :func:`horns_parallel` pass the raw data, validated with
+``kfactors.utils.as_2d_array``, because statsmodels and horns centre and scale it themselves.
 
 References
 ----------
@@ -25,9 +28,6 @@ References
   Psychometrika 30(2), 179-185 (``horns.parallel_analysis``).
 * Gavish, M. & Donoho, D. L. (2014), "The optimal hard threshold for singular values is
   4/sqrt(3)", IEEE Trans. Inf. Theory 60(8), 5040-5053 (``optht.optht``).
-
-TODO (Card C): implement the five functions below. See ``docs/tasks/card_C_baselines.md`` and
-``tests/teammates/test_card_C_baselines.py``.
 """
 from __future__ import annotations
 
@@ -41,11 +41,7 @@ import kfactors.utils
 
 
 class BaselineUnavailableWarning(UserWarning):
-    """Emitted (via :func:`warnings.warn`) when a baseline returns ``None``; the message says why.
-
-    Already implemented: use it as
-    ``warnings.warn("sklearn_mle needs n >= p ...", BaselineUnavailableWarning, stacklevel=2)``.
-    """
+    """Emitted when a baseline cannot be applied and returns ``None``; the message says why."""
 
 
 def sklearn_variance_share(X, share: float = 0.9, *, standardize: bool = True) -> int:
@@ -98,10 +94,10 @@ def sklearn_mle(X, *, standardize: bool = True) -> int | None:
     Returns
     -------
     int or None
-        The MLE dimension. ``None`` when ``n < p``: scikit-learn only supports
-        ``n_components="mle"`` if ``n_samples >= n_features``. In that case emit a
-        :class:`BaselineUnavailableWarning` whose message contains ``"n < p"`` and the actual
-        shape, then return ``None`` (never let scikit-learn's ``ValueError`` escape).
+        The MLE dimension. ``None`` when ``n < p``, because scikit-learn only supports
+        ``n_components="mle"`` if ``n_samples >= n_features``. In that case a
+        :class:`BaselineUnavailableWarning` is emitted whose message contains ``"n < p"`` and
+        the actual shape; scikit-learn is not called.
 
     Raises
     ------
@@ -129,14 +125,15 @@ def statsmodels_bai_ng(X, criterion: str = "IC_p2", kmax: int = 20, *,
                        standardize: bool = True) -> int:
     """Bai & Ng (2002) information criterion computed by statsmodels.
 
-    ``kmax`` is first clipped exactly like kfactors does:
-    ``kmax_eff = kfactors.rules.base.effective_kmax(n, p, kmax)``. Then
-    ``pc = statsmodels.multivariate.pca.PCA(pd.DataFrame(A), ncomp=kmax_eff,
+    The number of components is capped exactly like :func:`kfactors.rules.econometric.bai_ng`
+    does: ``kmax_eff = kfactors.rules.base.effective_kmax(n, p, kmax)``, ``m = min(n - 1, p)``
+    and ``kmax_bn = min(kmax_eff, max(1, m // 2))``. Then
+    ``pc = statsmodels.multivariate.pca.PCA(pd.DataFrame(A), ncomp=kmax_bn,
     standardize=standardize, demean=True)`` with ``A = kfactors.utils.as_2d_array(X)`` and
-    ``k = int(pc.ic[criterion].to_numpy().argmin())``. Passing a DataFrame makes ``pc.ic`` a
-    DataFrame with columns ``IC_p1, IC_p2, IC_p3`` (with an ndarray input it is a plain
-    ``(kmax_eff + 1) x 3`` array); row ``r`` is ``k = r``, starting at 0. statsmodels does its
-    own standardisation (ddof=0, identical to kfactors), so pass the raw data, not ``Z``.
+    ``k = int(pc.ic[criterion].to_numpy().argmin())``. Because a DataFrame is passed,
+    ``pc.ic`` is a DataFrame with columns ``IC_p1, IC_p2, IC_p3`` and ``kmax_bn + 1`` rows; row
+    ``r`` is ``k = r``, starting at 0. statsmodels centres and standardises the raw data itself
+    (ddof=0, identical to kfactors).
 
     Parameters
     ----------
@@ -144,20 +141,30 @@ def statsmodels_bai_ng(X, criterion: str = "IC_p2", kmax: int = 20, *,
     criterion : {"IC_p1", "IC_p2", "IC_p3"}
         statsmodels only computes the three ``IC_p`` criteria (not ``PC_p``).
     kmax : int, default 20
+        Requested maximum number of factors, ``>= 1``; capped at ``kmax_bn`` as above.
     standardize : bool, default True
 
     Returns
     -------
     int
-        ``0 <= k <= kmax_eff``. Must equal
+        ``0 <= k <= kmax_bn``. Equals
         ``kfactors.select_k(X, "bai_ng", criterion=criterion, kmax=kmax,
-        standardize=standardize).k``.
+        standardize=standardize).k`` on panels with ``min(n - 1, p) >= 3``. On smaller panels
+        kfactors returns 0 with a warning, while this function still takes the argmin over
+        ``k = 0, 1``.
 
     Raises
     ------
     ValueError
-        Unknown ``criterion``, ``kmax < 1`` or invalid ``X`` (validate ``X`` with
-        ``kfactors.utils.as_2d_array`` first so NaN raises ``ValueError``).
+        Unknown ``criterion``, ``kmax < 1``, or ``X`` that is not a finite 2-D array with at
+        least 3 rows and 2 columns.
+    TypeError
+        If ``kmax`` is not an integer.
+
+    Notes
+    -----
+    Unlike the other baselines, ``X`` is not checked for zero-variance columns. With
+    ``standardize=True`` such a column makes the statsmodels computation fail.
     """
     if criterion not in ("IC_p1", "IC_p2", "IC_p3"):
         raise ValueError("criterion must be IC_p1, IC_p2 or IC_p3")
@@ -186,9 +193,9 @@ def statsmodels_bai_ng(X, criterion: str = "IC_p2", kmax: int = 20, *,
 def horns_parallel(X, n_sim: int = 1000, quantile: float = 0.95) -> int | None:
     """Horn (1965) parallel analysis via the optional ``horns`` package.
 
-    ``int(horns.parallel_analysis(Xa, simulations=n_sim, analysis_type="pca",
-    quantile=quantile))`` where ``Xa = kfactors.utils.as_2d_array(X)`` (horns computes the
-    correlation matrix itself, so no standardisation here).
+    Returns ``int(horns.parallel_analysis(A, simulations=n_sim, analysis_type="pca",
+    quantile=quantile))`` with ``A = kfactors.utils.as_2d_array(X)``. horns computes the
+    correlation matrix itself, so the raw data are passed without standardisation.
 
     Parameters
     ----------
@@ -202,21 +209,22 @@ def horns_parallel(X, n_sim: int = 1000, quantile: float = 0.95) -> int | None:
     -------
     int or None
         Number of components retained by horns. ``None`` if ``import horns`` fails
-        (``ImportError``): emit a :class:`BaselineUnavailableWarning` whose message contains
-        ``"horns"`` and ``"not installed"`` and return ``None``.
+        (``ImportError``); a :class:`BaselineUnavailableWarning` whose message contains
+        ``"horns"`` and ``"not installed"`` is emitted in that case.
 
     Raises
     ------
     ValueError
-        Invalid ``n_sim``/``quantile`` or ``X``.
+        Invalid ``n_sim``, ``quantile`` or ``X``. These checks run before ``horns`` is
+        imported, so they also apply when it is not installed.
 
     Notes
     -----
-    ``horns`` is optional and **not installable in the project environment**: horns 0.6.0
-    requires ``numpy<2`` and ``numba``, while kfactors uses numpy 2.x. horns uses numba's
-    internal random generator, so its output is not reproducible with a seed. Import it inside
-    the function (``import horns``), never at module level, so ``kfactors.baselines`` imports
-    fine without it. Our own seeded implementation is ``kfactors.select_k(X, "parallel")``.
+    ``horns`` is optional and is not part of the dev extras: horns 0.6.0 requires
+    ``numpy<2`` and ``numba``, while the project environment uses numpy 2.x. horns uses
+    numba's internal random generator, so its output is not reproducible with a seed. It is
+    imported inside the function, not at module level, so ``kfactors.baselines`` imports
+    without it. The seeded kfactors implementation is ``kfactors.select_k(X, "parallel")``.
     """
     if n_sim < 1:
         raise ValueError("n_sim must be at least 1")
@@ -245,15 +253,16 @@ def horns_parallel(X, n_sim: int = 1000, quantile: float = 0.95) -> int | None:
         )
     )
 
+
 def optht_threshold(X, *, standardize: bool = True) -> int:
     """Gavish & Donoho (2014) optimal hard threshold (unknown noise) via ``optht``.
 
     With ``Z`` pre-processed as in the module docstring, ``n, p = Z.shape``,
     ``m = min(n - 1, p)`` (centring removes one degree of freedom, so only ``m`` singular values
     are non-trivial), ``sv = np.linalg.svd(Z, compute_uv=False)[:m]`` and
-    ``beta = m / max(n - 1, p)``, return ``int(optht.optht(beta, sv=sv, sigma=None))``.
-    ``optht`` raises ``ValueError`` when no singular value exceeds the cutoff; return ``0`` in
-    that case.
+    ``beta = m / max(n - 1, p)``, returns ``int(optht.optht(beta, sv=sv, sigma=None))``.
+    ``optht`` raises ``ValueError`` when no singular value exceeds the cutoff; ``0`` is
+    returned in that case.
 
     Parameters
     ----------

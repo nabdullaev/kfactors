@@ -1,8 +1,4 @@
-"""Shared fixtures for the teammate acceptance tests (Cards A, B, C).
-
-Every acceptance test **skips** (instead of failing) while the corresponding card still raises
-``NotImplementedError``. As soon as a function is implemented, its tests run for real.
-"""
+"""Shared fixtures for the strategy tests (test_minvar.py, test_statarb.py)."""
 from __future__ import annotations
 
 import numpy as np
@@ -10,6 +6,7 @@ import pandas as pd
 import pytest
 
 from kfactors.data.panel import Panel
+from kfactors.engine import WalkForward, WalkForwardConfig
 
 
 def _panel(R, *, prefix: str = "A", start: str = "2021-01-01", freq: str = "D",
@@ -51,19 +48,8 @@ def factor_returns():
 
 @pytest.fixture
 def run_engine():
-    """Run ``WalkForward(panel, strategy, config).run(k)``; skip if the core engine is a stub.
-
-    Card tests that go through the engine need ``kfactors.engine`` (implemented by the core
-    team). If it still raises ``NotImplementedError`` the test is skipped with a clear message.
-    """
+    """Factory: ``run_engine(panel, strategy, k, **config)`` runs
+    ``WalkForward(panel, strategy, WalkForwardConfig(**config)).run(k)``."""
     def run(panel, strategy, k, **config):
-        from kfactors.engine import WalkForward, WalkForwardConfig
-        cfg = WalkForwardConfig(**config)
-        try:
-            return WalkForward(panel, strategy, cfg).run(k)
-        except NotImplementedError as exc:
-            msg = str(exc)
-            if "Card" in msg:   # the card itself (strategy) is still a stub
-                pytest.skip(f"card not implemented yet: {msg}")
-            pytest.skip(f"core walk-forward engine not implemented yet: {msg!r}")
+        return WalkForward(panel, strategy, WalkForwardConfig(**config)).run(k)
     return run

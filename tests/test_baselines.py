@@ -1,8 +1,4 @@
-"""Acceptance tests for Card C: ``kfactors.baselines`` (third-party k-selectors).
-
-Each test skips while the function it exercises raises ``NotImplementedError``.
-Run: ``.venv/bin/python -m pytest tests/teammates/test_card_C_baselines.py -v``
-"""
+"""Tests for ``kfactors.baselines`` (k-selectors built on third-party libraries)."""
 from __future__ import annotations
 
 import sys
@@ -24,14 +20,6 @@ from kfactors.baselines import (
 )
 from kfactors.rules import select_k
 from kfactors.sim import SimSpec, simulate
-
-
-def call(fn, *args, **kwargs):
-    """Call ``fn``; skip the test if that function of the card is not implemented yet."""
-    try:
-        return fn(*args, **kwargs)
-    except NotImplementedError as exc:
-        pytest.skip(f"Card C function not implemented yet: {exc}")
 
 
 def panels():
@@ -61,7 +49,7 @@ def assert_int(k, lo=0, hi=None):
 @pytest.mark.parametrize("standardize", [True, False])
 @pytest.mark.parametrize("label, X, k_true", PANELS, ids=IDS)
 def test_variance_share_agrees_with_kfactors(label, X, k_true, share, standardize):
-    k = call(sklearn_variance_share, X, share=share, standardize=standardize)
+    k = sklearn_variance_share(X, share=share, standardize=standardize)
     assert_int(k, lo=1)
     ref = select_k(X, "variance_share", share=share, standardize=standardize)
     assert k == ref.info["k_uncapped"]
@@ -75,27 +63,27 @@ def test_variance_share_matches_cumulative_eigenvalues():
     cum = np.cumsum(ev) / ev.sum()
     for share in (0.3, 0.6, 0.95):
         expected = int(np.argmax(cum > share)) + 1
-        assert call(sklearn_variance_share, X, share=share) == expected
+        assert sklearn_variance_share(X, share=share) == expected
 
 
 def test_variance_share_dataframe_and_validation():
     X = PANELS[1][1]
     df = pd.DataFrame(X, columns=[f"a{i}" for i in range(X.shape[1])])
-    assert call(sklearn_variance_share, df) == call(sklearn_variance_share, X)
+    assert sklearn_variance_share(df) == sklearn_variance_share(X)
     for bad in (0.0, 1.0, 1.5, -0.1):
         with pytest.raises(ValueError):
-            call(sklearn_variance_share, X, share=bad)
+            sklearn_variance_share(X, share=bad)
     Xn = X.copy()
     Xn[3, 4] = np.nan
     with pytest.raises(ValueError):
-        call(sklearn_variance_share, Xn)
+        sklearn_variance_share(Xn)
 
 
 # ================================================================ sklearn_mle
 def test_mle_returns_none_when_n_less_than_p():
     X = PANELS[2][1]                                  # n=80, p=200
     with pytest.warns(BaselineUnavailableWarning, match="n < p"):
-        assert call(sklearn_mle, X) is None
+        assert sklearn_mle(X) is None
 
 
 def test_mle_matches_sklearn_directly():
@@ -111,7 +99,7 @@ def test_mle_matches_sklearn_directly():
             expected = PCA(n_components="mle", svd_solver="full").fit(Z).n_components_
             with warnings.catch_warnings():
                 warnings.simplefilter("error", BaselineUnavailableWarning)
-                k = call(sklearn_mle, X, standardize=standardize)
+                k = sklearn_mle(X, standardize=standardize)
             assert_int(k)
             assert k == expected, label
 
@@ -120,7 +108,7 @@ def test_mle_recovers_planted_k_with_homoscedastic_noise():
     """Minka's evidence assumes isotropic noise; with gauss noise, n >> p it finds k exactly."""
     for seed, k_true in [(0, 2), (1, 3), (2, 5)]:
         d = simulate(SimSpec(n=600, p=30, k=k_true, noise="gauss"), random_state=seed)
-        assert call(sklearn_mle, d.X, standardize=False) == k_true
+        assert sklearn_mle(d.X, standardize=False) == k_true
 
 
 def test_mle_square_panel_is_supported():
@@ -128,7 +116,7 @@ def test_mle_square_panel_is_supported():
     X = rng.normal(size=(40, 40))
     with warnings.catch_warnings():
         warnings.simplefilter("error", BaselineUnavailableWarning)
-        assert_int(call(sklearn_mle, X))
+        assert_int(sklearn_mle(X))
 
 
 # ================================================================ statsmodels_bai_ng
@@ -136,7 +124,7 @@ def test_mle_square_panel_is_supported():
 @pytest.mark.parametrize("standardize", [True, False])
 @pytest.mark.parametrize("label, X, k_true", PANELS, ids=IDS)
 def test_bai_ng_agrees_with_kfactors(label, X, k_true, criterion, standardize):
-    k = call(statsmodels_bai_ng, X, criterion=criterion, kmax=12, standardize=standardize)
+    k = statsmodels_bai_ng(X, criterion=criterion, kmax=12, standardize=standardize)
     ref = select_k(X, "bai_ng", criterion=criterion, kmax=12, standardize=standardize)
     assert_int(k, hi=ref.info["kmax_effective"])
     assert k == ref.k
@@ -148,34 +136,34 @@ def test_bai_ng_recovers_planted_k():
     for label, X, k_true in PANELS:
         if label.endswith("_t"):
             continue
-        assert call(statsmodels_bai_ng, X) == k_true, label
+        assert statsmodels_bai_ng(X) == k_true, label
 
 
 def test_bai_ng_kmax_is_clipped_like_kfactors():
     rng = np.random.default_rng(8)
     X = rng.normal(size=(12, 30)) + np.outer(rng.normal(size=12), rng.normal(size=30))
-    k = call(statsmodels_bai_ng, X, kmax=50)          # kmax_eff = min(50, 11 - 2) = 9
+    k = statsmodels_bai_ng(X, kmax=50)    # kmax_eff = min(50, 11 - 2) = 9
     assert k == select_k(X, "bai_ng", kmax=50).k
-    assert k <= 9
+    assert k <= 5                         # kmax_bn = min(kmax_eff, 11 // 2) = 5
 
 
 def test_bai_ng_validation():
     X = PANELS[0][1]
     with pytest.raises(ValueError):
-        call(statsmodels_bai_ng, X, criterion="PC_p2")
+        statsmodels_bai_ng(X, criterion="PC_p2")
     with pytest.raises(ValueError):
-        call(statsmodels_bai_ng, X, kmax=0)
+        statsmodels_bai_ng(X, kmax=0)
     Xn = X.copy()
     Xn[0, 0] = np.inf
     with pytest.raises(ValueError):
-        call(statsmodels_bai_ng, Xn)
+        statsmodels_bai_ng(Xn)
 
 
 # ================================================================ optht_threshold
 @pytest.mark.parametrize("standardize", [True, False])
 @pytest.mark.parametrize("label, X, k_true", PANELS, ids=IDS)
 def test_optht_agrees_with_kfactors_gavish_donoho(label, X, k_true, standardize):
-    k = call(optht_threshold, X, standardize=standardize)
+    k = optht_threshold(X, standardize=standardize)
     ref = select_k(X, "gavish_donoho", standardize=standardize)
     assert_int(k, hi=min(X.shape[0] - 1, X.shape[1]))
     assert k == ref.info["k_uncapped"]
@@ -197,7 +185,7 @@ def test_optht_uses_n_minus_one_aspect_ratio():
         mp.setattr(optht_pkg, "optht", spy)
         if isinstance(getattr(baselines, "optht", None), types.FunctionType):
             mp.setattr(baselines, "optht", spy)        # `from optht import optht` at top level
-        call(optht_threshold, X)
+        optht_threshold(X)
     finally:
         mp.undo()
     assert calls, "optht_threshold must call optht.optht(beta, sv=..., sigma=None)"
@@ -212,7 +200,7 @@ def test_optht_returns_zero_when_nothing_survives():
     """A rank-deficient-looking pure-noise panel where no singular value clears the cutoff."""
     rng = np.random.default_rng(11)
     X = rng.normal(size=(400, 20))
-    k = call(optht_threshold, X)
+    k = optht_threshold(X)
     assert k == 0
 
 
@@ -220,7 +208,7 @@ def test_optht_returns_zero_when_nothing_survives():
 def test_horns_missing_returns_none(monkeypatch):
     monkeypatch.setitem(sys.modules, "horns", None)    # makes `import horns` raise ImportError
     with pytest.warns(BaselineUnavailableWarning, match="not installed"):
-        assert call(horns_parallel, PANELS[0][1]) is None
+        assert horns_parallel(PANELS[0][1]) is None
 
 
 def test_horns_wiring_with_fake_package(monkeypatch):
@@ -238,7 +226,7 @@ def test_horns_wiring_with_fake_package(monkeypatch):
     fake.parallel_analysis = parallel_analysis
     monkeypatch.setitem(sys.modules, "horns", fake)
     X = PANELS[0][1]
-    k = call(horns_parallel, pd.DataFrame(X), n_sim=123, quantile=0.9)
+    k = horns_parallel(pd.DataFrame(X), n_sim=123, quantile=0.9)
     assert k == 4 and type(k) is int
     assert seen["simulations"] == 123 and seen["quantile"] == 0.9
     assert seen["analysis_type"] == "pca"
@@ -249,13 +237,13 @@ def test_horns_validation(monkeypatch):
     monkeypatch.setitem(sys.modules, "horns", None)
     for kw in ({"n_sim": 0}, {"quantile": 1.0}, {"quantile": 0.0}):
         with pytest.raises(ValueError):
-            call(horns_parallel, PANELS[0][1], **kw)
+            horns_parallel(PANELS[0][1], **kw)
 
 
 def test_horns_real_package_if_installed():
     pytest.importorskip("horns")
     d = simulate(SimSpec(n=300, p=30, k=3, noise="gauss"), random_state=0)
-    k = call(horns_parallel, d.X, n_sim=200)
+    k = horns_parallel(d.X, n_sim=200)
     assert abs(k - select_k(d.X, "parallel", random_state=0).k) <= 1
 
 

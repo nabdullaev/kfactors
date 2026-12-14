@@ -1,4 +1,4 @@
-"""Card A (teammate): global minimum-variance portfolio built on the factor-model covariance.
+"""Global minimum-variance portfolio built on the factor-model covariance.
 
 This strategy is the **risk evaluator** of the k-curve: for each number of factors ``k`` the
 walk-forward engine fits a :class:`~kfactors.model.FactorModel` with ``k`` factors, this strategy
@@ -17,15 +17,12 @@ derivation of the efficient portfolio frontier", J. Financial and Quantitative A
     w = S^{-1} 1 / (1' S^{-1} 1).
 
 With ``p >= n`` the sample covariance is singular, so ``S`` must be a structured estimate. Here
-``S = B Cov(F) B' + D`` comes from the PCA factor model (Fan, Liao & Mincheva 2013, "Large
-covariance estimation by thresholding principal orthogonal complements", JRSS-B 75(4), use the
-same structure), which is positive definite for every ``k`` because ``D`` has a strictly
-positive diagonal. Its quality as a risk model depends on ``k``, which is exactly what the
-k-curve measures (see also Ledoit & Wolf 2004 and Clarke, de Silva & Thorley 2011 for
+``S = B Cov(F) B' + D`` comes from the PCA factor model, the same structure as in Fan, Liao &
+Mincheva (2013), "Large covariance estimation by thresholding principal orthogonal
+complements", JRSS-B 75(4). It is positive definite for every ``k`` because ``D`` has a
+strictly positive diagonal. Its quality as a risk model depends on ``k``, which is exactly what
+the k-curve measures (see also Ledoit & Wolf 2004 and Clarke, de Silva & Thorley 2011 for
 minimum-variance portfolios built on factor covariances).
-
-TODO (Card A): implement :meth:`MinVariance.weights`. See ``docs/tasks/card_A_minvar.md`` and the
-acceptance tests in ``tests/teammates/test_card_A_minvar.py``.
 """
 from __future__ import annotations
 
@@ -50,8 +47,7 @@ class MinVariance(Strategy):
     Raises
     ------
     ValueError
-        If ``residual`` is not one of ``"diag"``, ``"ledoit_wolf"`` (raised in ``__init__``,
-        already implemented).
+        If ``residual`` is not one of ``"diag"``, ``"ledoit_wolf"`` (raised in ``__init__``).
 
     Examples
     --------
@@ -77,7 +73,7 @@ class MinVariance(Strategy):
             Past data only (rows up to and including ``context.date``) for the current
             universe. ``window.returns`` is a complete ``n x p`` DataFrame (no NaN).
         model : kfactors.model.FactorModel
-            Already fitted on ``window.returns`` with ``context.k`` factors. Do **not** refit it.
+            Already fitted on ``window.returns`` with ``context.k`` factors. It is not refitted.
         context : kfactors.strategy.Context
             Decision date, ``k`` and scratch state (not needed by this strategy).
 
@@ -86,24 +82,22 @@ class MinVariance(Strategy):
         pandas.Series
             Index exactly ``window.returns.columns`` (same order), float dtype, all finite,
             ``weights.sum() == 1`` (up to rounding). Short positions (negative weights) are
-            allowed. ``name`` should be ``self.name``.
+            allowed. The Series name is ``self.name``.
 
         Raises
         ------
         ValueError
-            If the solution is not finite or ``1' S^{-1} 1`` is not positive (cannot happen for
-            a positive definite ``S``, but never return NaN weights silently).
+            If the solution is not finite or ``1' S^{-1} 1`` is not positive. This cannot
+            happen for a positive definite ``S``; the check makes sure NaN weights are never
+            returned silently.
+        numpy.linalg.LinAlgError
+            If ``S`` is exactly singular.
 
         Notes
         -----
-        Step-by-step plan (TODO, Card A):
-
-        1. ``S = model.covariance(residual=self.residual)``  -> ``p x p`` numpy array.
-        2. ``ones = np.ones(p)``; solve the linear system ``S x = ones`` with
-           ``np.linalg.solve`` (do **not** compute ``np.linalg.inv(S)``; solving is faster and
-           more accurate).
-        3. ``w = x / x.sum()``; check ``np.isfinite(w).all()`` and ``x.sum() > 0``.
-        4. Return ``pd.Series(w, index=window.returns.columns, name=self.name)``.
+        The linear system ``S x = 1`` is solved with :func:`numpy.linalg.solve` (faster and
+        more accurate than forming ``S^{-1}``), and ``w = x / sum(x)``, since
+        ``sum(x) = 1' S^{-1} 1``.
         """
         S = model.covariance(residual=self.residual)
 

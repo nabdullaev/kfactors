@@ -1,4 +1,4 @@
-"""Card B (teammate): Avellaneda & Lee (2010) residual mean-reversion (s-score) stat-arb.
+"""Avellaneda & Lee (2010) residual mean-reversion (s-score) statistical arbitrage.
 
 This strategy is the **trading evaluator** of the k-curve: the residuals of a PCA factor model
 with ``k`` factors are treated as mean-reverting, and the trading rule bets on their reversion.
@@ -27,12 +27,9 @@ market", Quantitative Finance 10(7), 761-782; Sec. 2-4 and the estimation append
 7. Every residual position is hedged with the eigenportfolios: ``+1`` dollar of asset ``i``
    comes with ``-beta_ij`` dollars of eigenportfolio ``j``, so the book is factor-neutral.
 
-The module is split into small functions that can be implemented and tested one by one:
+The pipeline is split into small functions that are tested separately:
 :func:`fit_ar1` -> :func:`s_scores` -> :func:`update_positions` -> :func:`hedge_weights` ->
 :meth:`ResidualReversion.weights`.
-
-TODO (Card B): implement the five functions/methods that raise ``NotImplementedError``. See
-``docs/tasks/card_B_statarb.md`` and ``tests/teammates/test_card_B_statarb.py``.
 """
 from __future__ import annotations
 
@@ -61,7 +58,7 @@ def fit_ar1(x) -> tuple[float, float, float]:
     a, b, var_zeta : float
         OLS intercept and slope of ``x[1:]`` on ``[1, x[:-1]]`` and the variance of the
         regression residuals ``zeta`` with ``ddof=0`` (i.e. ``mean(zeta**2)``). If ``x[:-1]`` is
-        constant (slope not identified) return ``(nan, nan, nan)``.
+        constant, the slope is not identified and ``(nan, nan, nan)`` is returned.
 
     Raises
     ------
@@ -78,16 +75,20 @@ def fit_ar1(x) -> tuple[float, float, float]:
         a = mean(x1) - b * mean(x0)
         zeta = x1 - (a + b * x0)
 
-    TODO (Card B, step 1).
+    A constant ``x[:-1]`` is detected by exact comparison, not by a zero denominator: for
+    values such as 0.1 the floating-point mean differs from the values by rounding, so the
+    centred sum of squares is tiny but not zero.
     """
     x = np.asarray(x, dtype=float)
     if x.ndim != 1 or len(x) < 3 or not np.isfinite(x).all():
         raise ValueError("x must be a finite 1-D array with at least 3 elements")
 
     x0, x1 = x[:-1], x[1:]
+    if np.all(x0 == x0[0]):
+        return (np.nan, np.nan, np.nan)
     x0_centered = x0 - x0.mean()
     denominator = np.sum(x0_centered ** 2)
-    if denominator == 0:
+    if denominator == 0:            # differences so small that their squares underflow
         return (np.nan, np.nan, np.nan)
 
     b = float(np.sum(x0_centered * (x1 - x1.mean())) / denominator)
@@ -128,14 +129,15 @@ def s_scores(residuals, *, max_tau: float, center: bool = True) -> pd.DataFrame:
     Raises
     ------
     ValueError
-        If ``residuals`` is not 2-D, has fewer than 3 rows, contains NaN/inf, or
-        ``max_tau <= 0``.
+        If ``residuals`` is not 2-D, has fewer than 3 rows or contains NaN/inf, or if
+        ``max_tau`` is not a finite number ``> 0``.
 
     Notes
     -----
-    TODO (Card B, step 2): ``X = np.cumsum(residuals, axis=0)``; loop over columns calling
-    :func:`fit_ar1`; compute the columns above with numpy (watch out for ``log`` of
-    ``b <= 0`` and division by ``1 - b`` when ``b >= 1``: those assets are simply ineligible).
+    Each column of ``X = np.cumsum(residuals, axis=0)`` is fitted with :func:`fit_ar1`. The OU
+    mapping needs ``0 < b < 1``: for ``b <= 0`` the logarithm ``-ln(b)`` is undefined and for
+    ``b >= 1`` the series does not mean-revert (``1 - b <= 0``). Such assets, and assets whose
+    AR(1) fit is not identified, keep NaN OU parameters and are not eligible.
     """
     residuals = np.asarray(residuals, dtype=float)
     if (residuals.ndim != 2 or residuals.shape[0] < 3
@@ -203,12 +205,8 @@ def update_positions(s: pd.Series, previous: pd.Series | None = None, *,
     Raises
     ------
     ValueError
-        On invalid thresholds or ``previous`` values outside {-1, 0, 1}.
-
-    Notes
-    -----
-    TODO (Card B, step 3). Vectorise with numpy boolean masks or write a clear loop; both are
-    fine (p is at most a few thousand).
+        On invalid thresholds, if ``s`` is not a Series, if ``previous`` is neither a Series
+        nor ``None``, or if ``previous`` has values outside {-1, 0, 1}.
     """
     if not (s_open > 0 and s_close_long >= 0 and s_close_short >= 0
             and s_close_long < s_open and s_close_short < s_open):
@@ -263,7 +261,7 @@ def hedge_weights(positions, eigenportfolios, betas) -> np.ndarray:
     Raises
     ------
     ValueError
-        On shape mismatch.
+        On shape mismatch, or if any input contains NaN or inf.
 
     Notes
     -----
@@ -271,8 +269,6 @@ def hedge_weights(positions, eigenportfolios, betas) -> np.ndarray:
     holding ``q_i`` of asset ``i`` and ``-q_i beta_ij`` units of eigenportfolio ``j`` earns
     ``q_i (beta_0i + eps_i)``, so the book has zero exposure to every factor ``F_j`` on the
     regression window.
-
-    TODO (Card B, step 4).
     """
     q = np.asarray(positions, dtype=float)
     Q = np.asarray(eigenportfolios, dtype=float)
@@ -282,6 +278,8 @@ def hedge_weights(positions, eigenportfolios, betas) -> np.ndarray:
     p = len(q)
     if Q.shape != B.shape or Q.shape[0] != p:
         raise ValueError("positions, eigenportfolios and betas have incompatible shapes")
+    if not (np.isfinite(q).all() and np.isfinite(Q).all() and np.isfinite(B).all()):
+        raise ValueError("positions, eigenportfolios and betas must not contain NaN or inf")
 
     hedged = q - Q @ (B.T @ q)
     gross = np.abs(hedged).sum()
@@ -313,9 +311,9 @@ class ResidualReversion(Strategy):
     ValueError
         If ``estimation_window < MIN_ESTIMATION_ROWS``; if a threshold is not finite or the
         thresholds violate the conditions of :func:`update_positions`; or if ``max_tau`` is not
-        ``None`` and not a finite number ``> 0``. Parameters are validated here (already
-        implemented by the core team), so a bad configuration fails at construction time
-        instead of at the first decision inside the engine.
+        ``None`` and not a finite number ``> 0``. Parameters are validated here, so a bad
+        configuration fails at construction time instead of at the first decision inside the
+        engine.
 
     Notes
     -----
@@ -362,15 +360,16 @@ class ResidualReversion(Strategy):
         window : kfactors.data.Panel
             Complete past window (no NaN) for the current universe.
         model : kfactors.model.FactorModel
-            Fitted on ``window.returns`` with ``context.k`` factors. Do not refit.
+            Fitted on ``window.returns`` with ``context.k`` factors. It is not refitted.
         context : kfactors.strategy.Context
             ``context.state`` carries the positions between decisions.
 
         Returns
         -------
         pandas.Series
-            Index exactly ``window.returns.columns``; finite; gross exposure ``sum(|w|)`` is 1
-            when at least one residual position is open and 0 otherwise.
+            Index exactly ``window.returns.columns``, name ``self.name``; finite; gross
+            exposure ``sum(|w|)`` is 1 when at least one residual position is open and 0
+            otherwise.
 
         Raises
         ------
@@ -380,19 +379,19 @@ class ResidualReversion(Strategy):
 
         Notes
         -----
-        Step-by-step plan (TODO, Card B, step 5):
+        One decision runs these steps:
 
-        1. ``R = window.returns.to_numpy()``; ``L_eff = min(self.estimation_window, len(R))``;
-           validate as above.
-        2. ``resid, betas = model.residual_returns(R[-L_eff:])`` (only past rows!).
-        3. ``max_tau = L_eff / 2 if self.max_tau is None else self.max_tau`` (test ``is None``,
-           not truthiness), then
-           ``scores = s_scores(resid, max_tau=max_tau, center=self.center)``.
-        4. ``s = pd.Series(scores["s"].to_numpy(), index=window.returns.columns)``.
-        5. ``q = update_positions(s, context.state.get("positions"), s_open=..., ...)``.
-        6. Save ``context.state["positions"] = q`` and ``context.state["s_scores"] = scores``.
-        7. ``w = hedge_weights(q.to_numpy(), model.eigenportfolios(), betas)``.
-        8. Return ``pd.Series(w, index=window.returns.columns, name=self.name)``.
+        1. ``L_eff = min(estimation_window, n)``; only the last ``L_eff`` rows of the window
+           are used.
+        2. ``resid, betas = model.residual_returns(R[-L_eff:])``: residual regression on the
+           ``k`` eigenportfolio returns.
+        3. ``scores = s_scores(resid, max_tau=max_tau, center=center)`` with
+           ``max_tau = L_eff / 2`` when ``self.max_tau`` is ``None``.
+        4. ``q = update_positions(s, previous, ...)`` with ``s = scores["s"]`` indexed by
+           ``window.returns.columns``, ``previous = context.state.get("positions")`` (flat if
+           absent) and this strategy's thresholds.
+        5. ``context.state["positions"] = q`` and ``context.state["s_scores"] = scores``.
+        6. ``w = hedge_weights(q, model.eigenportfolios(), betas)``.
         """
         returns = window.returns.to_numpy()
         effective_length = min(self.estimation_window, len(returns))

@@ -1,9 +1,7 @@
-"""Acceptance tests for Card B: ``kfactors.strategies.statarb`` (Avellaneda & Lee 2010).
+"""Tests for ``kfactors.strategies.statarb`` (Avellaneda & Lee 2010 residual stat-arb).
 
-Each test skips while the function it exercises raises ``NotImplementedError``, so the card can
-be implemented step by step: fit_ar1 -> s_scores -> update_positions -> hedge_weights ->
+The sections follow the pipeline: fit_ar1 -> s_scores -> update_positions -> hedge_weights ->
 ResidualReversion.weights.
-Run: ``.venv/bin/python -m pytest tests/teammates/test_card_B_statarb.py -v``
 """
 from __future__ import annotations
 
@@ -24,14 +22,6 @@ from kfactors.strategies.statarb import (
 from kfactors.strategy import Context, Strategy
 
 L = 60  # Avellaneda-Lee estimation window
-
-
-def call(fn, *args, **kwargs):
-    """Call ``fn``; skip the test if that step of the card is not implemented yet."""
-    try:
-        return fn(*args, **kwargs)
-    except NotImplementedError as exc:
-        pytest.skip(f"Card B step not implemented yet: {exc}")
 
 
 def ou_path(n, b, a=0.0, sd=1.0, x0=0.0, seed=0):
@@ -66,14 +56,14 @@ def planted_panel(make_panel, *, n=100, p=12, b=0.7, sd=0.004, c=4.0, seed=0, ms
 def decide(window, k, strategy=None, context=None):
     model = FactorModel(k).fit(window.returns.to_numpy())
     ctx = context or Context(date=window.returns.index[-1], k=k)
-    w = call((strategy or ResidualReversion()).weights, window, model, ctx)
+    w = (strategy or ResidualReversion()).weights(window, model, ctx)
     return w, ctx, model
 
 
-# =========================================================================== step 1: fit_ar1
+# =========================================================================== fit_ar1
 def test_fit_ar1_matches_least_squares():
     x = ou_path(200, b=0.8, a=0.3, sd=0.5, seed=1)
-    a, b, v = call(fit_ar1, x)
+    a, b, v = fit_ar1(x)
     design = np.column_stack([np.ones(199), x[:-1]])
     coef, *_ = np.linalg.lstsq(design, x[1:], rcond=None)
     zeta = x[1:] - design @ coef
@@ -87,28 +77,37 @@ def test_fit_ar1_exact_noise_free():
     x[0] = 5.0
     for t in range(1, 30):
         x[t] = 0.2 + 0.5 * x[t - 1]
-    a, b, v = call(fit_ar1, x)
+    a, b, v = fit_ar1(x)
     assert (a, b) == (pytest.approx(0.2, abs=1e-9), pytest.approx(0.5, abs=1e-9))
     assert v == pytest.approx(0.0, abs=1e-12)
 
 
 def test_fit_ar1_recovers_parameters():
     x = ou_path(20000, b=0.9, a=0.1, sd=1.0, seed=2)
-    a, b, v = call(fit_ar1, x)
+    a, b, v = fit_ar1(x)
     assert b == pytest.approx(0.9, abs=0.01)
     assert a / (1 - b) == pytest.approx(1.0, abs=0.25)          # equilibrium mean a/(1-b)
     assert v == pytest.approx(1.0, abs=0.05)
 
 
 def test_fit_ar1_edge_cases():
-    out = call(fit_ar1, np.array([1.0, 1.0, 1.0, 2.0]))         # x[:-1] constant
+    out = fit_ar1(np.array([1.0, 1.0, 1.0, 2.0]))               # x[:-1] constant
     assert all(np.isnan(out))
     for bad in (np.array([1.0, 2.0]), np.array([1.0, np.nan, 2.0, 3.0]), np.ones((4, 2))):
         with pytest.raises(ValueError):
-            call(fit_ar1, bad)
+            fit_ar1(bad)
 
 
-# =========================================================================== step 2: s_scores
+@pytest.mark.parametrize("value, length", [(0.1, 61), (7.7, 10)])
+def test_fit_ar1_constant_lag_despite_rounding(value, length):
+    """A constant ``x[:-1]`` is detected even when its floating-point mean differs from the
+    value by rounding (the centred sum of squares is then tiny but not exactly zero)."""
+    x = np.full(length, value)
+    x[-1] = value + 1.0
+    assert all(np.isnan(fit_ar1(x)))
+
+
+# =========================================================================== s_scores
 def _independent_scores(E, max_tau, center):
     """Straightforward re-derivation of the AL formulas used to cross-check s_scores."""
     X = np.cumsum(E, axis=0)
@@ -136,7 +135,7 @@ def test_s_scores_match_formulas(center):
     E = np.diff(np.column_stack([ou_path(L + 1, b=bb, sd=0.01, seed=10 + j)
                                  for j, bb in enumerate(np.linspace(0.2, 0.95, p))]), axis=0)
     E = E + rng.normal(0, 1e-4, E.shape)
-    out = call(s_scores, E, max_tau=L / 2, center=center)
+    out = s_scores(E, max_tau=L / 2, center=center)
     assert isinstance(out, pd.DataFrame)
     assert list(out.columns) == list(S_SCORE_COLUMNS)
     assert list(out.index) == list(range(p))
@@ -152,7 +151,7 @@ def test_s_scores_tau_filter_and_nan_for_ineligible():
     walk = np.random.default_rng(5).normal(0, 0.01, L)          # cumulative = random walk
     alt = np.diff(ou_path(L + 1, b=-0.5, sd=0.01, seed=6))      # oscillating: b < 0
     E = np.column_stack([fast, walk, alt])
-    out = call(s_scores, E, max_tau=L / 2)
+    out = s_scores(E, max_tau=L / 2)
     assert 0 < out.loc[0, "b"] < 1 and out.loc[0, "tau"] < L / 2
     assert bool(out.loc[0, "eligible"]) and np.isfinite(out.loc[0, "s"])
     # random walk: b close to 1, mean-reversion time above L/2 -> filtered out
@@ -162,11 +161,11 @@ def test_s_scores_tau_filter_and_nan_for_ineligible():
     assert out.loc[2, "b"] < 0 and np.isnan(out.loc[2, "kappa"]) and np.isnan(out.loc[2, "m"])
     assert not out.loc[2, "eligible"] and np.isnan(out.loc[2, "s"])
     # a tiny max_tau switches everything off
-    out2 = call(s_scores, E, max_tau=0.01)
+    out2 = s_scores(E, max_tau=0.01)
     assert not out2["eligible"].any() and out2["s"].isna().all()
     # a trending cumulative residual has b >= 1 and is never eligible
     trend = np.full(L, 0.01) + 1e-6 * np.arange(L) ** 2
-    out3 = call(s_scores, np.column_stack([trend, fast]), max_tau=30)
+    out3 = s_scores(np.column_stack([trend, fast]), max_tau=30)
     assert out3.loc[0, "b"] >= 1 and not out3.loc[0, "eligible"]
     assert np.isnan(out3.loc[0, "s"]) and bool(out3.loc[1, "eligible"])
 
@@ -174,8 +173,8 @@ def test_s_scores_tau_filter_and_nan_for_ineligible():
 def test_s_scores_centering_uses_eligible_mean():
     E = np.diff(np.column_stack([ou_path(L + 1, b=0.5, a=0.002 * j, sd=0.01, seed=20 + j)
                                  for j in range(6)]), axis=0)
-    c = call(s_scores, E, max_tau=L / 2, center=True)
-    u = call(s_scores, E, max_tau=L / 2, center=False)
+    c = s_scores(E, max_tau=L / 2, center=True)
+    u = s_scores(E, max_tau=L / 2, center=False)
     el = c["eligible"].to_numpy(dtype=bool)
     assert el.sum() >= 2
     assert c.loc[el, "m"].mean() == pytest.approx(0.0, abs=1e-12)
@@ -184,14 +183,14 @@ def test_s_scores_centering_uses_eligible_mean():
 
 def test_s_scores_validation():
     with pytest.raises(ValueError):
-        call(s_scores, np.ones(10), max_tau=30)
+        s_scores(np.ones(10), max_tau=30)
     with pytest.raises(ValueError):
-        call(s_scores, np.full((10, 2), np.nan), max_tau=30)
+        s_scores(np.full((10, 2), np.nan), max_tau=30)
     with pytest.raises(ValueError):
-        call(s_scores, np.random.default_rng(0).normal(size=(10, 2)), max_tau=0)
+        s_scores(np.random.default_rng(0).normal(size=(10, 2)), max_tau=0)
 
 
-# =========================================================================== step 3: positions
+# =========================================================================== update_positions
 CASES = [
     # (previous, s, expected)  with s_open=1.25, s_close_long=0.50, s_close_short=0.75
     (0, -1.30, 1), (0, -1.25, 0), (0, 1.30, -1), (0, 1.25, 0), (0, 0.0, 0), (0, np.nan, 0),
@@ -203,37 +202,37 @@ CASES = [
 
 @pytest.mark.parametrize("prev, s, expected", CASES)
 def test_update_positions_avellaneda_lee_thresholds(prev, s, expected):
-    out = call(update_positions, pd.Series([s], index=["X"]), pd.Series([prev], index=["X"]))
+    out = update_positions(pd.Series([s], index=["X"]), pd.Series([prev], index=["X"]))
     assert out.loc["X"] == expected
 
 
 def test_update_positions_alignment_and_dtype():
     s = pd.Series([-2.0, 2.0, 0.0, -0.6], index=["A", "B", "C", "D"])
     prev = pd.Series([1, -1, 1], index=["D", "Z", "C"])          # Z left the universe
-    out = call(update_positions, s, prev)
+    out = update_positions(s, prev)
     assert list(out.index) == ["A", "B", "C", "D"]
     assert np.issubdtype(out.dtype, np.integer)
     assert out.tolist() == [1, -1, 0, 1]
-    assert call(update_positions, s, None).tolist() == [1, -1, 0, 0]
+    assert update_positions(s, None).tolist() == [1, -1, 0, 0]
 
 
 def test_update_positions_custom_thresholds_and_validation():
     s = pd.Series([-0.9, 0.9], index=["A", "B"])
-    out = call(update_positions, s, None, s_open=0.8, s_close_long=0.1, s_close_short=0.2)
+    out = update_positions(s, None, s_open=0.8, s_close_long=0.1, s_close_short=0.2)
     assert out.tolist() == [1, -1]
     with pytest.raises(ValueError):
-        call(update_positions, s, None, s_open=0.5, s_close_long=0.6)
+        update_positions(s, None, s_open=0.5, s_close_long=0.6)
     with pytest.raises(ValueError):
-        call(update_positions, s, pd.Series([2, 0], index=["A", "B"]))
+        update_positions(s, pd.Series([2, 0], index=["A", "B"]))
 
 
-# =========================================================================== step 4: hedging
+# =========================================================================== hedge_weights
 def test_hedge_weights_formula_and_gross():
     rng = np.random.default_rng(6)
     p, k = 10, 3
     Q, B = rng.normal(size=(p, k)), rng.normal(size=(p, k))
     q = np.array([1, -1, 0, 0, 1, 0, 0, 0, 0, -1], dtype=float)
-    w = call(hedge_weights, q, Q, B)
+    w = hedge_weights(q, Q, B)
     h = q - Q @ (B.T @ q)
     np.testing.assert_allclose(w, h / np.abs(h).sum(), atol=1e-12)
     assert np.abs(w).sum() == pytest.approx(1.0)
@@ -241,15 +240,26 @@ def test_hedge_weights_formula_and_gross():
 
 def test_hedge_weights_k0_and_flat():
     q = np.array([1.0, 0.0, -1.0, 0.0])
-    w = call(hedge_weights, q, np.zeros((4, 0)), np.zeros((4, 0)))
+    w = hedge_weights(q, np.zeros((4, 0)), np.zeros((4, 0)))
     np.testing.assert_allclose(w, [0.5, 0.0, -0.5, 0.0])
-    w0 = call(hedge_weights, np.zeros(4), np.ones((4, 1)), np.ones((4, 1)))
+    w0 = hedge_weights(np.zeros(4), np.ones((4, 1)), np.ones((4, 1)))
     np.testing.assert_array_equal(w0, np.zeros(4))
     with pytest.raises(ValueError):
-        call(hedge_weights, q, np.ones((3, 1)), np.ones((4, 1)))
+        hedge_weights(q, np.ones((3, 1)), np.ones((4, 1)))
 
 
-# =========================================================================== step 5: strategy
+@pytest.mark.parametrize("bad", [np.nan, np.inf])
+@pytest.mark.parametrize("which", ["positions", "eigenportfolios", "betas"])
+def test_hedge_weights_rejects_nan_and_inf(which, bad):
+    """Non-finite inputs raise instead of silently producing NaN weights."""
+    args = {"positions": np.array([1.0, 0.0, -1.0]), "eigenportfolios": np.ones((3, 1)),
+            "betas": np.full((3, 1), 0.5)}
+    args[which][1] = bad
+    with pytest.raises(ValueError, match="NaN or inf"):
+        hedge_weights(**args)
+
+
+# =========================================================================== ResidualReversion
 def test_is_a_strategy_with_al_defaults():
     st = ResidualReversion()
     assert issubclass(ResidualReversion, Strategy) and st.name
@@ -263,7 +273,7 @@ def test_is_a_strategy_with_al_defaults():
     {"s_close_long": -0.1}, {"s_close_short": 2.0}, {"s_close_long": 1.25},
 ])
 def test_constructor_validates_parameters(kwargs):
-    """__init__ is core code (no skip): invalid settings fail at construction, not in the engine.
+    """Invalid settings fail at construction, not in the engine.
 
     In particular ``max_tau=0`` must not silently fall back to the ``L_eff / 2`` default.
     """
@@ -328,12 +338,12 @@ def test_uses_only_last_L_rows(make_panel):
     k = 1
     model = FactorModel(k).fit(window.returns.to_numpy())
     st = ResidualReversion()
-    w1 = call(st.weights, window, model, Context(date=window.returns.index[-1], k=k))
+    w1 = st.weights(window, model, Context(date=window.returns.index[-1], k=k))
     # same model (eigenportfolios), corrupted old rows: only R[-L:] may be used for residuals
     R2 = window.returns.copy()
     R2.iloc[: len(R2) - L] = R2.iloc[: len(R2) - L] * -3.0 + 0.05
     window2 = type(window)(R2, window.tradable, name="corrupt", freq="D")
-    w2 = call(st.weights, window2, model, Context(date=window.returns.index[-1], k=k))
+    w2 = st.weights(window2, model, Context(date=window.returns.index[-1], k=k))
     pd.testing.assert_series_equal(w1, w2, check_names=False)
 
 
@@ -342,21 +352,21 @@ def test_state_is_carried_between_decisions(make_panel):
     model = FactorModel(1).fit(window.returns.to_numpy())
     st = ResidualReversion()
     ctx = Context(date=window.returns.index[-1], k=1)
-    w1 = call(st.weights, window, model, ctx)
-    w_flat = call(st.weights, window, model, Context(date=ctx.date, k=1))
+    w1 = st.weights(window, model, ctx)
+    w_flat = st.weights(window, model, Context(date=ctx.date, k=1))
     pd.testing.assert_series_equal(w1, w_flat)                  # deterministic
-    w2 = call(st.weights, window, model, ctx)                   # same s, previous = own output
+    w2 = st.weights(window, model, ctx)                         # same s, previous = own output
     pd.testing.assert_series_equal(w1, w2)                      # open positions are kept
     s = ctx.state["s_scores"]["s"].to_numpy(dtype=float)
     cols = window.returns.columns
     # everybody was long yesterday: stay long unless s > -0.5 (exit) or s > 1.25 (reverse)
     c_long = Context(date=ctx.date, k=1, state={"positions": pd.Series(1, index=cols)})
-    call(st.weights, window, model, c_long)
+    st.weights(window, model, c_long)
     exp_long = np.where(np.isnan(s), 0, np.where(s > 1.25, -1, np.where(s > -0.5, 0, 1)))
     np.testing.assert_array_equal(c_long.state["positions"].to_numpy(), exp_long)
     # everybody was short yesterday: stay short unless s < 0.75 (exit) or s < -1.25 (reverse)
     c_short = Context(date=ctx.date, k=1, state={"positions": pd.Series(-1, index=cols)})
-    call(st.weights, window, model, c_short)
+    st.weights(window, model, c_short)
     exp_short = np.where(np.isnan(s), 0, np.where(s < -1.25, 1, np.where(s < 0.75, 0, -1)))
     np.testing.assert_array_equal(c_short.state["positions"].to_numpy(), exp_short)
     assert (exp_long != 0).sum() > (ctx.state["positions"] == 1).sum()   # state mattered
