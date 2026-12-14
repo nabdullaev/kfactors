@@ -1,0 +1,2381 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nabdullaev.github.io/kfactors/api/sim/">
+      
+      
+        <link rel="prev" href="../rules/">
+      
+      
+        <link rel="next" href="../sklearn_api/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Simulation - kfactors</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kfactors.sim" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kfactors" class="md-header__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kfactors
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Simulation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kfactors" class="md-nav__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    kfactors
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/factor_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factor zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/crypto_statarb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto stat-arb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/french_robustness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ken French robustness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../baselines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baselines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.SimData" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.SimSpec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimSpec
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.design_grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        design_grid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sklearn_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scikit-learn API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sim
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.SimData" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.SimSpec" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SimSpec
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.design_grid" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        design_grid
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.sim.simulate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        simulate
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Simulation</h1>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="kfactors.sim"></a>
+    <div class="doc doc-contents first">
+
+        <p>Simulator of factor panels with a known number of factors.</p>
+
+
+<details class="model" open>
+  <summary>Model</summary>
+  <p><code>X = F L' + E</code> with <code>X</code> of shape <code>n x p</code> (rows = time, columns = assets), <code>F</code> of shape
+<code>n x k</code> (factors, unit variance, uncorrelated), <code>L</code> of shape <code>p x k</code> (loadings) and <code>E</code>
+of shape <code>n x p</code> (idiosyncratic noise). The population covariance of a row of <code>X</code> is</p>
+<pre><code>Sigma = L L' + diag(v),
+</code></pre>
+<p>where <code>v_j</code> is the <em>marginal</em> variance of noise column <code>j</code> (1 for every noise family except
+<code>"hetero"</code>). Serial dependence (AR(1) noise, GARCH noise, AR(1) factors) changes the joint law
+of the rows but not this marginal covariance, because every process is started from (or burnt
+in to) its stationary distribution with the stated unconditional variance.</p>
+</details>
+
+<details class="scale" open>
+  <summary>Scale</summary>
+  <p>The panel is on a <strong>unit-noise scale</strong>, not a returns-like scale: idiosyncratic variances are 1
+(or <code>U(a, b)</code> for <code>"hetero"</code>) and factor variances are 1. Multiply <code>X</code> by e.g. <code>0.01</code> to
+obtain daily-return magnitudes; eigenvalue-based rules applied to standardised data are scale
+invariant, so nothing in the benchmark depends on the scale.</p>
+</details>
+
+<details class="regimes" open>
+  <summary>Regimes</summary>
+  <ul>
+<li><code>"pervasive"</code> (Bai &amp; Ng, 2002, <em>Econometrica</em> 70(1), DGP of Section 6): loadings
+  <code>L_jk ~ N(0, s_k^2 / 25)</code> i.i.d., so the k-th population spike is <code>~ p s_k^2 / 25</code> and
+  grows linearly in <code>p</code> (strong factors, <code>L'L / p -&gt; diag(s_k^2/25)</code>).</li>
+<li><code>"spiked"</code> (Johnstone, 2001, <em>Ann. Statist.</em> 29(2); Baik, Ben Arous &amp; Peche, 2005,
+  <em>Ann. Probab.</em> 33(5)): <code>L = Q diag(s)</code> with <code>Q</code> a uniformly random <code>p x k</code> orthonormal
+  frame, so the population spikes are exactly <code>s_k^2</code> above the noise level and stay bounded.
+  With unit noise a spike is detectable from the sample eigenvalues (BBP phase transition)
+  iff <code>s_k^2 &gt; sqrt(p / n)</code>.</li>
+</ul>
+<p><code>design_grid</code> returns the named benchmark grids used by tests and <code>kfactors.bench</code>.</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.sim.SimData" class="doc doc-heading">
+            <code>SimData</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>One simulated panel.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.X">X</span></code></td>
+            <td>
+                  <code><span title="ndarray">ndarray</span>(<span title="n">n</span>, <span title="p">p</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Observed panel <code>F L' + E</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.F">F</span></code></td>
+            <td>
+                  <code><span title="ndarray">ndarray</span>(<span title="n">n</span>, <span title="kfactors.sim.SimData.k">k</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Factors (unit variance, mutually independent).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.L">L</span></code></td>
+            <td>
+                  <code><span title="ndarray">ndarray</span>(<span title="p">p</span>, <span title="kfactors.sim.SimData.k">k</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Loadings; column 0 is the market beta vector when <code>spec.market</code> is set.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.E">E</span></code></td>
+            <td>
+                  <code><span title="ndarray">ndarray</span>(<span title="n">n</span>, <span title="p">p</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Idiosyncratic noise.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.k">k</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True number of factors.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.Sigma">Sigma</span></code></td>
+            <td>
+                  <code><span title="ndarray">ndarray</span>(<span title="p">p</span>, <span title="p">p</span>) or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Population (marginal) covariance of a row of <code>X</code>: <code>L L' + diag(noise_var)</code>;
+<code>None</code> when <code>p &gt; 2000</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.spec">spec</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SimSpec
+
+
+  
+      dataclass
+   (kfactors.sim.SimSpec)" href="#kfactors.sim.SimSpec">SimSpec</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The specification that generated the panel.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.sim.SimData.noise_var">noise_var</span></code></td>
+            <td>
+                  <code><span title="ndarray">ndarray</span>(<span title="p">p</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Marginal idiosyncratic variances (the diagonal added in <code>Sigma</code>).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/sim.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimData</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One simulated panel.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    X : ndarray (n, p)</span>
+<span class="sd">        Observed panel ``F L' + E``.</span>
+<span class="sd">    F : ndarray (n, k)</span>
+<span class="sd">        Factors (unit variance, mutually independent).</span>
+<span class="sd">    L : ndarray (p, k)</span>
+<span class="sd">        Loadings; column 0 is the market beta vector when ``spec.market`` is set.</span>
+<span class="sd">    E : ndarray (n, p)</span>
+<span class="sd">        Idiosyncratic noise.</span>
+<span class="sd">    k : int</span>
+<span class="sd">        True number of factors.</span>
+<span class="sd">    Sigma : ndarray (p, p) or None</span>
+<span class="sd">        Population (marginal) covariance of a row of ``X``: ``L L' + diag(noise_var)``;</span>
+<span class="sd">        ``None`` when ``p &gt; 2000``.</span>
+<span class="sd">    spec : SimSpec</span>
+<span class="sd">        The specification that generated the panel.</span>
+<span class="sd">    noise_var : ndarray (p,)</span>
+<span class="sd">        Marginal idiosyncratic variances (the diagonal added in ``Sigma``).</span>
+<span class="sd">    """</span>
+
+    <span class="n">X</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># n x p</span>
+    <span class="n">F</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># n x k</span>
+    <span class="n">L</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># p x k</span>
+    <span class="n">E</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>        <span class="c1"># n x p</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">Sigma</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>    <span class="c1"># p x p population covariance of X (rows), or None if p &gt; 2000</span>
+    <span class="n">spec</span><span class="p">:</span> <span class="n">SimSpec</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+    <span class="n">noise_var</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.sim.SimSpec" class="doc doc-heading">
+            <code>SimSpec</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Specification of one simulated design.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>n</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of observations (rows) and series (columns).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>p</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of observations (rows) and series (columns).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>k</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>True number of factors, <em>including</em> the market factor when <code>market</code> is set.
+<code>k = 0</code> gives a pure-noise panel.</p>
+              </div>
+            </td>
+            <td>
+                  <code>3</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>regime</code>
+            </td>
+            <td>
+                  <code>(&#39;pervasive&#39;, &#39;spiked&#39;)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>"pervasive"</code>: <code>L_jk ~ N(0, s_k^2 / 25)</code> so spikes grow with p (Bai-Ng setting).
+<code>"spiked"</code>: <code>L = Q diag(s)</code> with <code>Q</code> p x k orthonormal, bounded population spikes
+<code>s_k^2</code> (RMT / BBP setting).</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;pervasive&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strengths</code>
+            </td>
+            <td>
+                  <code>sequence of float</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>s_k</code> for the non-market factors (there are <code>k - 1</code> of them if <code>market</code> is set,
+otherwise <code>k</code>). Default <code>(5, 3, 2, 1.5, 1.2, 1.2, ...)</code> truncated to that number.
+A longer user sequence is truncated; a shorter one raises.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>market</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If set, an extra dominant first factor with positive loadings ("betas")
+<code>b_j proportional to 1 + 0.3 z_j</code> is added; <code>||b||^2</code> equals <code>market * p</code>
+(pervasive) or <code>market</code> (spiked), and <code>b</code> is an exact eigenvector of <code>L L'</code> with
+that eigenvalue (the other loading columns are made orthogonal to it). It counts
+towards <code>k</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>noise</code>
+            </td>
+            <td>
+                  <code>(&#39;gauss&#39;, &#39;t&#39;, &#39;ar1&#39;, &#39;garch&#39;, &#39;hetero&#39;)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Idiosyncratic noise family (see :func:<code>simulate</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;gauss&#34;</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>df</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Degrees of freedom of Student-t noise (must be &gt; 2); rescaled to unit variance.</p>
+              </div>
+            </td>
+            <td>
+                  <code>3.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>phi</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AR(1) coefficient of <code>"ar1"</code> noise, <code>|phi| &lt; 1</code>; unit stationary variance.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.5</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>garch</code>
+            </td>
+            <td>
+                  <code>(<span title="omega">omega</span>, <span title="alpha">alpha</span>, <span title="beta">beta</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>GARCH(1,1) parameters; the series is rescaled to unit unconditional variance
+<code>omega / (1 - alpha - beta)</code> (the default already has it equal to 1).</p>
+              </div>
+            </td>
+            <td>
+                  <code>(0.05, 0.1, 0.85)</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>hetero_range</code>
+            </td>
+            <td>
+                  <code>(<span title="a">a</span>, <span title="b">b</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Idiosyncratic variances <code>v_j ~ U(a, b)</code> for <code>"hetero"</code> noise.</p>
+              </div>
+            </td>
+            <td>
+                  <code>(0.5, 3.0)</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>factor_ar</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AR(1) coefficient of the factors (0 = i.i.d.), <code>|factor_ar| &lt; 1</code>; unit variance.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Descriptive identifier of the design.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/sim.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SimSpec</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Specification of one simulated design.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    n, p : int</span>
+<span class="sd">        Number of observations (rows) and series (columns).</span>
+<span class="sd">    k : int</span>
+<span class="sd">        True number of factors, *including* the market factor when ``market`` is set.</span>
+<span class="sd">        ``k = 0`` gives a pure-noise panel.</span>
+<span class="sd">    regime : {"pervasive", "spiked"}</span>
+<span class="sd">        ``"pervasive"``: ``L_jk ~ N(0, s_k^2 / 25)`` so spikes grow with p (Bai-Ng setting).</span>
+<span class="sd">        ``"spiked"``: ``L = Q diag(s)`` with ``Q`` p x k orthonormal, bounded population spikes</span>
+<span class="sd">        ``s_k^2`` (RMT / BBP setting).</span>
+<span class="sd">    strengths : sequence of float, optional</span>
+<span class="sd">        ``s_k`` for the non-market factors (there are ``k - 1`` of them if ``market`` is set,</span>
+<span class="sd">        otherwise ``k``). Default ``(5, 3, 2, 1.5, 1.2, 1.2, ...)`` truncated to that number.</span>
+<span class="sd">        A longer user sequence is truncated; a shorter one raises.</span>
+<span class="sd">    market : float, optional</span>
+<span class="sd">        If set, an extra dominant first factor with positive loadings ("betas")</span>
+<span class="sd">        ``b_j proportional to 1 + 0.3 z_j`` is added; ``||b||^2`` equals ``market * p``</span>
+<span class="sd">        (pervasive) or ``market`` (spiked), and ``b`` is an exact eigenvector of ``L L'`` with</span>
+<span class="sd">        that eigenvalue (the other loading columns are made orthogonal to it). It counts</span>
+<span class="sd">        towards ``k``.</span>
+<span class="sd">    noise : {"gauss", "t", "ar1", "garch", "hetero"}</span>
+<span class="sd">        Idiosyncratic noise family (see :func:`simulate`).</span>
+<span class="sd">    df : float</span>
+<span class="sd">        Degrees of freedom of Student-t noise (must be &gt; 2); rescaled to unit variance.</span>
+<span class="sd">    phi : float</span>
+<span class="sd">        AR(1) coefficient of ``"ar1"`` noise, ``|phi| &lt; 1``; unit stationary variance.</span>
+<span class="sd">    garch : (omega, alpha, beta)</span>
+<span class="sd">        GARCH(1,1) parameters; the series is rescaled to unit unconditional variance</span>
+<span class="sd">        ``omega / (1 - alpha - beta)`` (the default already has it equal to 1).</span>
+<span class="sd">    hetero_range : (a, b)</span>
+<span class="sd">        Idiosyncratic variances ``v_j ~ U(a, b)`` for ``"hetero"`` noise.</span>
+<span class="sd">    factor_ar : float</span>
+<span class="sd">        AR(1) coefficient of the factors (0 = i.i.d.), ``|factor_ar| &lt; 1``; unit variance.</span>
+<span class="sd">    name : str</span>
+<span class="sd">        Descriptive identifier of the design.</span>
+<span class="sd">    """</span>
+
+    <span class="n">n</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">p</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">3</span>
+    <span class="n">regime</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"pervasive"</span><span class="p">,</span> <span class="s2">"spiked"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"pervasive"</span>
+    <span class="c1"># pervasive: loadings L_jk ~ N(0, s_k^2 / 25) so spikes grow with p (Bai-Ng setting).</span>
+    <span class="c1"># spiked: L = Q diag(s) with Q p x k orthonormal -&gt; bounded population spikes s_k^2 (RMT/BBP).</span>
+    <span class="n">strengths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>   <span class="c1"># s_k; default (5, 3, 2, 1.5, ...) truncated to k</span>
+    <span class="n">market</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="c1"># if set, an extra dominant first factor is added whose population eigenvalue equals</span>
+    <span class="c1"># market * p (pervasive) or market (spiked); counts towards k (k includes it).</span>
+    <span class="n">noise</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"gauss"</span><span class="p">,</span> <span class="s2">"t"</span><span class="p">,</span> <span class="s2">"ar1"</span><span class="p">,</span> <span class="s2">"garch"</span><span class="p">,</span> <span class="s2">"hetero"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"gauss"</span>
+    <span class="n">df</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">3.0</span>                 <span class="c1"># t noise, rescaled to unit variance</span>
+    <span class="n">phi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>                <span class="c1"># ar1 coefficient (unit stationary variance)</span>
+    <span class="n">garch</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.10</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">)</span>  <span class="c1"># omega, alpha, beta (unit uncond. var)</span>
+    <span class="n">hetero_range</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">3.0</span><span class="p">)</span>          <span class="c1"># idiosyncratic variances U(a, b)</span>
+    <span class="n">factor_ar</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>          <span class="c1"># AR(1) coefficient of factors (0 = iid)</span>
+    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="kfactors.sim.design_grid" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">design_grid</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s1">'default'</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Named benchmark grids of :class:<code>SimSpec</code> (fresh objects on every call).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>name</code>
+            </td>
+            <td>
+                  <code>(&#39;default&#39;, &#39;small&#39;)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+            <td>
+                  <code>&#34;default&#34;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>list of SimSpec</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Every spec has a unique descriptive <code>name</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p><code>"default"</code> (111 designs; shapes <code>(n, p)</code> in <code>DEFAULT_SHAPES</code>, i.e. <code>p / n</code> in
+{0.4, 1.0, 2.5} for <code>n</code> in {100, 250}):</p>
+<ol>
+<li><strong>base</strong> (72): regime {pervasive, spiked} x noise {gauss, t(3), ar1(0.5), ar1(0.9),
+   garch(0.05, 0.10, 0.85), hetero U(0.5, 3)} x 6 shapes; <code>k = 4</code>, strengths
+   (5, 3, 2, 1.5). Names <code>"{regime}_{noise}_n{n}_p{p}"</code>.</li>
+<li><strong>market</strong> (18): a dominant market factor plus 3 factors with strengths (3, 2, 1.5),
+   <code>k = 4</code>; market eigenvalue <code>p</code> (pervasive, <code>market=1</code>) or 100 (spiked);
+   noise {gauss, t(3), hetero}; n = 250, p in {100, 250, 625}.
+   Names <code>"market_{regime}_{noise}_n{n}_p{p}"</code>.</li>
+<li><strong>weak</strong> (12): spiked, gauss, <code>k = 4</code>, spikes (25, 9, 4, <code>r sqrt(p/n)</code>) with
+   <code>r</code> in {0.5, 1, 1.5, 2} around the BBP threshold (Baik, Ben Arous &amp; Peche, 2005);
+   n = 250, p in {100, 250, 625}. Names <code>"weak_bbp{r}_n{n}_p{p}"</code>. For <code>r &lt;= 1</code> the
+   fourth factor is asymptotically invisible in the spectrum: rules that return 3 are
+   "right" about detectability but "wrong" about the truth -- by design.</li>
+<li><strong>null</strong> (9): <code>k = 0</code> pure noise {gauss, t(3), garch}; n = 250, p in {100, 250, 625}.
+   Names <code>"null_{noise}_n{n}_p{p}"</code>.</li>
+</ol>
+<p><code>"small"</code> (8 designs, all <code>n = 100</code>): one representative per family/noise for CI.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/sim.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">452</span>
+<span class="normal">453</span>
+<span class="normal">454</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span>
+<span class="normal">458</span>
+<span class="normal">459</span>
+<span class="normal">460</span>
+<span class="normal">461</span>
+<span class="normal">462</span>
+<span class="normal">463</span>
+<span class="normal">464</span>
+<span class="normal">465</span>
+<span class="normal">466</span>
+<span class="normal">467</span>
+<span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span>
+<span class="normal">479</span>
+<span class="normal">480</span>
+<span class="normal">481</span>
+<span class="normal">482</span>
+<span class="normal">483</span>
+<span class="normal">484</span>
+<span class="normal">485</span>
+<span class="normal">486</span>
+<span class="normal">487</span>
+<span class="normal">488</span>
+<span class="normal">489</span>
+<span class="normal">490</span>
+<span class="normal">491</span>
+<span class="normal">492</span>
+<span class="normal">493</span>
+<span class="normal">494</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">design_grid</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">SimSpec</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Named benchmark grids of :class:`SimSpec` (fresh objects on every call).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    name : {"default", "small"}</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    list of SimSpec</span>
+<span class="sd">        Every spec has a unique descriptive ``name``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    ``"default"`` (111 designs; shapes ``(n, p)`` in ``DEFAULT_SHAPES``, i.e. ``p / n`` in</span>
+<span class="sd">    {0.4, 1.0, 2.5} for ``n`` in {100, 250}):</span>
+
+<span class="sd">    1. **base** (72): regime {pervasive, spiked} x noise {gauss, t(3), ar1(0.5), ar1(0.9),</span>
+<span class="sd">       garch(0.05, 0.10, 0.85), hetero U(0.5, 3)} x 6 shapes; ``k = 4``, strengths</span>
+<span class="sd">       (5, 3, 2, 1.5). Names ``"{regime}_{noise}_n{n}_p{p}"``.</span>
+<span class="sd">    2. **market** (18): a dominant market factor plus 3 factors with strengths (3, 2, 1.5),</span>
+<span class="sd">       ``k = 4``; market eigenvalue ``p`` (pervasive, ``market=1``) or 100 (spiked);</span>
+<span class="sd">       noise {gauss, t(3), hetero}; n = 250, p in {100, 250, 625}.</span>
+<span class="sd">       Names ``"market_{regime}_{noise}_n{n}_p{p}"``.</span>
+<span class="sd">    3. **weak** (12): spiked, gauss, ``k = 4``, spikes (25, 9, 4, ``r sqrt(p/n)``) with</span>
+<span class="sd">       ``r`` in {0.5, 1, 1.5, 2} around the BBP threshold (Baik, Ben Arous &amp; Peche, 2005);</span>
+<span class="sd">       n = 250, p in {100, 250, 625}. Names ``"weak_bbp{r}_n{n}_p{p}"``. For ``r &lt;= 1`` the</span>
+<span class="sd">       fourth factor is asymptotically invisible in the spectrum: rules that return 3 are</span>
+<span class="sd">       "right" about detectability but "wrong" about the truth -- by design.</span>
+<span class="sd">    4. **null** (9): ``k = 0`` pure noise {gauss, t(3), garch}; n = 250, p in {100, 250, 625}.</span>
+<span class="sd">       Names ``"null_{noise}_n{n}_p{p}"``.</span>
+
+<span class="sd">    ``"small"`` (8 designs, all ``n = 100``): one representative per family/noise for CI.</span>
+<span class="sd">    """</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">builder</span> <span class="o">=</span> <span class="n">_GRIDS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown design grid </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; available: </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">_GRIDS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="n">specs</span> <span class="o">=</span> <span class="n">builder</span><span class="p">()</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">names</span><span class="p">))</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">):</span>  <span class="c1"># pragma: no cover - guarded by tests</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"duplicate design names in grid </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">specs</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="kfactors.sim.simulate" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">simulate</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Draw one panel <code>X = F L' + E</code> from <code>spec</code>. Deterministic given <code>random_state</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>spec</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SimSpec
+
+
+  
+      dataclass
+   (kfactors.sim.SimSpec)" href="#kfactors.sim.SimSpec">SimSpec</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Design (see :class:<code>SimSpec</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>random_state</code>
+            </td>
+            <td>
+                  <code>(None, <span title="int">int</span> or <span title="numpy.random.Generator">Generator</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seed; normalised by :func:<code>kfactors.utils.check_random_state</code>. Draw order is fixed:
+loadings, then factors, then noise.</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="SimData
+
+
+  
+      dataclass
+   (kfactors.sim.SimData)" href="#kfactors.sim.SimData">SimData</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Loadings (see the module docstring for the two regimes):</p>
+<ul>
+<li>pervasive: <code>L_jk ~ N(0, s_k^2 / 25)</code> (Bai &amp; Ng, 2002, Section 6);</li>
+<li>spiked: <code>L = Q diag(s)</code>, <code>Q</code> Haar-distributed <code>p x k</code> orthonormal frame, so the
+  eigenvalues of <code>L L'</code> are exactly <code>s_k^2</code> (Johnstone, 2001, spiked covariance model).</li>
+</ul>
+<p>Factors are Gaussian with unit variance; with <code>factor_ar = a != 0</code> each factor is a
+stationary AR(1) <code>f_t = a f_{t-1} + sqrt(1 - a^2) u_t</code> with <code>f_0 ~ N(0, 1)</code>.</p>
+<p>Noise families (all with the stated <em>marginal</em> variance, so <code>Sigma</code> is exact):</p>
+<ul>
+<li><code>"gauss"</code>: i.i.d. N(0, 1);</li>
+<li><code>"t"</code>: i.i.d. Student-t(df) times <code>sqrt((df - 2) / df)</code> (unit variance; excess
+  kurtosis <code>6 / (df - 4)</code> for <code>df &gt; 4</code>, infinite for <code>2 &lt; df &lt;= 4</code>);</li>
+<li><code>"ar1"</code>: independent stationary AR(1) columns with coefficient <code>phi</code>, unit variance;</li>
+<li><code>"garch"</code>: independent GARCH(1,1) columns (Bollerslev, 1986) with Gaussian innovations,
+  200 burn-in steps, rescaled to unit unconditional variance;</li>
+<li><code>"hetero"</code>: Gaussian with column variances <code>v_j ~ U(a, b)</code>.</li>
+</ul>
+<p>The population covariance is <code>Sigma = L L' + diag(v)</code>; it is returned only for
+<code>p &lt;= 2000</code> (<code>None</code> otherwise) to bound memory.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/sim.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">simulate</span><span class="p">(</span><span class="n">spec</span><span class="p">:</span> <span class="n">SimSpec</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SimData</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Draw one panel ``X = F L' + E`` from ``spec``. Deterministic given ``random_state``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    spec : SimSpec</span>
+<span class="sd">        Design (see :class:`SimSpec`).</span>
+<span class="sd">    random_state : None, int or numpy.random.Generator</span>
+<span class="sd">        Seed; normalised by :func:`kfactors.utils.check_random_state`. Draw order is fixed:</span>
+<span class="sd">        loadings, then factors, then noise.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    SimData</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Loadings (see the module docstring for the two regimes):</span>
+
+<span class="sd">    * pervasive: ``L_jk ~ N(0, s_k^2 / 25)`` (Bai &amp; Ng, 2002, Section 6);</span>
+<span class="sd">    * spiked: ``L = Q diag(s)``, ``Q`` Haar-distributed ``p x k`` orthonormal frame, so the</span>
+<span class="sd">      eigenvalues of ``L L'`` are exactly ``s_k^2`` (Johnstone, 2001, spiked covariance model).</span>
+
+<span class="sd">    Factors are Gaussian with unit variance; with ``factor_ar = a != 0`` each factor is a</span>
+<span class="sd">    stationary AR(1) ``f_t = a f_{t-1} + sqrt(1 - a^2) u_t`` with ``f_0 ~ N(0, 1)``.</span>
+
+<span class="sd">    Noise families (all with the stated *marginal* variance, so ``Sigma`` is exact):</span>
+
+<span class="sd">    * ``"gauss"``: i.i.d. N(0, 1);</span>
+<span class="sd">    * ``"t"``: i.i.d. Student-t(df) times ``sqrt((df - 2) / df)`` (unit variance; excess</span>
+<span class="sd">      kurtosis ``6 / (df - 4)`` for ``df &gt; 4``, infinite for ``2 &lt; df &lt;= 4``);</span>
+<span class="sd">    * ``"ar1"``: independent stationary AR(1) columns with coefficient ``phi``, unit variance;</span>
+<span class="sd">    * ``"garch"``: independent GARCH(1,1) columns (Bollerslev, 1986) with Gaussian innovations,</span>
+<span class="sd">      200 burn-in steps, rescaled to unit unconditional variance;</span>
+<span class="sd">    * ``"hetero"``: Gaussian with column variances ``v_j ~ U(a, b)``.</span>
+
+<span class="sd">    The population covariance is ``Sigma = L L' + diag(v)``; it is returned only for</span>
+<span class="sd">    ``p &lt;= 2000`` (``None`` otherwise) to bound memory.</span>
+<span class="sd">    """</span>
+    <span class="n">_validate</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">rng</span> <span class="o">=</span> <span class="n">check_random_state</span><span class="p">(</span><span class="n">random_state</span><span class="p">)</span>
+    <span class="n">s</span> <span class="o">=</span> <span class="n">_resolve_strengths</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+    <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="p">,</span> <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">n</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">p</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+
+    <span class="n">L</span> <span class="o">=</span> <span class="n">_loadings</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">k</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">_ar1</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">factor_ar</span><span class="p">),</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">n</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+    <span class="n">E</span><span class="p">,</span> <span class="n">var</span> <span class="o">=</span> <span class="n">_noise</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">rng</span><span class="p">)</span>
+    <span class="n">X</span> <span class="o">=</span> <span class="n">F</span> <span class="o">@</span> <span class="n">L</span><span class="o">.</span><span class="n">T</span> <span class="o">+</span> <span class="n">E</span>
+
+    <span class="n">Sigma</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="n">p</span> <span class="o">&lt;=</span> <span class="n">SIGMA_MAX_P</span><span class="p">:</span>
+        <span class="n">Sigma</span> <span class="o">=</span> <span class="n">L</span> <span class="o">@</span> <span class="n">L</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">Sigma</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">diag_indices</span><span class="p">(</span><span class="n">p</span><span class="p">)]</span> <span class="o">+=</span> <span class="n">var</span>
+    <span class="k">return</span> <span class="n">SimData</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="p">,</span> <span class="n">F</span><span class="o">=</span><span class="n">F</span><span class="p">,</span> <span class="n">L</span><span class="o">=</span><span class="n">L</span><span class="p">,</span> <span class="n">E</span><span class="o">=</span><span class="n">E</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">k</span><span class="p">,</span> <span class="n">Sigma</span><span class="o">=</span><span class="n">Sigma</span><span class="p">,</span> <span class="n">spec</span><span class="o">=</span><span class="n">spec</span><span class="p">,</span> <span class="n">noise_var</span><span class="o">=</span><span class="n">var</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,3317 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nabdullaev.github.io/kfactors/api/engine/">
+      
+      
+        <link rel="prev" href="../data/">
+      
+      
+        <link rel="next" href="../evaluate/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Engine - kfactors</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kfactors.engine" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kfactors" class="md-header__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kfactors
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Engine
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kfactors" class="md-nav__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    kfactors
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/factor_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factor zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/crypto_statarb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto stat-arb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/french_robustness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ken French robustness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../baselines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baselines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine.BacktestResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BacktestResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BacktestResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.BacktestResult.summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WalkForward
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WalkForward">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward.run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward.run_many" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_many
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward.schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForwardConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WalkForwardConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sklearn_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scikit-learn API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        engine
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine.BacktestResult" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BacktestResult
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="BacktestResult">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.BacktestResult.summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        summary
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WalkForward
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="WalkForward">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward.run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward.run_many" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        run_many
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForward.schedule" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        schedule
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.engine.WalkForwardConfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        WalkForwardConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Engine</h1>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="kfactors.engine"></a>
+    <div class="doc doc-contents first">
+
+        <p>Leakage-safe walk-forward engine (see docs/design.md, 'Engine timing').</p>
+<p>The engine turns a :class:<code>~kfactors.strategy.Strategy</code> plug-in into a realised return series
+for a given choice of the number of factors <code>k</code>: a fixed integer, a selection rule from
+:data:<code>kfactors.RULES</code> applied inside every estimation window, or a user callable.</p>
+
+
+<details class="timing-contract-(row-positions-``t``-of-``panel.returns``)" open>
+  <summary>Timing contract (row positions <code>t</code> of <code>panel.returns</code>)</summary>
+  <p>At every decision row <code>t</code> (<code>t0, t0 + rebalance, t0 + 2*rebalance, ...</code>):</p>
+<ol>
+<li><strong>Universe</strong> = assets with <code>tradable[t] == True</code> and no NaN in rows
+   <code>t - window + 1 .. t</code>. When <code>config.standardize</code> is True, assets whose window variance is
+   numerically zero are also dropped (they cannot be standardised; the same tolerance as
+   :func:<code>kfactors.utils.preprocess</code>). The test only uses rows <code>&lt;= t</code>.</li>
+<li>The strategy receives the window <code>rows t - window + 1 .. t</code> x universe as a
+   :class:<code>~kfactors.data.panel.Panel</code>; it never sees rows <code>&gt; t</code>.</li>
+<li><code>k</code>: a fixed int (clipped to the window rank <code>min(window - 1, n_assets)</code>), a rule name
+   (<code>select_k</code> on the window, in-window standardisation) or <code>callable(window ndarray) -&gt; int</code>
+   (also clipped to the rank).</li>
+<li><code>model = FactorModel(k, standardize).fit(window)</code>.</li>
+<li><code>w_t = strategy.weights(window, model, context)</code>.</li>
+<li><code>w_t</code> earns rows <code>t + 1 + lag .. t + rebalance + lag</code>. By default the weights are held
+   constant (no drift, <code>config.drift=False</code>): this is the usual simplification, but holding
+   constant <em>NAV weights</em> implicitly re-balances the book on every row and that intra-period
+   turnover is <strong>not charged</strong>, so with <code>rebalance &gt; 1</code> net returns are optimistic relative to
+   <code>rebalance = 1</code>. With <code>config.drift=True</code> the weights drift with returns (buy-and-hold
+   inside the period, <code>w &lt;- w * (1 + r) / (1 + w'r)</code>, cash earning 0) and the next turnover
+   is measured against the drifted book.
+   A NaN return of a held asset is an <strong>exit at the last price</strong>: the asset contributes 0 from
+   its first NaN row to the end of that holding period, even if it has returns again later in
+   the period (no free re-entry; it can only be bought back at the next decision, which pays
+   the cost). The number of such exits is <code>info["n_nan_exits"]</code>; there is no delisting
+   return haircut.</li>
+<li>Turnover <code>sum_j |w_t,j - w_prev,j|</code> (an asset missing on one side counts as 0; <code>w_prev</code>
+   is the drifted book when <code>drift=True</code>) is charged <code>cost_bps / 1e4 * turnover</code> on the
+   first holding row only.</li>
+</ol>
+<p>Decisions with fewer than <code>min_assets</code> eligible assets are <em>skipped</em>. Before the first executed
+decision a skip produces no output (warm-up). After it, a skip means the book is flat (all
+weights 0) for that holding period: the period earns 0 and pays the cost of closing the previous
+book. Because consecutive holding periods tile the rows exactly, the realised series is
+contiguous from the first executed holding row to <code>min(config.end, last row)</code>.</p>
+<p>The walk-forward (rolling-origin) evaluation protocol follows Tashman (2000), "Out-of-sample
+tests of forecasting accuracy", International Journal of Forecasting 16(4); the transaction-cost
+model (linear in turnover) and the no-drift convention are the standard simplifications used in
+e.g. DeMiguel, Garlappi &amp; Uppal (2009), RFS 22(5), Sec. 3.</p>
+<p>The strategy window carries only static descriptors of the panel in <code>window.meta</code> (see
+:data:<code>WINDOW_META_KEYS</code>); keys that describe the whole sample (<code>end</code>, <code>ticker_splits</code>,
+<code>symbol</code>, <code>first_complete_date</code>, ...) are dropped because they contain information from after
+the decision date. Strategies must not derive signals from <code>window.meta</code>.</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.engine.BacktestResult" class="doc doc-heading">
+            <code>BacktestResult</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Outcome of one walk-forward run.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.gross, net">gross, net</span></code></td>
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Realised portfolio returns indexed by holding date (contiguous rows). <code>net</code> = <code>gross</code>
+minus <code>cost_bps / 1e4 * turnover</code> on the first holding row of every decision.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.weights">weights</span></code></td>
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Decision date x assets (every asset that was ever in an executed universe); a flat
+(skipped) decision after the first trade is an all-zero row.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.turnover">turnover</span></code></td>
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>sum |w_t - w_prev|</code> indexed by execution (first holding) date.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.k_used">k_used</span></code></td>
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of factors actually used, by executed decision date (int).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.k_spec">k_spec</span></code></td>
+            <td>
+                  <code><span title="object">object</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>The <code>k</code> given to :meth:<code>WalkForward.run</code> (int, rule name or callable).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.strategy">strategy</span></code></td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>strategy.name</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.config">config</span></code></td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="WalkForwardConfig
+
+
+  
+      dataclass
+   (kfactors.engine.WalkForwardConfig)" href="#kfactors.engine.WalkForwardConfig">WalkForwardConfig</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.periods_per_year">periods_per_year</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.skipped">skipped</span></code></td>
+            <td>
+                  <code><span title="pandas.DatetimeIndex">DatetimeIndex</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Decision dates with fewer than <code>min_assets</code> eligible assets (warm-up skips included).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.universe_size">universe_size</span></code></td>
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Number of eligible assets at every decision date (executed or skipped).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.BacktestResult.info">info</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>n_decisions</code>, <code>n_executed</code>, <code>n_skipped</code>, <code>n_clipped</code> (fixed/callable k clipped to
+the window rank), <code>k_source</code> and <code>n_nan_exits</code> (held positions that met a NaN
+return inside their holding period and were exited at the last price).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BacktestResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Outcome of one walk-forward run.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    gross, net : pandas.Series</span>
+<span class="sd">        Realised portfolio returns indexed by holding date (contiguous rows). ``net`` = ``gross``</span>
+<span class="sd">        minus ``cost_bps / 1e4 * turnover`` on the first holding row of every decision.</span>
+<span class="sd">    weights : pandas.DataFrame</span>
+<span class="sd">        Decision date x assets (every asset that was ever in an executed universe); a flat</span>
+<span class="sd">        (skipped) decision after the first trade is an all-zero row.</span>
+<span class="sd">    turnover : pandas.Series</span>
+<span class="sd">        ``sum |w_t - w_prev|`` indexed by execution (first holding) date.</span>
+<span class="sd">    k_used : pandas.Series</span>
+<span class="sd">        Number of factors actually used, by executed decision date (int).</span>
+<span class="sd">    k_spec : object</span>
+<span class="sd">        The ``k`` given to :meth:`WalkForward.run` (int, rule name or callable).</span>
+<span class="sd">    strategy : str</span>
+<span class="sd">        ``strategy.name``.</span>
+<span class="sd">    config : WalkForwardConfig</span>
+<span class="sd">    periods_per_year : int</span>
+<span class="sd">    skipped : pandas.DatetimeIndex</span>
+<span class="sd">        Decision dates with fewer than ``min_assets`` eligible assets (warm-up skips included).</span>
+<span class="sd">    universe_size : pandas.Series</span>
+<span class="sd">        Number of eligible assets at every decision date (executed or skipped).</span>
+<span class="sd">    info : dict</span>
+<span class="sd">        ``n_decisions``, ``n_executed``, ``n_skipped``, ``n_clipped`` (fixed/callable k clipped to</span>
+<span class="sd">        the window rank), ``k_source`` and ``n_nan_exits`` (held positions that met a NaN</span>
+<span class="sd">        return inside their holding period and were exited at the last price).</span>
+<span class="sd">    """</span>
+
+    <span class="n">gross</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>            <span class="c1"># realised gross portfolio returns indexed by holding date</span>
+    <span class="n">net</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>
+    <span class="n">weights</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span>       <span class="c1"># decision date x assets</span>
+    <span class="n">turnover</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>         <span class="c1"># by execution (first holding) date</span>
+    <span class="n">k_used</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span>           <span class="c1"># by decision date</span>
+    <span class="n">k_spec</span><span class="p">:</span> <span class="nb">object</span>              <span class="c1"># int or rule name/callable given to run()</span>
+    <span class="n">strategy</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="n">config</span><span class="p">:</span> <span class="n">WalkForwardConfig</span>
+    <span class="n">periods_per_year</span><span class="p">:</span> <span class="nb">int</span>
+    <span class="n">skipped</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">([]))</span>
+    <span class="n">universe_size</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="s2">"int64"</span><span class="p">))</span>
+    <span class="n">info</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""sharpe_gross, sharpe_net, ann_return, ann_vol, max_drawdown, mean_turnover,</span>
+<span class="sd">        k_mean, k_median, n_periods.</span>
+
+<span class="sd">        ``ann_return`` (geometric), ``ann_vol`` and ``max_drawdown`` are computed on the **net**</span>
+<span class="sd">        series with :mod:`kfactors.metrics`; Sharpe ratios are annualised with</span>
+<span class="sd">        ``periods_per_year`` and contain no risk-free adjustment. ``mean_turnover`` is the mean</span>
+<span class="sd">        turnover per decision. Also reports ``n_decisions`` and ``n_skipped``.</span>
+<span class="sd">        """</span>
+        <span class="n">ppy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">periods_per_year</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_used</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+            <span class="s2">"sharpe_gross"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">sharpe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gross</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+            <span class="s2">"sharpe_net"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">sharpe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+            <span class="s2">"ann_return"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">annual_return</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+            <span class="s2">"ann_vol"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">annual_vol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+            <span class="s2">"max_drawdown"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">max_drawdown</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">),</span>
+            <span class="s2">"mean_turnover"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">turnover</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">turnover</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+            <span class="s2">"k_mean"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+            <span class="s2">"k_median"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+            <span class="s2">"n_periods"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+            <span class="s2">"n_decisions"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"n_decisions"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">universe_size</span><span class="p">))),</span>
+            <span class="s2">"n_skipped"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">skipped</span><span class="p">),</span>
+        <span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="kfactors.engine.BacktestResult.summary" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">summary</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>sharpe_gross, sharpe_net, ann_return, ann_vol, max_drawdown, mean_turnover,
+k_mean, k_median, n_periods.</p>
+<p><code>ann_return</code> (geometric), <code>ann_vol</code> and <code>max_drawdown</code> are computed on the <strong>net</strong>
+series with :mod:<code>kfactors.metrics</code>; Sharpe ratios are annualised with
+<code>periods_per_year</code> and contain no risk-free adjustment. <code>mean_turnover</code> is the mean
+turnover per decision. Also reports <code>n_decisions</code> and <code>n_skipped</code>.</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span>
+<span class="normal">238</span>
+<span class="normal">239</span>
+<span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">summary</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""sharpe_gross, sharpe_net, ann_return, ann_vol, max_drawdown, mean_turnover,</span>
+<span class="sd">    k_mean, k_median, n_periods.</span>
+
+<span class="sd">    ``ann_return`` (geometric), ``ann_vol`` and ``max_drawdown`` are computed on the **net**</span>
+<span class="sd">    series with :mod:`kfactors.metrics`; Sharpe ratios are annualised with</span>
+<span class="sd">    ``periods_per_year`` and contain no risk-free adjustment. ``mean_turnover`` is the mean</span>
+<span class="sd">    turnover per decision. Also reports ``n_decisions`` and ``n_skipped``.</span>
+<span class="sd">    """</span>
+    <span class="n">ppy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">periods_per_year</span>
+    <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_used</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"sharpe_gross"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">sharpe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">gross</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+        <span class="s2">"sharpe_net"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">sharpe</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+        <span class="s2">"ann_return"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">annual_return</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+        <span class="s2">"ann_vol"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">annual_vol</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">,</span> <span class="n">ppy</span><span class="p">),</span>
+        <span class="s2">"max_drawdown"</span><span class="p">:</span> <span class="n">_m</span><span class="o">.</span><span class="n">max_drawdown</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="p">),</span>
+        <span class="s2">"mean_turnover"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">turnover</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">turnover</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+        <span class="s2">"k_mean"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">k</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+        <span class="s2">"k_median"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">median</span><span class="p">(</span><span class="n">k</span><span class="p">))</span> <span class="k">if</span> <span class="n">k</span><span class="o">.</span><span class="n">size</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span>
+        <span class="s2">"n_periods"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">net</span><span class="o">.</span><span class="n">size</span><span class="p">),</span>
+        <span class="s2">"n_decisions"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">info</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"n_decisions"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">universe_size</span><span class="p">))),</span>
+        <span class="s2">"n_skipped"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">skipped</span><span class="p">),</span>
+    <span class="p">}</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.engine.WalkForward" class="doc doc-heading">
+            <code>WalkForward</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Walk-forward backtest of a strategy for a given number-of-factors specification.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>panel</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Panel
+
+
+  
+      dataclass
+   (kfactors.data.panel.Panel)" href="../data/#kfactors.data.Panel">Panel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Returns and point-in-time tradability mask.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>strategy</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Strategy (kfactors.strategy.Strategy)" href="../strategy/#kfactors.strategy.Strategy">Strategy</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Plug-in returning weights from a past-only window and a fitted :class:<code>FactorModel</code>.
+Per-run state must live in <code>context.state</code> (a fresh dict for every run).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>config</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="WalkForwardConfig
+
+
+  
+      dataclass
+   (kfactors.engine.WalkForwardConfig)" href="#kfactors.engine.WalkForwardConfig">WalkForwardConfig</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">kfactors.strategies</span><span class="w"> </span><span class="kn">import</span> <span class="n">TangencyPCA</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">wf</span> <span class="o">=</span> <span class="n">WalkForward</span><span class="p">(</span><span class="n">panel</span><span class="p">,</span> <span class="n">TangencyPCA</span><span class="p">(),</span> <span class="n">WalkForwardConfig</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">120</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">res</span> <span class="o">=</span> <span class="n">wf</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"onatski"</span><span class="p">);</span> <span class="n">res</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"sharpe_net"</span><span class="p">]</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span>
+<span class="normal">419</span>
+<span class="normal">420</span>
+<span class="normal">421</span>
+<span class="normal">422</span>
+<span class="normal">423</span>
+<span class="normal">424</span>
+<span class="normal">425</span>
+<span class="normal">426</span>
+<span class="normal">427</span>
+<span class="normal">428</span>
+<span class="normal">429</span>
+<span class="normal">430</span>
+<span class="normal">431</span>
+<span class="normal">432</span>
+<span class="normal">433</span>
+<span class="normal">434</span>
+<span class="normal">435</span>
+<span class="normal">436</span>
+<span class="normal">437</span>
+<span class="normal">438</span>
+<span class="normal">439</span>
+<span class="normal">440</span>
+<span class="normal">441</span>
+<span class="normal">442</span>
+<span class="normal">443</span>
+<span class="normal">444</span>
+<span class="normal">445</span>
+<span class="normal">446</span>
+<span class="normal">447</span>
+<span class="normal">448</span>
+<span class="normal">449</span>
+<span class="normal">450</span>
+<span class="normal">451</span>
+<span class="normal">452</span>
+<span class="normal">453</span>
+<span class="normal">454</span>
+<span class="normal">455</span>
+<span class="normal">456</span>
+<span class="normal">457</span>
+<span class="normal">458</span>
+<span class="normal">459</span>
+<span class="normal">460</span>
+<span class="normal">461</span>
+<span class="normal">462</span>
+<span class="normal">463</span>
+<span class="normal">464</span>
+<span class="normal">465</span>
+<span class="normal">466</span>
+<span class="normal">467</span>
+<span class="normal">468</span>
+<span class="normal">469</span>
+<span class="normal">470</span>
+<span class="normal">471</span>
+<span class="normal">472</span>
+<span class="normal">473</span>
+<span class="normal">474</span>
+<span class="normal">475</span>
+<span class="normal">476</span>
+<span class="normal">477</span>
+<span class="normal">478</span>
+<span class="normal">479</span>
+<span class="normal">480</span>
+<span class="normal">481</span>
+<span class="normal">482</span>
+<span class="normal">483</span>
+<span class="normal">484</span>
+<span class="normal">485</span>
+<span class="normal">486</span>
+<span class="normal">487</span>
+<span class="normal">488</span>
+<span class="normal">489</span>
+<span class="normal">490</span>
+<span class="normal">491</span>
+<span class="normal">492</span>
+<span class="normal">493</span>
+<span class="normal">494</span>
+<span class="normal">495</span>
+<span class="normal">496</span>
+<span class="normal">497</span>
+<span class="normal">498</span>
+<span class="normal">499</span>
+<span class="normal">500</span>
+<span class="normal">501</span>
+<span class="normal">502</span>
+<span class="normal">503</span>
+<span class="normal">504</span>
+<span class="normal">505</span>
+<span class="normal">506</span>
+<span class="normal">507</span>
+<span class="normal">508</span>
+<span class="normal">509</span>
+<span class="normal">510</span>
+<span class="normal">511</span>
+<span class="normal">512</span>
+<span class="normal">513</span>
+<span class="normal">514</span>
+<span class="normal">515</span>
+<span class="normal">516</span>
+<span class="normal">517</span>
+<span class="normal">518</span>
+<span class="normal">519</span>
+<span class="normal">520</span>
+<span class="normal">521</span>
+<span class="normal">522</span>
+<span class="normal">523</span>
+<span class="normal">524</span>
+<span class="normal">525</span>
+<span class="normal">526</span>
+<span class="normal">527</span>
+<span class="normal">528</span>
+<span class="normal">529</span>
+<span class="normal">530</span>
+<span class="normal">531</span>
+<span class="normal">532</span>
+<span class="normal">533</span>
+<span class="normal">534</span>
+<span class="normal">535</span>
+<span class="normal">536</span>
+<span class="normal">537</span>
+<span class="normal">538</span>
+<span class="normal">539</span>
+<span class="normal">540</span>
+<span class="normal">541</span>
+<span class="normal">542</span>
+<span class="normal">543</span>
+<span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span>
+<span class="normal">549</span>
+<span class="normal">550</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span>
+<span class="normal">554</span>
+<span class="normal">555</span>
+<span class="normal">556</span>
+<span class="normal">557</span>
+<span class="normal">558</span>
+<span class="normal">559</span>
+<span class="normal">560</span>
+<span class="normal">561</span>
+<span class="normal">562</span>
+<span class="normal">563</span>
+<span class="normal">564</span>
+<span class="normal">565</span>
+<span class="normal">566</span>
+<span class="normal">567</span>
+<span class="normal">568</span>
+<span class="normal">569</span>
+<span class="normal">570</span>
+<span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span>
+<span class="normal">580</span>
+<span class="normal">581</span>
+<span class="normal">582</span>
+<span class="normal">583</span>
+<span class="normal">584</span>
+<span class="normal">585</span>
+<span class="normal">586</span>
+<span class="normal">587</span>
+<span class="normal">588</span>
+<span class="normal">589</span>
+<span class="normal">590</span>
+<span class="normal">591</span>
+<span class="normal">592</span>
+<span class="normal">593</span>
+<span class="normal">594</span>
+<span class="normal">595</span>
+<span class="normal">596</span>
+<span class="normal">597</span>
+<span class="normal">598</span>
+<span class="normal">599</span>
+<span class="normal">600</span>
+<span class="normal">601</span>
+<span class="normal">602</span>
+<span class="normal">603</span>
+<span class="normal">604</span>
+<span class="normal">605</span>
+<span class="normal">606</span>
+<span class="normal">607</span>
+<span class="normal">608</span>
+<span class="normal">609</span>
+<span class="normal">610</span>
+<span class="normal">611</span>
+<span class="normal">612</span>
+<span class="normal">613</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">WalkForward</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Walk-forward backtest of a strategy for a given number-of-factors specification.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    panel : Panel</span>
+<span class="sd">        Returns and point-in-time tradability mask.</span>
+<span class="sd">    strategy : Strategy</span>
+<span class="sd">        Plug-in returning weights from a past-only window and a fitted :class:`FactorModel`.</span>
+<span class="sd">        Per-run state must live in ``context.state`` (a fresh dict for every run).</span>
+<span class="sd">    config : WalkForwardConfig, optional</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from kfactors.strategies import TangencyPCA                       # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; wf = WalkForward(panel, TangencyPCA(), WalkForwardConfig(window=120))  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; res = wf.run("onatski"); res.summary()["sharpe_net"]             # doctest: +SKIP</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">panel</span><span class="p">:</span> <span class="n">Panel</span><span class="p">,</span> <span class="n">strategy</span><span class="p">:</span> <span class="n">Strategy</span><span class="p">,</span> <span class="n">config</span><span class="p">:</span> <span class="n">WalkForwardConfig</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">panel</span> <span class="o">=</span> <span class="n">panel</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span> <span class="o">=</span> <span class="n">strategy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">config</span> <span class="o">=</span> <span class="n">config</span> <span class="ow">or</span> <span class="n">WalkForwardConfig</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># ----------------------------------------------------------------------- planning</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_row_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""(first decision row, last usable row)."""</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">panel</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span>
+        <span class="n">last</span> <span class="o">=</span> <span class="n">n</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">last</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">_as_index_ts</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="n">idx</span><span class="p">),</span> <span class="n">side</span><span class="o">=</span><span class="s2">"right"</span><span class="p">))</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">first</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">window</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">first</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">idx</span><span class="o">.</span><span class="n">searchsorted</span><span class="p">(</span><span class="n">_as_index_ts</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">idx</span><span class="p">),</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)))</span>
+        <span class="k">return</span> <span class="n">first</span><span class="p">,</span> <span class="n">last</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_plan</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Decision</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Decision rows, universes and holding rows (uses no row after each decision)."""</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">_validate_config</span><span class="p">(</span><span class="n">c</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">panel</span><span class="p">,</span> <span class="n">Panel</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"panel must be a kfactors.data.panel.Panel"</span><span class="p">)</span>
+        <span class="n">R</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arrays</span><span class="p">()</span>
+        <span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_row_bounds</span><span class="p">()</span>
+        <span class="n">isnan</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">R</span><span class="p">)</span>
+        <span class="n">cum</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="n">R</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">),</span>
+                         <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">isnan</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)])</span>
+        <span class="n">plan</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">last</span> <span class="o">-</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">,</span> <span class="n">c</span><span class="o">.</span><span class="n">rebalance</span><span class="p">):</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">t</span> <span class="o">-</span> <span class="n">c</span><span class="o">.</span><span class="n">window</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">ok</span> <span class="o">=</span> <span class="n">T</span><span class="p">[</span><span class="n">t</span><span class="p">]</span> <span class="o">&amp;</span> <span class="p">((</span><span class="n">cum</span><span class="p">[</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">cum</span><span class="p">[</span><span class="n">s</span><span class="p">])</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+            <span class="n">cols</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">ok</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">standardize</span> <span class="ow">and</span> <span class="n">cols</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+                <span class="n">A</span> <span class="o">=</span> <span class="n">R</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cols</span><span class="p">]</span>
+                <span class="c1"># same zero-variance tolerance as kfactors.utils.preprocess</span>
+                <span class="n">tol</span> <span class="o">=</span> <span class="mf">1e-12</span> <span class="o">*</span> <span class="nb">max</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">A</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()))</span>
+                <span class="n">cols</span> <span class="o">=</span> <span class="n">cols</span><span class="p">[</span><span class="n">A</span><span class="o">.</span><span class="n">std</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">tol</span><span class="p">]</span>
+            <span class="n">hold</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">t</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">rebalance</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="p">,</span> <span class="n">last</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">plan</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_Decision</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">cols</span><span class="p">,</span> <span class="n">hold</span><span class="p">))</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">plan</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"no feasible decision: need window=</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">window</span><span class="si">}</span><span class="s2"> rows before the first decision, "</span>
+                <span class="sa">f</span><span class="s2">"lag=</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">lag</span><span class="si">}</span><span class="s2"> and at least one holding row within the panel/config.end "</span>
+                <span class="sa">f</span><span class="s2">"(panel has </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">panel</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> rows)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">plan</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">schedule</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Decision schedule: one row per decision date with ``t`` (row position),</span>
+<span class="sd">        ``n_assets`` (eligible universe), ``executed`` (n_assets &gt;= min_assets),</span>
+<span class="sd">        ``hold_start`` and ``hold_end`` (holding dates)."""</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">panel</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span>
+        <span class="n">plan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+            <span class="p">{</span><span class="s2">"t"</span><span class="p">:</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">],</span>
+             <span class="s2">"n_assets"</span><span class="p">:</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">],</span>
+             <span class="s2">"executed"</span><span class="p">:</span> <span class="p">[</span><span class="nb">bool</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">min_assets</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">],</span>
+             <span class="s2">"hold_start"</span><span class="p">:</span> <span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]],</span>
+             <span class="s2">"hold_end"</span><span class="p">:</span> <span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]]},</span>
+            <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_arrays</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""(returns float64, tradable bool) as numpy arrays, cached per panel object."""</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">panel</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="nb">id</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">returns</span><span class="p">),</span> <span class="nb">id</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">tradable</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_arrays_key"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="o">!=</span> <span class="n">key</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_arrays_cache</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+                                  <span class="n">p</span><span class="o">.</span><span class="n">tradable</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">))</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_arrays_key</span> <span class="o">=</span> <span class="n">key</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arrays_cache</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_window</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">_Decision</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Panel</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Rows ``t - window + 1 .. t`` x universe as a Panel (copies; never rows &gt; t)."""</span>
+        <span class="n">s</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">window</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">panel</span>
+        <span class="n">R</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arrays</span><span class="p">()</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span>
+        <span class="c1"># The window is a row/column slice of an already validated Panel, so the (O(n p))</span>
+        <span class="c1"># validation in Panel.__post_init__ is skipped for speed; every invariant it checks</span>
+        <span class="c1"># (float64 returns, bool tradable, sorted unique dates, unique columns, tradable only</span>
+        <span class="c1"># where returns are observed) is inherited from the parent panel.</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="nb">object</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">Panel</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">returns</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">R</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">tradable</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">T</span><span class="p">[</span><span class="n">s</span><span class="p">:</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">idx</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+        <span class="c1"># only static descriptors: sample-level meta (end, ticker_splits, ...) is post-t info</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">w</span><span class="o">.</span><span class="n">freq</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">freq</span>
+        <span class="n">w</span><span class="o">.</span><span class="n">meta</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">meta</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">WINDOW_META_KEYS</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">p</span><span class="o">.</span><span class="n">meta</span><span class="p">}</span>
+        <span class="k">return</span> <span class="n">w</span>
+
+    <span class="c1"># ----------------------------------------------------------------------- k resolution</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_fingerprint</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rule</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">kw</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">rule_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">window</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">standardize</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">kmax</span><span class="p">),</span> <span class="n">c</span><span class="o">.</span><span class="n">random_state</span><span class="p">,</span>
+                <span class="nb">repr</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">kw</span><span class="o">.</span><span class="n">items</span><span class="p">())))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_rule_k</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rule</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">d</span><span class="p">:</span> <span class="n">_Decision</span><span class="p">,</span> <span class="n">fp</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">rule</span><span class="p">)</span> <span class="k">if</span> <span class="n">fp</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">fp</span>
+        <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">fp</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+            <span class="n">s</span> <span class="o">=</span> <span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">-</span> <span class="n">c</span><span class="o">.</span><span class="n">window</span> <span class="o">+</span> <span class="mi">1</span>
+            <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arrays</span><span class="p">()[</span><span class="mi">0</span><span class="p">][</span><span class="n">s</span><span class="p">:</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span>
+            <span class="n">res</span> <span class="o">=</span> <span class="n">select_k</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">rule</span><span class="p">,</span> <span class="n">kmax</span><span class="o">=</span><span class="n">c</span><span class="o">.</span><span class="n">kmax</span><span class="p">,</span> <span class="n">standardize</span><span class="o">=</span><span class="n">c</span><span class="o">.</span><span class="n">standardize</span><span class="p">,</span>
+                           <span class="n">random_state</span><span class="o">=</span><span class="n">c</span><span class="o">.</span><span class="n">random_state</span><span class="p">,</span> <span class="o">**</span><span class="n">c</span><span class="o">.</span><span class="n">rule_kwargs</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">rule</span><span class="p">,</span> <span class="p">{}))</span>
+            <span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">res</span><span class="o">.</span><span class="n">k</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">k</span>
+        <span class="k">return</span> <span class="n">k</span>
+
+    <span class="c1"># ----------------------------------------------------------------------- running</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_run_plan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">plan</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">_Decision</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">BacktestResult</span><span class="p">:</span>
+        <span class="n">kind</span><span class="p">,</span> <span class="n">spec</span> <span class="o">=</span> <span class="n">_check_k_spec</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span>
+        <span class="n">panel</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">panel</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span>
+        <span class="n">cols_all</span> <span class="o">=</span> <span class="n">panel</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span>
+        <span class="n">R</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_arrays</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="n">n</span><span class="p">,</span> <span class="n">p</span> <span class="o">=</span> <span class="n">R</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">k_source</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"fixed"</span><span class="p">:</span> <span class="s2">"fixed"</span><span class="p">,</span> <span class="s2">"rule"</span><span class="p">:</span> <span class="n">spec</span><span class="p">}</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">kind</span><span class="p">)</span> <span class="ow">or</span> <span class="n">_callable_name</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span>
+        <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">spec</span><span class="p">)</span> <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"rule"</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">cost</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">cost_bps</span> <span class="o">/</span> <span class="mf">1e4</span>
+
+        <span class="n">state</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="n">held</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>          <span class="c1"># book just before the next execution (drifted if c.drift)</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="n">held</span>                <span class="c1"># book as known at the next decision row (rows &lt;= t only)</span>
+        <span class="n">started</span> <span class="o">=</span> <span class="kc">False</span>
+        <span class="n">n_nan_exits</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">gross</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">net</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+        <span class="n">turn_dates</span><span class="p">,</span> <span class="n">turn_vals</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">w_dates</span><span class="p">,</span> <span class="n">w_rows</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">k_dates</span><span class="p">,</span> <span class="n">k_vals</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">skipped</span><span class="p">,</span> <span class="n">usize</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+        <span class="n">ever</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+        <span class="n">n_clipped</span> <span class="o">=</span> <span class="mi">0</span>
+
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">:</span>
+            <span class="n">date</span> <span class="o">=</span> <span class="n">idx</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">t</span><span class="p">]</span>
+            <span class="n">usize</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">c</span><span class="o">.</span><span class="n">min_assets</span><span class="p">:</span>
+                <span class="n">skipped</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">date</span><span class="p">)</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">started</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">window</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_window</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+                <span class="n">rank</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">c</span><span class="o">.</span><span class="n">window</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span><span class="p">))</span>
+                <span class="k">if</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"fixed"</span><span class="p">:</span>
+                    <span class="n">kk</span> <span class="o">=</span> <span class="n">spec</span>
+                <span class="k">elif</span> <span class="n">kind</span> <span class="o">==</span> <span class="s2">"rule"</span><span class="p">:</span>
+                    <span class="n">kk</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rule_k</span><span class="p">(</span><span class="n">spec</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">fp</span><span class="p">)</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">kk</span> <span class="o">=</span> <span class="n">_as_k_int</span><span class="p">(</span><span class="n">spec</span><span class="p">(</span><span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">copy</span><span class="o">=</span><span class="kc">True</span><span class="p">)),</span> <span class="n">k_source</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">kk</span> <span class="o">&gt;</span> <span class="n">rank</span><span class="p">:</span>
+                    <span class="n">kk</span> <span class="o">=</span> <span class="n">rank</span>
+                    <span class="n">n_clipped</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="n">model</span> <span class="o">=</span> <span class="n">FactorModel</span><span class="p">(</span><span class="n">kk</span><span class="p">,</span> <span class="n">standardize</span><span class="o">=</span><span class="n">c</span><span class="o">.</span><span class="n">standardize</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">())</span>
+                <span class="n">prev</span> <span class="o">=</span> <span class="kc">None</span>
+                <span class="k">if</span> <span class="n">started</span><span class="p">:</span>
+                    <span class="n">nz</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">flatnonzero</span><span class="p">(</span><span class="n">known</span><span class="p">)</span>
+                    <span class="n">prev</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">known</span><span class="p">[</span><span class="n">nz</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">cols_all</span><span class="p">[</span><span class="n">nz</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+                <span class="n">ctx</span> <span class="o">=</span> <span class="n">Context</span><span class="p">(</span><span class="n">date</span><span class="o">=</span><span class="n">date</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">kk</span><span class="p">,</span> <span class="n">k_source</span><span class="o">=</span><span class="n">k_source</span><span class="p">,</span> <span class="n">previous_weights</span><span class="o">=</span><span class="n">prev</span><span class="p">,</span>
+                              <span class="n">state</span><span class="o">=</span><span class="n">state</span><span class="p">)</span>
+                <span class="n">w</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="o">.</span><span class="n">weights</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">ctx</span><span class="p">)</span>
+                <span class="n">new</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+                <span class="n">new</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="n">_validate_weights</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">date</span><span class="p">)</span>
+                <span class="n">ever</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+                <span class="n">k_dates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">date</span><span class="p">)</span>
+                <span class="n">k_vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">kk</span><span class="p">)</span>
+                <span class="n">started</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="n">to</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">new</span> <span class="o">-</span> <span class="n">held</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+            <span class="n">Rh</span> <span class="o">=</span> <span class="n">R</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">]</span>
+            <span class="n">nan_h</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">Rh</span><span class="p">)</span>
+            <span class="c1"># exit at the last price: an asset contributes 0 from its first NaN row onward</span>
+            <span class="n">Rh</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">nan_h</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">Rh</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
+            <span class="n">n_nan_exits</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">count_nonzero</span><span class="p">(</span><span class="n">nan_h</span><span class="o">.</span><span class="n">any</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">new</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">)))</span>
+            <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">drift</span><span class="p">:</span>
+                <span class="n">g</span><span class="p">,</span> <span class="n">held</span><span class="p">,</span> <span class="n">known</span> <span class="o">=</span> <span class="n">_drifted_returns</span><span class="p">(</span><span class="n">Rh</span><span class="p">,</span> <span class="n">new</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="o">+</span> <span class="n">c</span><span class="o">.</span><span class="n">rebalance</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">g</span> <span class="o">=</span> <span class="n">Rh</span> <span class="o">@</span> <span class="n">new</span>
+                <span class="n">held</span> <span class="o">=</span> <span class="n">known</span> <span class="o">=</span> <span class="n">new</span>
+            <span class="n">gross</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">]</span> <span class="o">=</span> <span class="n">g</span>
+            <span class="n">net</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">]</span> <span class="o">=</span> <span class="n">g</span>
+            <span class="n">net</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span> <span class="o">-=</span> <span class="n">cost</span> <span class="o">*</span> <span class="n">to</span>
+            <span class="n">turn_dates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">idx</span><span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">[</span><span class="mi">0</span><span class="p">]])</span>
+            <span class="n">turn_vals</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">to</span><span class="p">)</span>
+            <span class="n">w_dates</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">date</span><span class="p">)</span>
+            <span class="n">w_rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">new</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">started</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"no decision had &gt;= min_assets=</span><span class="si">{</span><span class="n">c</span><span class="o">.</span><span class="n">min_assets</span><span class="si">}</span><span class="s2"> eligible assets "</span>
+                <span class="sa">f</span><span class="s2">"(max universe size </span><span class="si">{</span><span class="nb">max</span><span class="p">(</span><span class="n">usize</span><span class="p">)</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">usize</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="mi">0</span><span class="si">}</span><span class="s2">); lower min_assets or window"</span><span class="p">)</span>
+        <span class="n">rec</span> <span class="o">=</span> <span class="o">~</span><span class="n">np</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">gross</span><span class="p">)</span>
+        <span class="n">hidx</span> <span class="o">=</span> <span class="n">idx</span><span class="p">[</span><span class="n">rec</span><span class="p">]</span>
+        <span class="n">W</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">vstack</span><span class="p">(</span><span class="n">w_rows</span><span class="p">)[:,</span> <span class="n">ever</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">w_dates</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">),</span>
+                         <span class="n">columns</span><span class="o">=</span><span class="n">cols_all</span><span class="p">[</span><span class="n">ever</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">BacktestResult</span><span class="p">(</span>
+            <span class="n">gross</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">gross</span><span class="p">[</span><span class="n">rec</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">hidx</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"gross"</span><span class="p">),</span>
+            <span class="n">net</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">net</span><span class="p">[</span><span class="n">rec</span><span class="p">],</span> <span class="n">index</span><span class="o">=</span><span class="n">hidx</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"net"</span><span class="p">),</span>
+            <span class="n">weights</span><span class="o">=</span><span class="n">W</span><span class="p">,</span>
+            <span class="n">turnover</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">turn_vals</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">turn_dates</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">),</span>
+                               <span class="n">name</span><span class="o">=</span><span class="s2">"turnover"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">),</span>
+            <span class="n">k_used</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">k_vals</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">k_dates</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"k"</span><span class="p">,</span>
+                             <span class="n">dtype</span><span class="o">=</span><span class="s2">"int64"</span><span class="p">),</span>
+            <span class="n">k_spec</span><span class="o">=</span><span class="n">k</span><span class="p">,</span>
+            <span class="n">strategy</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">strategy</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">),</span>
+            <span class="n">config</span><span class="o">=</span><span class="n">c</span><span class="p">,</span>
+            <span class="n">periods_per_year</span><span class="o">=</span><span class="n">panel</span><span class="o">.</span><span class="n">periods_per_year</span><span class="p">(),</span>
+            <span class="n">skipped</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">skipped</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">),</span>
+            <span class="n">universe_size</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">usize</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]],</span>
+                                                                  <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">),</span>
+                                    <span class="n">name</span><span class="o">=</span><span class="s2">"n_assets"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="s2">"int64"</span><span class="p">),</span>
+            <span class="n">info</span><span class="o">=</span><span class="p">{</span><span class="s2">"n_decisions"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">plan</span><span class="p">),</span> <span class="s2">"n_executed"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">k_vals</span><span class="p">),</span>
+                  <span class="s2">"n_skipped"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">skipped</span><span class="p">),</span> <span class="s2">"n_clipped"</span><span class="p">:</span> <span class="n">n_clipped</span><span class="p">,</span> <span class="s2">"k_source"</span><span class="p">:</span> <span class="n">k_source</span><span class="p">,</span>
+                  <span class="s2">"n_nan_exits"</span><span class="p">:</span> <span class="n">n_nan_exits</span><span class="p">},</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BacktestResult</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""k: fixed int, a rule name from kfactors.RULES, or callable(window_returns ndarray)-&gt;int.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        k : int, str or callable</span>
+<span class="sd">            * ``int &gt;= 0``: fixed number of factors, clipped to the window rank</span>
+<span class="sd">              ``min(window - 1, n_assets)`` (the clipped value is recorded in ``k_used``).</span>
+<span class="sd">            * ``str``: rule name; ``select_k(window, rule, kmax=config.kmax,</span>
+<span class="sd">              standardize=config.standardize, random_state=config.random_state,</span>
+<span class="sd">              **config.rule_kwargs.get(rule, {}))`` at every decision. Results are cached per</span>
+<span class="sd">              (rule settings, decision row, universe) on this engine.</span>
+<span class="sd">            * ``callable``: ``f(window_returns: ndarray n x p) -&gt; int``, clipped like a fixed k.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        BacktestResult</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        TypeError, ValueError</span>
+<span class="sd">            Invalid ``k`` or config; a strategy returning invalid weights; no feasible or no</span>
+<span class="sd">            executed decision.</span>
+<span class="sd">        """</span>
+        <span class="n">_check_k_spec</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_plan</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">())</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">run_many</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ks</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""{k_spec: BacktestResult}. Rule-selected k per date is computed once per (rule, date).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        ks : iterable of int, str or callable</span>
+<span class="sd">            Specs as in :meth:`run`; duplicates are run once.</span>
+<span class="sd">        n_jobs : int</span>
+<span class="sd">            joblib parallelism (``-1`` = all cores). With ``n_jobs != 1`` the rule choices are</span>
+<span class="sd">            computed in parallel over rules, then the runs in parallel over specs (loky</span>
+<span class="sd">            processes; the strategy is pickled, so it must not rely on mutable state shared</span>
+<span class="sd">            between runs). Results are identical to ``n_jobs=1``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict</span>
+<span class="sd">            ``{k_spec: BacktestResult}`` in the order of first appearance.</span>
+<span class="sd">        """</span>
+        <span class="n">specs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">ks</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">:</span>
+            <span class="n">_check_k_spec</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="n">plan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">()</span>
+        <span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">str</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">n_jobs</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+                <span class="n">_rule_ks_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+            <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_plan</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">}</span>
+
+        <span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
+
+        <span class="n">todo</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+            <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">r</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span>
+            <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">min_assets</span><span class="p">)]</span>
+        <span class="k">if</span> <span class="n">todo</span><span class="p">:</span>
+            <span class="n">out</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">)(</span>
+                <span class="n">delayed</span><span class="p">(</span><span class="n">_rule_ks_task</span><span class="p">)(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">todo</span><span class="p">)</span>
+            <span class="n">by_t</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="o">.</span><span class="n">t</span><span class="p">:</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">}</span>
+            <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">ks_t</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
+                <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+                <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">kk</span> <span class="ow">in</span> <span class="n">ks_t</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                    <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span><span class="p">[(</span><span class="n">fp</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">by_t</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())]</span> <span class="o">=</span> <span class="n">kk</span>
+        <span class="n">res</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">)(</span><span class="n">delayed</span><span class="p">(</span><span class="n">_run_task</span><span class="p">)(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="n">res</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="kfactors.engine.WalkForward.run" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">run</span><span class="p">(</span><span class="n">k</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>k: fixed int, a rule name from kfactors.RULES, or callable(window_returns ndarray)-&gt;int.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>k</code>
+            </td>
+            <td>
+                  <code>(<span title="int">int</span>, <span title="str">str</span> or <span title="callable">callable</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <ul>
+<li><code>int &gt;= 0</code>: fixed number of factors, clipped to the window rank
+  <code>min(window - 1, n_assets)</code> (the clipped value is recorded in <code>k_used</code>).</li>
+<li><code>str</code>: rule name; <code>select_k(window, rule, kmax=config.kmax,
+  standardize=config.standardize, random_state=config.random_state,
+  **config.rule_kwargs.get(rule, {}))</code> at every decision. Results are cached per
+  (rule settings, decision row, universe) on this engine.</li>
+<li><code>callable</code>: <code>f(window_returns: ndarray n x p) -&gt; int</code>, clipped like a fixed k.</li>
+</ul>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="BacktestResult
+
+
+  
+      dataclass
+   (kfactors.engine.BacktestResult)" href="#kfactors.engine.BacktestResult">BacktestResult</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>(<span title="TypeError">TypeError</span>, <span title="ValueError">ValueError</span>)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Invalid <code>k</code> or config; a strategy returning invalid weights; no feasible or no
+executed decision.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">544</span>
+<span class="normal">545</span>
+<span class="normal">546</span>
+<span class="normal">547</span>
+<span class="normal">548</span>
+<span class="normal">549</span>
+<span class="normal">550</span>
+<span class="normal">551</span>
+<span class="normal">552</span>
+<span class="normal">553</span>
+<span class="normal">554</span>
+<span class="normal">555</span>
+<span class="normal">556</span>
+<span class="normal">557</span>
+<span class="normal">558</span>
+<span class="normal">559</span>
+<span class="normal">560</span>
+<span class="normal">561</span>
+<span class="normal">562</span>
+<span class="normal">563</span>
+<span class="normal">564</span>
+<span class="normal">565</span>
+<span class="normal">566</span>
+<span class="normal">567</span>
+<span class="normal">568</span>
+<span class="normal">569</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BacktestResult</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""k: fixed int, a rule name from kfactors.RULES, or callable(window_returns ndarray)-&gt;int.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    k : int, str or callable</span>
+<span class="sd">        * ``int &gt;= 0``: fixed number of factors, clipped to the window rank</span>
+<span class="sd">          ``min(window - 1, n_assets)`` (the clipped value is recorded in ``k_used``).</span>
+<span class="sd">        * ``str``: rule name; ``select_k(window, rule, kmax=config.kmax,</span>
+<span class="sd">          standardize=config.standardize, random_state=config.random_state,</span>
+<span class="sd">          **config.rule_kwargs.get(rule, {}))`` at every decision. Results are cached per</span>
+<span class="sd">          (rule settings, decision row, universe) on this engine.</span>
+<span class="sd">        * ``callable``: ``f(window_returns: ndarray n x p) -&gt; int``, clipped like a fixed k.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    BacktestResult</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError, ValueError</span>
+<span class="sd">        Invalid ``k`` or config; a strategy returning invalid weights; no feasible or no</span>
+<span class="sd">        executed decision.</span>
+<span class="sd">    """</span>
+    <span class="n">_check_k_spec</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_plan</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">())</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="kfactors.engine.WalkForward.run_many" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">run_many</span><span class="p">(</span><span class="n">ks</span><span class="p">,</span> <span class="n">n_jobs</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>{k_spec: BacktestResult}. Rule-selected k per date is computed once per (rule, date).</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>ks</code>
+            </td>
+            <td>
+                  <code>iterable of int, str or callable</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Specs as in :meth:<code>run</code>; duplicates are run once.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>n_jobs</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>joblib parallelism (<code>-1</code> = all cores). With <code>n_jobs != 1</code> the rule choices are
+computed in parallel over rules, then the runs in parallel over specs (loky
+processes; the strategy is pickled, so it must not rely on mutable state shared
+between runs). Results are identical to <code>n_jobs=1</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>{k_spec: BacktestResult}</code> in the order of first appearance.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">571</span>
+<span class="normal">572</span>
+<span class="normal">573</span>
+<span class="normal">574</span>
+<span class="normal">575</span>
+<span class="normal">576</span>
+<span class="normal">577</span>
+<span class="normal">578</span>
+<span class="normal">579</span>
+<span class="normal">580</span>
+<span class="normal">581</span>
+<span class="normal">582</span>
+<span class="normal">583</span>
+<span class="normal">584</span>
+<span class="normal">585</span>
+<span class="normal">586</span>
+<span class="normal">587</span>
+<span class="normal">588</span>
+<span class="normal">589</span>
+<span class="normal">590</span>
+<span class="normal">591</span>
+<span class="normal">592</span>
+<span class="normal">593</span>
+<span class="normal">594</span>
+<span class="normal">595</span>
+<span class="normal">596</span>
+<span class="normal">597</span>
+<span class="normal">598</span>
+<span class="normal">599</span>
+<span class="normal">600</span>
+<span class="normal">601</span>
+<span class="normal">602</span>
+<span class="normal">603</span>
+<span class="normal">604</span>
+<span class="normal">605</span>
+<span class="normal">606</span>
+<span class="normal">607</span>
+<span class="normal">608</span>
+<span class="normal">609</span>
+<span class="normal">610</span>
+<span class="normal">611</span>
+<span class="normal">612</span>
+<span class="normal">613</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">run_many</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ks</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span> <span class="n">n_jobs</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""{k_spec: BacktestResult}. Rule-selected k per date is computed once per (rule, date).</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    ks : iterable of int, str or callable</span>
+<span class="sd">        Specs as in :meth:`run`; duplicates are run once.</span>
+<span class="sd">    n_jobs : int</span>
+<span class="sd">        joblib parallelism (``-1`` = all cores). With ``n_jobs != 1`` the rule choices are</span>
+<span class="sd">        computed in parallel over rules, then the runs in parallel over specs (loky</span>
+<span class="sd">        processes; the strategy is pickled, so it must not rely on mutable state shared</span>
+<span class="sd">        between runs). Results are identical to ``n_jobs=1``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    dict</span>
+<span class="sd">        ``{k_spec: BacktestResult}`` in the order of first appearance.</span>
+<span class="sd">    """</span>
+    <span class="n">specs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">ks</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">:</span>
+        <span class="n">_check_k_spec</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+    <span class="n">plan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">()</span>
+    <span class="n">rules</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="nb">str</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">n_jobs</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="n">_rule_ks_task</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run_plan</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">}</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">joblib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Parallel</span><span class="p">,</span> <span class="n">delayed</span>
+
+    <span class="n">todo</span> <span class="o">=</span> <span class="p">[</span><span class="n">r</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">rules</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span>
+        <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">),</span> <span class="n">r</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">t</span><span class="p">,</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span>
+        <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span> <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">min_assets</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">todo</span><span class="p">:</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">)(</span>
+            <span class="n">delayed</span><span class="p">(</span><span class="n">_rule_ks_task</span><span class="p">)(</span><span class="bp">self</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">plan</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">))</span> <span class="k">for</span> <span class="n">r</span> <span class="ow">in</span> <span class="n">todo</span><span class="p">)</span>
+        <span class="n">by_t</span> <span class="o">=</span> <span class="p">{</span><span class="n">d</span><span class="o">.</span><span class="n">t</span><span class="p">:</span> <span class="n">d</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">r</span><span class="p">,</span> <span class="n">ks_t</span> <span class="ow">in</span> <span class="n">out</span><span class="p">:</span>
+            <span class="n">fp</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fingerprint</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">t</span><span class="p">,</span> <span class="n">kk</span> <span class="ow">in</span> <span class="n">ks_t</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_rule_cache</span><span class="p">[(</span><span class="n">fp</span><span class="p">,</span> <span class="n">r</span><span class="p">,</span> <span class="n">t</span><span class="p">,</span> <span class="n">by_t</span><span class="p">[</span><span class="n">t</span><span class="p">]</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())]</span> <span class="o">=</span> <span class="n">kk</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">Parallel</span><span class="p">(</span><span class="n">n_jobs</span><span class="o">=</span><span class="n">n_jobs</span><span class="p">)(</span><span class="n">delayed</span><span class="p">(</span><span class="n">_run_task</span><span class="p">)(</span><span class="bp">self</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">plan</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">specs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">specs</span><span class="p">,</span> <span class="n">res</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="kfactors.engine.WalkForward.schedule" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">schedule</span><span class="p">()</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Decision schedule: one row per decision date with <code>t</code> (row position),
+<code>n_assets</code> (eligible universe), <code>executed</code> (n_assets &gt;= min_assets),
+<code>hold_start</code> and <code>hold_end</code> (holding dates).</p>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">schedule</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Decision schedule: one row per decision date with ``t`` (row position),</span>
+<span class="sd">    ``n_assets`` (eligible universe), ``executed`` (n_assets &gt;= min_assets),</span>
+<span class="sd">    ``hold_start`` and ``hold_end`` (holding dates)."""</span>
+    <span class="n">idx</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">panel</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">index</span>
+    <span class="n">plan</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_plan</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span>
+        <span class="p">{</span><span class="s2">"t"</span><span class="p">:</span> <span class="p">[</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">],</span>
+         <span class="s2">"n_assets"</span><span class="p">:</span> <span class="p">[</span><span class="nb">int</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">],</span>
+         <span class="s2">"executed"</span><span class="p">:</span> <span class="p">[</span><span class="nb">bool</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">cols</span><span class="o">.</span><span class="n">size</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">config</span><span class="o">.</span><span class="n">min_assets</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">],</span>
+         <span class="s2">"hold_start"</span><span class="p">:</span> <span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]],</span>
+         <span class="s2">"hold_end"</span><span class="p">:</span> <span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">hold</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]]},</span>
+        <span class="n">index</span><span class="o">=</span><span class="n">pd</span><span class="o">.</span><span class="n">DatetimeIndex</span><span class="p">(</span><span class="n">idx</span><span class="p">[[</span><span class="n">d</span><span class="o">.</span><span class="n">t</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">plan</span><span class="p">]],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"date"</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.engine.WalkForwardConfig" class="doc doc-heading">
+            <code>WalkForwardConfig</code>
+
+
+  <span class="doc doc-labels">
+      <small class="doc doc-label doc-label-dataclass"><code>dataclass</code></small>
+  </span>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+
+
+        <p>Walk-forward settings.</p>
+
+
+<p><span class="doc-section-title">Attributes:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.window">window</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Estimation window length in rows (&gt;= 3). The default rule <code>onatski</code> needs
+<code>min(window - 1, n_assets) &gt;= 6</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.rebalance">rebalance</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>A decision is taken every <code>rebalance</code> rows; weights are held for <code>rebalance</code> rows.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.lag">lag</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Execution delay in rows: weights decided at <code>t</code> first earn row <code>t + 1 + lag</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.cost_bps">cost_bps</span></code></td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Linear transaction cost in basis points per unit of turnover (one-way, <code>sum |dw|</code>),
+charged on the first holding row of every decision.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.min_assets">min_assets</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Decisions with fewer eligible assets are skipped (&gt;= 2).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.standardize">standardize</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>PCA on the correlation (True) or covariance (False) matrix of the window; also passed to
+the selection rules.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.kmax">kmax</span></code></td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Upper bound passed to the selection rules (clipped inside every rule).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.start">start</span></code></td>
+            <td>
+                  <code><span title="str">str</span> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>First decision date (the first row with date &gt;= start, but never before row
+<code>window - 1</code>). Default: row <code>window - 1</code>. A naive date on a tz-aware panel index is
+interpreted in the index time zone (as in :meth:<code>Panel.subset</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.end">end</span></code></td>
+            <td>
+                  <code><span title="str">str</span> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Last date used: rows after <code>end</code> are ignored entirely (no window or holding row
+reaches past it). Same time-zone handling as <code>start</code>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.rule_kwargs">rule_kwargs</span></code></td>
+            <td>
+                  <code><span title="dict">dict</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Per-rule keyword arguments <code>{rule_name: {...}}</code> forwarded to
+:func:<code>kfactors.rules.select_k</code>. Keys must be rule names in :data:<code>kfactors.RULES</code>
+and values dicts; <code>kmax</code>, <code>standardize</code> and <code>random_state</code> are set by the engine
+and are rejected inside them (<code>ValueError</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.random_state">random_state</span></code></td>
+            <td>
+                  <code><span title="int">int</span> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Seed forwarded to stochastic rules (<code>parallel</code>). The same seed is used in every
+window, so a rule's choice at <code>t</code> depends on rows <code>&lt;= t</code> only. A numpy
+<code>Generator</code> is accepted for backward compatibility but makes rule choices depend on
+the call order (not reproducible across <code>run_many(n_jobs != 1)</code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code><span title="kfactors.engine.WalkForwardConfig.drift">drift</span></code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>False (default): weights are held constant within a holding period (implicit,
+uncharged re-balancing on every row). True: weights drift with returns inside the
+period and the next turnover is measured against the drifted book. Added option; the
+default keeps the original behaviour.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/engine.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@dataclass</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">WalkForwardConfig</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Walk-forward settings.</span>
+
+<span class="sd">    Attributes</span>
+<span class="sd">    ----------</span>
+<span class="sd">    window : int</span>
+<span class="sd">        Estimation window length in rows (&gt;= 3). The default rule ``onatski`` needs</span>
+<span class="sd">        ``min(window - 1, n_assets) &gt;= 6``.</span>
+<span class="sd">    rebalance : int</span>
+<span class="sd">        A decision is taken every ``rebalance`` rows; weights are held for ``rebalance`` rows.</span>
+<span class="sd">    lag : int</span>
+<span class="sd">        Execution delay in rows: weights decided at ``t`` first earn row ``t + 1 + lag``.</span>
+<span class="sd">    cost_bps : float</span>
+<span class="sd">        Linear transaction cost in basis points per unit of turnover (one-way, ``sum |dw|``),</span>
+<span class="sd">        charged on the first holding row of every decision.</span>
+<span class="sd">    min_assets : int</span>
+<span class="sd">        Decisions with fewer eligible assets are skipped (&gt;= 2).</span>
+<span class="sd">    standardize : bool</span>
+<span class="sd">        PCA on the correlation (True) or covariance (False) matrix of the window; also passed to</span>
+<span class="sd">        the selection rules.</span>
+<span class="sd">    kmax : int</span>
+<span class="sd">        Upper bound passed to the selection rules (clipped inside every rule).</span>
+<span class="sd">    start : str or None</span>
+<span class="sd">        First decision date (the first row with date &gt;= start, but never before row</span>
+<span class="sd">        ``window - 1``). Default: row ``window - 1``. A naive date on a tz-aware panel index is</span>
+<span class="sd">        interpreted in the index time zone (as in :meth:`Panel.subset`).</span>
+<span class="sd">    end : str or None</span>
+<span class="sd">        Last date used: rows after ``end`` are ignored entirely (no window or holding row</span>
+<span class="sd">        reaches past it). Same time-zone handling as ``start``.</span>
+<span class="sd">    rule_kwargs : dict</span>
+<span class="sd">        Per-rule keyword arguments ``{rule_name: {...}}`` forwarded to</span>
+<span class="sd">        :func:`kfactors.rules.select_k`. Keys must be rule names in :data:`kfactors.RULES`</span>
+<span class="sd">        and values dicts; ``kmax``, ``standardize`` and ``random_state`` are set by the engine</span>
+<span class="sd">        and are rejected inside them (``ValueError``).</span>
+<span class="sd">    random_state : int or None</span>
+<span class="sd">        Seed forwarded to stochastic rules (``parallel``). The same seed is used in every</span>
+<span class="sd">        window, so a rule's choice at ``t`` depends on rows ``&lt;= t`` only. A numpy</span>
+<span class="sd">        ``Generator`` is accepted for backward compatibility but makes rule choices depend on</span>
+<span class="sd">        the call order (not reproducible across ``run_many(n_jobs != 1)``).</span>
+<span class="sd">    drift : bool</span>
+<span class="sd">        False (default): weights are held constant within a holding period (implicit,</span>
+<span class="sd">        uncharged re-balancing on every row). True: weights drift with returns inside the</span>
+<span class="sd">        period and the next turnover is measured against the drifted book. Added option; the</span>
+<span class="sd">        default keeps the original behaviour.</span>
+<span class="sd">    """</span>
+
+    <span class="n">window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">120</span>
+    <span class="n">rebalance</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span>          <span class="c1"># decide every `rebalance` rows</span>
+    <span class="n">lag</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>                <span class="c1"># execution delay in rows</span>
+    <span class="n">cost_bps</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>       <span class="c1"># per unit turnover, charged on the first holding row</span>
+    <span class="n">min_assets</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">10</span>
+    <span class="n">standardize</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">kmax</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="n">start</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>    <span class="c1"># first decision date (default: first feasible row)</span>
+    <span class="n">end</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">rule_kwargs</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>  <span class="c1"># per-rule kwargs, {rule_name: {...}}</span>
+    <span class="n">random_state</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">drift</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>         <span class="c1"># let weights drift with returns inside a holding period</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

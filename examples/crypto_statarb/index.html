@@ -1,0 +1,1578 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nabdullaev.github.io/kfactors/examples/crypto_statarb/">
+      
+      
+        <link rel="prev" href="../factor_zoo/">
+      
+      
+        <link rel="next" href="../french_robustness/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Crypto stat-arb - kfactors</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#crypto-statistical-arbitrage" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kfactors" class="md-header__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kfactors
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Crypto stat-arb
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kfactors" class="md-nav__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    kfactors
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../factor_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factor zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto stat-arb
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto stat-arb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-loading-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Loading the Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-configuring-the-backtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Configuring the Backtest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-running-residual-statistical-arbitrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Running Residual Statistical Arbitrage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-evaluating-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Evaluating the Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-running-the-complete-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Running the Complete Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../french_robustness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ken French robustness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/baselines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baselines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/sklearn_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scikit-learn API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api/utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-loading-the-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Loading the Data
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-configuring-the-backtest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Configuring the Backtest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-running-residual-statistical-arbitrage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Running Residual Statistical Arbitrage
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-evaluating-the-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Evaluating the Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-running-the-complete-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Running the Complete Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-results" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Results
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-interpretation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Interpretation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="crypto-statistical-arbitrage">Crypto Statistical Arbitrage</h1>
+<p>This example is the trading test of kfactors: the Avellaneda and Lee (2010) residual
+statistical-arbitrage strategy (<code>ResidualReversion</code>) on Binance spot coins, with its net Sharpe
+ratio as a function of <code>k</code>. PCA first removes <code>k</code> common factors of the crypto market. The
+strategy then trades only the residual movement of each coin when it is far from its estimated
+equilibrium.</p>
+<p>The settings are those of the <code>statarb_w90</code> experiment of the <code>binance_top100</code> panel in
+<code>configs/default.yaml</code>, so the example reproduces that experiment of the main benchmark through
+the Python API. The config also has a <code>statarb_w60</code> variant with a 60-day PCA window, which this
+example does not run.</p>
+<h2 id="1-loading-the-data">1. Loading the Data</h2>
+<p>Load the Binance panel:</p>
+<pre><code class="language-python">from kfactors.data import load_binance
+
+panel = load_binance(
+    top=100,
+    start=&quot;2022-01-01&quot;,
+    end=&quot;2025-12-31&quot;,
+    history_start=&quot;2021-06-01&quot;,
+    n_jobs=32,
+)
+</code></pre>
+<p>Returns are daily UTC close-to-close returns (365 periods per year). The universe is point in
+time: on each day it holds the 100 coins with the highest trailing 30-day median quote volume,
+using only data up to that day. Stablecoins, leveraged tokens and wrapped or staked duplicates
+are excluded. The rows from <code>history_start</code> to <code>start</code> only provide estimation history; no coin
+is tradable there.</p>
+<h2 id="2-configuring-the-backtest">2. Configuring the Backtest</h2>
+<pre><code class="language-python">from kfactors.engine import WalkForwardConfig
+
+config = WalkForwardConfig(
+    window=90,
+    rebalance=1,
+    lag=1,
+    cost_bps=10,
+    min_assets=30,
+    start=&quot;2022-01-01&quot;,
+)
+</code></pre>
+<ul>
+<li><code>rebalance=1</code> on daily data means a new decision <strong>every day</strong> (daily rebalancing).</li>
+<li><code>window=90</code>: the PCA factor model is fitted on the last 90 days (correlation matrix, the
+  default <code>standardize=True</code>).</li>
+<li><code>lag=1</code>: a one-day execution lag. Weights decided at the close of day <code>t</code> first earn the
+  return of day <code>t + 2</code>. This is the conservative choice for a market that trades around the
+  clock.</li>
+<li><code>cost_bps=10</code>: 10 basis points per unit of one-way turnover (<code>sum |w_t - w_prev|</code>), charged
+  on the first holding day of each decision.</li>
+<li><code>min_assets=30</code>: on days with fewer than 30 eligible coins the book is flat.</li>
+<li>The selection rules may choose up to <code>kmax = 20</code> factors (the default).</li>
+</ul>
+<h2 id="3-running-residual-statistical-arbitrage">3. Running Residual Statistical Arbitrage</h2>
+<pre><code class="language-python">from kfactors.engine import WalkForward
+from kfactors.strategies.statarb import ResidualReversion
+
+strategy = ResidualReversion(estimation_window=60)
+backtest = WalkForward(panel, strategy, config)
+</code></pre>
+<p>On every decision day <code>ResidualReversion</code> does the following:</p>
+<ol>
+<li>Regress each coin's returns over the last 60 days of the window on the returns of the <code>k</code>
+   PCA eigenportfolios (with an intercept).</li>
+<li>Model the cumulative residual of each coin as a mean-reverting (Ornstein-Uhlenbeck) process,
+   fitted as an AR(1), and compute its s-score: how far it is from its equilibrium, in
+   equilibrium standard deviations (the modified s-score of Avellaneda and Lee, with the
+   equilibrium means centred across coins).</li>
+<li>Trade only coins whose mean-reversion time is below 30 days (half the 60-day fit).</li>
+<li>Open a long position when the s-score falls below -1.25 and a short one when it rises above
+   +1.25. Close a long when the s-score rises above -0.50 and a short when it falls below
+   +0.75.</li>
+<li>Hedge every position with the eigenportfolios, so the book has zero estimated exposure to
+   each of the <code>k</code> factors over the 60-day regression window, and scale it to a gross exposure
+   of 1.</li>
+</ol>
+<p>With <code>k = 0</code> there is nothing to remove or hedge: the strategy trades each coin's own
+cumulative return, common market moves included.</p>
+<h2 id="4-evaluating-the-results">4. Evaluating the Results</h2>
+<pre><code class="language-python">from kfactors import RULES
+from kfactors.evaluate import k_curve
+
+result = k_curve(
+    backtest,
+    k_grid=range(0, 16),
+    rules=sorted(RULES),
+    metric=&quot;sharpe_net&quot;,
+    n_boot=1000,
+    n_jobs=-1,
+)
+
+result.plot()
+</code></pre>
+<p><code>rules=sorted(RULES)</code> evaluates all nine registered rules, as the benchmark does. <code>n_jobs=-1</code>
+runs the backtests in parallel; the results are the same as with <code>n_jobs=1</code>.</p>
+<p>The complete example also scores the same backtests gross of costs
+(<code>curve_from_results(..., metric="sharpe_gross")</code>), which shows the drag from turnover and
+transaction costs, and saves the mean daily turnover for each fixed <code>k</code>.</p>
+<h2 id="5-running-the-complete-example">5. Running the Complete Example</h2>
+<p>From the repository root:</p>
+<pre><code class="language-bash">python examples/02_crypto_statarb.py
+</code></pre>
+<p>The first run downloads Binance Vision daily archives (about 19,000 small monthly files) and
+can take 10-30 minutes. Data are cached outside the repository, so later runs only take a few
+minutes. For a small smoke test first, use:</p>
+<pre><code class="language-bash">python examples/02_crypto_statarb.py --quick --n-boot 100
+</code></pre>
+<p>The quick mode uses a smaller universe (the top 30 among the first 60 symbols in alphabetical
+order) and only 2024; its numbers are not the ones below.</p>
+<p>The script writes the following regenerated outputs to <code>results/examples/</code>. That directory is
+ignored by git and is separate from the committed benchmark results in <code>results/</code>.</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crypto_statarb_net_curve.csv</code> / <code>.png</code></td>
+<td>Net-of-cost Sharpe k-curve with bootstrap intervals</td>
+</tr>
+<tr>
+<td><code>crypto_statarb_gross_curve.csv</code> / <code>.png</code></td>
+<td>Gross Sharpe k-curve using the same backtests</td>
+</tr>
+<tr>
+<td><code>crypto_statarb_turnover.csv</code></td>
+<td>Mean daily turnover for each fixed k</td>
+</tr>
+</tbody>
+</table>
+<h2 id="6-results">6. Results</h2>
+<p>The evaluation period runs from 2022-01-03 to 2025-12-31 (1459 days).</p>
+<p><img alt="Net Sharpe ratio versus k for the Binance residual stat-arb, with bootstrap bands, the oracle set and the rule choices" src="../img/crypto_statarb_net_curve.png" /></p>
+<p>The best fixed k in hindsight is <strong>k = 0</strong>, with a net Sharpe ratio of 0.046 (90% bootstrap
+interval [-0.753, 0.877]). The oracle set is <strong>{0}</strong>. Every k from 1 to 15 has a negative net
+Sharpe ratio, from -1.213 at k = 1 to -2.516 at k = 15, and all their 90% intervals lie below
+zero.</p>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th style="text-align: right;">Median k</th>
+<th style="text-align: center;">In oracle set</th>
+<th style="text-align: right;">Net Sharpe</th>
+<th style="text-align: right;">Regret vs oracle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oracle (best fixed k)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>MP</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.007</td>
+<td style="text-align: right;">1.053</td>
+</tr>
+<tr>
+<td>Parallel analysis</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.066</td>
+<td style="text-align: right;">1.112</td>
+</tr>
+<tr>
+<td>Bai–Ng</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.087</td>
+<td style="text-align: right;">1.133</td>
+</tr>
+<tr>
+<td>Onatski</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.109</td>
+<td style="text-align: right;">1.155</td>
+</tr>
+<tr>
+<td>Ahn–Horenstein</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.213</td>
+<td style="text-align: right;">1.259</td>
+</tr>
+<tr>
+<td>Variance share</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.560</td>
+<td style="text-align: right;">1.607</td>
+</tr>
+<tr>
+<td>MP market</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.757</td>
+<td style="text-align: right;">1.803</td>
+</tr>
+<tr>
+<td>Gavish–Donoho</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-1.783</td>
+<td style="text-align: right;">1.829</td>
+</tr>
+<tr>
+<td>Kaiser</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: right;">-2.044</td>
+<td style="text-align: right;">2.091</td>
+</tr>
+</tbody>
+</table>
+<p>Variance share chooses more factors than the k grid holds, because the rules are capped by
+<code>kmax = 20</code>, not by the grid.</p>
+<p>Gross of costs the oracle is also k = 0 (Sharpe 0.259, interval [-0.513, 1.076]), and the gross
+oracle set is {0, 12}. Mean daily turnover rises with k, from 0.302 at k = 0 and 0.295 at k = 1
+to 0.471 at k = 15, so the gap between gross and net Sharpe grows with k: 0.259 against 0.046
+at k = 0, and -1.038 against -2.516 at k = 15.</p>
+<h2 id="7-interpretation">7. Interpretation</h2>
+<p>The key question is whether a statistical rule such as Onatski or Bai–Ng chooses a median <code>k</code>
+inside the oracle confidence set. Here none does. The five rules that choose one factor lose
+the least among the rules, but every rule's choice has a clearly negative net Sharpe ratio. The
+oracle is only a hindsight benchmark: it identifies the best realised <code>k</code> in this experiment
+and cannot be known in advance.</p>
+<p>On a synthetic panel with one market factor (used in the package tests), <code>k = 1</code> earns a much
+higher Sharpe ratio than <code>k = 0</code>, because at <code>k = 0</code> the residuals still contain the market
+moves. These real data do not show that contrast. The best point is <code>k = 0</code>, but its Sharpe
+ratio is not distinguishable from zero. Removing one or more factors makes the net Sharpe ratio
+clearly negative; before costs the point estimates are negative too, although most gross
+intervals include zero. With these settings (90-day PCA window, 60-day fit, one-day lag,
+10 bps) the residual reversion strategy shows no positive edge on this panel for any <code>k</code>.
+Cryptocurrency returns have high volatility and changing correlations, so conclusions should
+rest on the full curve and its bootstrap bands rather than on one visually best point.</p>
+<h2 id="references">References</h2>
+<ul>
+<li>M. Avellaneda, J.-H. Lee (2010), "Statistical arbitrage in the US equities market",
+  <em>Quantitative Finance</em> 10(7), 761-782. The s-score residual strategy, adapted here to the
+  Binance panel.</li>
+<li>Binance Vision public data (<a href="https://data.binance.vision">data.binance.vision</a>), daily spot
+  klines, the source of the crypto panel.</li>
+<li>J. Bai, S. Ng (2002), "Determining the number of factors in approximate factor models",
+  <em>Econometrica</em> 70(1), 191-221.</li>
+<li>A. Onatski (2010), "Determining the number of factors from empirical distribution of
+  eigenvalues", <em>Review of Economics and Statistics</em> 92(4), 1004-1016.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

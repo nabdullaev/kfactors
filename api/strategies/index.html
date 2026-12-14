@@ -1,0 +1,4214 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://nabdullaev.github.io/kfactors/api/strategies/">
+      
+      
+        <link rel="prev" href="../sklearn_api/">
+      
+      
+        <link rel="next" href="../strategy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+    
+    
+      
+        <title>Strategies - kfactors</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#kfactors.strategies" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="kfactors" class="md-header__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kfactors
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Strategies
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="kfactors" class="md-nav__button md-logo" aria-label="kfactors" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    kfactors
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/nabdullaev/kfactors" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    nabdullaev/kfactors
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choosing a rule
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Examples
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Examples
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/factor_zoo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Factor zoo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/crypto_statarb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Crypto stat-arb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../examples/french_robustness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Ken French robustness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../baselines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Baselines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../engine/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engine
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../plots/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Plots
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Report
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rules
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Simulation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../sklearn_api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scikit-learn API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        strategies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.sdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sdf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.sdf.TangencyPCA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TangencyPCA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.minvar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        minvar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.minvar.MinVariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MinVariance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MinVariance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.strategies.minvar.MinVariance.weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        statarb
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.ResidualReversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResidualReversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResidualReversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.ResidualReversion.weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.fit_ar1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_ar1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.hedge_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hedge_weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.s_scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        s_scores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.update_positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        update_positions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utils/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Utils
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        strategies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.sdf" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        sdf
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.sdf.TangencyPCA" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TangencyPCA
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.minvar" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        minvar
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.minvar.MinVariance" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MinVariance
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="MinVariance">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.strategies.minvar.MinVariance.weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        statarb
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.ResidualReversion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResidualReversion
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ResidualReversion">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.ResidualReversion.weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        weights
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.fit_ar1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        fit_ar1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.hedge_weights" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        hedge_weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.s_scores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        s_scores
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kfactors.strategies.statarb.update_positions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        update_positions
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Strategies</h1>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="kfactors.strategies"></a>
+    <div class="doc doc-contents first">
+
+        <p>Strategies (plug-ins): sdf.TangencyPCA, minvar.MinVariance, statarb.ResidualReversion.</p>
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="kfactors.strategies.sdf"></a>
+    <div class="doc doc-contents first">
+
+        <p>Reference strategy (core): factor-zoo SDF via PCA tangency portfolio.</p>
+<p>On the window: factors f = model.factors_ (n x k); b = (Cov(f) + gamma*I)^-1 mean(f);
+asset weights in original units w = (eigenvectors_ @ b) / scale_; normalised to sum |w| = 1.
+k = 0 -&gt; all-zero weights.</p>
+
+
+<details class="background" open>
+  <summary>Background</summary>
+  <p>Kozak, Nagel &amp; Santosh (2018), "Interpreting factor models", Journal of Finance 73(3), and
+Kozak, Nagel &amp; Santosh (2020), "Shrinking the cross-section", Journal of Financial Economics
+135(2), argue that the stochastic discount factor (SDF) of a large cross-section of
+(anomaly) portfolios is well approximated by a few leading principal components. The SDF
+coefficients on the PC portfolios are the mean-variance (tangency) weights</p>
+<pre><code>b = Sigma_F^{-1} mu_F,
+</code></pre>
+<p>with an optional L2 (ridge) penalty <code>gamma</code> (KNS 2020, Sec. 2, the L2 estimator
+<code>b = (Sigma + gamma I)^{-1} mu</code>, here applied to the k PC portfolios only).</p>
+</details>
+
+<details class="implementation-notes" open>
+  <summary>Implementation notes</summary>
+  <p><code>model.factors_</code> are the PC scores of the <em>centred</em> window, so their sample mean is exactly 0.
+The tangency portfolio needs the factor portfolios' <strong>mean returns</strong>, so the factor returns used
+here are the (uncentred) eigenportfolio returns of Avellaneda &amp; Lee (2010),</p>
+<pre><code>F = X Q,    Q = eigenvectors_ / scale_  (= model.eigenportfolios()),
+</code></pre>
+<p>which differ from <code>factors_</code> only by the constant <code>mean_ @ Q</code>: <code>Cov(F) = Cov(factors_) =
+diag(eigenvalues_[:k])</code> (ddof = 0, same units as the model) and <code>mean(F) = mean_ @ Q</code>. The
+asset weights <code>w = Q b = (eigenvectors_ @ b) / scale_</code> therefore give the portfolio return
+<code>X w = F b</code>. Finally <code>w</code> is scaled to gross exposure <code>sum |w| = 1</code>; this does not change
+the Sharpe ratio. With <code>k = rank</code> (all PCs, <code>n &gt; p</code>) and <code>gamma = 0</code> this reproduces the
+full-sample tangency portfolio <code>Sigma^{-1} mu</code> (normalised), a known-answer check used in the
+tests. <code>gamma</code> is in the units of the factor variances (correlation units when the model is
+standardised).</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.strategies.sdf.TangencyPCA" class="doc doc-heading">
+            <code>TangencyPCA</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="Strategy (kfactors.strategy.Strategy)" href="../strategy/#kfactors.strategy.Strategy">Strategy</a></code></p>
+
+
+
+        <p>Tangency (maximum-Sharpe) portfolio of the first k PCA factor portfolios.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>gamma</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Ridge penalty added to the factor covariance, <code>gamma &gt;= 0</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>0.0</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Returns weights indexed by <code>window.returns.columns</code> with <code>sum |w| = 1</code>; all zeros when
+<code>k = 0</code> or when every estimated factor mean is zero up to round-off
+(<code>|mean(F_j)| &lt;= 1e-12 * sd(F_j)</code>). Long-short, unconstrained.
+See the module docstring for the references and the derivation.</p>
+</details>
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/strategies/sdf.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span>
+<span class="normal">92</span>
+<span class="normal">93</span>
+<span class="normal">94</span>
+<span class="normal">95</span>
+<span class="normal">96</span>
+<span class="normal">97</span>
+<span class="normal">98</span>
+<span class="normal">99</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">TangencyPCA</span><span class="p">(</span><span class="n">Strategy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Tangency (maximum-Sharpe) portfolio of the first k PCA factor portfolios.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    gamma : float, default 0.0</span>
+<span class="sd">        Ridge penalty added to the factor covariance, ``gamma &gt;= 0``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Returns weights indexed by ``window.returns.columns`` with ``sum |w| = 1``; all zeros when</span>
+<span class="sd">    ``k = 0`` or when every estimated factor mean is zero up to round-off</span>
+<span class="sd">    (``|mean(F_j)| &lt;= 1e-12 * sd(F_j)``). Long-short, unconstrained.</span>
+<span class="sd">    See the module docstring for the references and the derivation.</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"sdf_pca_tangency"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">gamma</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">gamma</span><span class="p">,</span> <span class="n">numbers</span><span class="o">.</span><span class="n">Real</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="p">(</span>
+                <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">gamma</span><span class="p">)</span> <span class="ow">and</span> <span class="n">gamma</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"gamma must be a finite number &gt;= 0, got </span><span class="si">{</span><span class="n">gamma</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">gamma</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+        <span class="n">cols</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span>
+        <span class="n">k</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">eigenvectors_</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">k</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+        <span class="n">X</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">Q</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">eigenportfolios</span><span class="p">()</span>                 <span class="c1"># p x k</span>
+        <span class="n">F</span> <span class="o">=</span> <span class="n">X</span> <span class="o">@</span> <span class="n">Q</span>                                   <span class="c1"># uncentred factor-portfolio returns</span>
+        <span class="n">mu</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+        <span class="n">Fc</span> <span class="o">=</span> <span class="n">F</span> <span class="o">-</span> <span class="n">mu</span>
+        <span class="n">cov</span> <span class="o">=</span> <span class="n">Fc</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">Fc</span> <span class="o">/</span> <span class="n">F</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                <span class="c1"># ddof = 0, = diag(eigenvalues_[:k])</span>
+        <span class="c1"># factor means indistinguishable from zero (relative round-off) -&gt; no signal, no bet;</span>
+        <span class="c1"># normalising a round-off-sized b would give an arbitrary direction</span>
+        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">mu</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">maximum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">diag</span><span class="p">(</span><span class="n">cov</span><span class="p">),</span> <span class="mf">0.0</span><span class="p">))):</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+        <span class="n">A</span> <span class="o">=</span> <span class="mf">0.5</span> <span class="o">*</span> <span class="p">(</span><span class="n">cov</span> <span class="o">+</span> <span class="n">cov</span><span class="o">.</span><span class="n">T</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">k</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">mu</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+            <span class="n">b</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">pinv</span><span class="p">(</span><span class="n">A</span><span class="p">)</span> <span class="o">@</span> <span class="n">mu</span>
+        <span class="n">w</span> <span class="o">=</span> <span class="n">Q</span> <span class="o">@</span> <span class="n">b</span>
+        <span class="n">gross</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">w</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">gross</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">FloatingPointError</span><span class="p">(</span><span class="s2">"non-finite tangency weights (singular factor covariance)"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">gross</span> <span class="o">==</span> <span class="mf">0.0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">w</span> <span class="o">/</span> <span class="n">gross</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">cols</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="kfactors.strategies.minvar"></a>
+    <div class="doc doc-contents first">
+
+        <p>Global minimum-variance portfolio built on the factor-model covariance.</p>
+<p>This strategy is the <strong>risk evaluator</strong> of the k-curve: for each number of factors <code>k</code> the
+walk-forward engine fits a :class:<code>~kfactors.model.FactorModel</code> with <code>k</code> factors, this strategy
+turns its covariance estimate into the global minimum-variance (GMV) portfolio, and the
+out-of-sample volatility of that portfolio tells us how good the risk model with <code>k</code> factors
+is. A covariance matrix that under-fits (<code>k</code> too small) or over-fits (<code>k</code> too large) gives a
+GMV portfolio with higher realised volatility.</p>
+
+
+<details class="background" open>
+  <summary>Background</summary>
+  <p>The GMV portfolio solves <code>min_w w' S w</code> subject to <code>1' w = 1</code> (fully invested, shorting
+allowed). The Lagrangian solution is the classical closed form (Merton 1972, "An analytic
+derivation of the efficient portfolio frontier", J. Financial and Quantitative Analysis 7(4),
+1851-1872)::</p>
+<pre><code>w = S^{-1} 1 / (1' S^{-1} 1).
+</code></pre>
+<p>With <code>p &gt;= n</code> the sample covariance is singular, so <code>S</code> must be a structured estimate. Here
+<code>S = B Cov(F) B' + D</code> comes from the PCA factor model, the same structure as in Fan, Liao &amp;
+Mincheva (2013), "Large covariance estimation by thresholding principal orthogonal
+complements", JRSS-B 75(4). It is positive definite for every <code>k</code> because <code>D</code> has a
+strictly positive diagonal. Its quality as a risk model depends on <code>k</code>, which is exactly what
+the k-curve measures (see also Ledoit &amp; Wolf 2004 and Clarke, de Silva &amp; Thorley 2011 for
+minimum-variance portfolios built on factor covariances).</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.strategies.minvar.MinVariance" class="doc doc-heading">
+            <code>MinVariance</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="Strategy (kfactors.strategy.Strategy)" href="../strategy/#kfactors.strategy.Strategy">Strategy</a></code></p>
+
+
+
+        <p>Global minimum-variance (GMV) portfolio on the factor-model covariance.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>residual</code>
+            </td>
+            <td>
+                  <code>(&#39;diag&#39;, &#39;ledoit_wolf&#39;)</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Which idiosyncratic covariance the factor model uses, passed unchanged to
+:meth:<code>kfactors.model.FactorModel.covariance</code>. <code>"diag"</code> = strict factor model,
+<code>"ledoit_wolf"</code> = Ledoit-Wolf shrunk residual covariance.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#34;diag&#34;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>residual</code> is not one of <code>"diag"</code>, <code>"ledoit_wolf"</code> (raised in <code>__init__</code>).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Examples:</span></p>
+    <div class="highlight"><pre><span></span><code><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">kfactors.engine</span><span class="w"> </span><span class="kn">import</span> <span class="n">WalkForward</span><span class="p">,</span> <span class="n">WalkForwardConfig</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">engine</span> <span class="o">=</span> <span class="n">WalkForward</span><span class="p">(</span><span class="n">panel</span><span class="p">,</span> <span class="n">MinVariance</span><span class="p">(),</span> <span class="n">WalkForwardConfig</span><span class="p">(</span><span class="n">window</span><span class="o">=</span><span class="mi">120</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span> <span class="o">=</span> <span class="n">engine</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">()[</span><span class="s2">"ann_vol"</span><span class="p">]</span>
+</code></pre></div>
+
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/strategies/minvar.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 37</span>
+<span class="normal"> 38</span>
+<span class="normal"> 39</span>
+<span class="normal"> 40</span>
+<span class="normal"> 41</span>
+<span class="normal"> 42</span>
+<span class="normal"> 43</span>
+<span class="normal"> 44</span>
+<span class="normal"> 45</span>
+<span class="normal"> 46</span>
+<span class="normal"> 47</span>
+<span class="normal"> 48</span>
+<span class="normal"> 49</span>
+<span class="normal"> 50</span>
+<span class="normal"> 51</span>
+<span class="normal"> 52</span>
+<span class="normal"> 53</span>
+<span class="normal"> 54</span>
+<span class="normal"> 55</span>
+<span class="normal"> 56</span>
+<span class="normal"> 57</span>
+<span class="normal"> 58</span>
+<span class="normal"> 59</span>
+<span class="normal"> 60</span>
+<span class="normal"> 61</span>
+<span class="normal"> 62</span>
+<span class="normal"> 63</span>
+<span class="normal"> 64</span>
+<span class="normal"> 65</span>
+<span class="normal"> 66</span>
+<span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MinVariance</span><span class="p">(</span><span class="n">Strategy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Global minimum-variance (GMV) portfolio on the factor-model covariance.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    residual : {"diag", "ledoit_wolf"}, default "diag"</span>
+<span class="sd">        Which idiosyncratic covariance the factor model uses, passed unchanged to</span>
+<span class="sd">        :meth:`kfactors.model.FactorModel.covariance`. ``"diag"`` = strict factor model,</span>
+<span class="sd">        ``"ledoit_wolf"`` = Ledoit-Wolf shrunk residual covariance.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``residual`` is not one of ``"diag"``, ``"ledoit_wolf"`` (raised in ``__init__``).</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from kfactors.engine import WalkForward, WalkForwardConfig</span>
+<span class="sd">    &gt;&gt;&gt; engine = WalkForward(panel, MinVariance(), WalkForwardConfig(window=120))  # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; result = engine.run(3)                                                    # doctest: +SKIP</span>
+<span class="sd">    &gt;&gt;&gt; result.summary()["ann_vol"]                                               # doctest: +SKIP</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"min_variance"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">residual</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"diag"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">residual</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_RESIDUALS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"residual must be one of </span><span class="si">{</span><span class="n">_RESIDUALS</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">residual</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">residual</span> <span class="o">=</span> <span class="n">residual</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""GMV weights ``w = S^{-1} 1 / (1' S^{-1} 1)`` with ``S = model.covariance(residual)``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        window : kfactors.data.Panel</span>
+<span class="sd">            Past data only (rows up to and including ``context.date``) for the current</span>
+<span class="sd">            universe. ``window.returns`` is a complete ``n x p`` DataFrame (no NaN).</span>
+<span class="sd">        model : kfactors.model.FactorModel</span>
+<span class="sd">            Already fitted on ``window.returns`` with ``context.k`` factors. It is not refitted.</span>
+<span class="sd">        context : kfactors.strategy.Context</span>
+<span class="sd">            Decision date, ``k`` and scratch state (not needed by this strategy).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.Series</span>
+<span class="sd">            Index exactly ``window.returns.columns`` (same order), float dtype, all finite,</span>
+<span class="sd">            ``weights.sum() == 1`` (up to rounding). Short positions (negative weights) are</span>
+<span class="sd">            allowed. The Series name is ``self.name``.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the solution is not finite or ``1' S^{-1} 1`` is not positive. This cannot</span>
+<span class="sd">            happen for a positive definite ``S``; the check makes sure NaN weights are never</span>
+<span class="sd">            returned silently.</span>
+<span class="sd">        numpy.linalg.LinAlgError</span>
+<span class="sd">            If ``S`` is exactly singular.</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        The linear system ``S x = 1`` is solved with :func:`numpy.linalg.solve` (faster and</span>
+<span class="sd">        more accurate than forming ``S^{-1}``), and ``w = x / sum(x)``, since</span>
+<span class="sd">        ``sum(x) = 1' S^{-1} 1``.</span>
+<span class="sd">        """</span>
+        <span class="n">S</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">covariance</span><span class="p">(</span><span class="n">residual</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">residual</span><span class="p">)</span>
+
+        <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+        <span class="n">denominator</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">denominator</span><span class="p">)</span> <span class="ow">or</span> <span class="n">denominator</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid GMV portfolio weights"</span><span class="p">)</span>
+
+        <span class="n">w</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">denominator</span>
+
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="kfactors.strategies.minvar.MinVariance.weights" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">weights</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>GMV weights <code>w = S^{-1} 1 / (1' S^{-1} 1)</code> with <code>S = model.covariance(residual)</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>window</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Panel
+
+
+  
+      dataclass
+   (kfactors.data.Panel)" href="../data/#kfactors.data.Panel">Panel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Past data only (rows up to and including <code>context.date</code>) for the current
+universe. <code>window.returns</code> is a complete <code>n x p</code> DataFrame (no NaN).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FactorModel (kfactors.model.FactorModel)" href="../model/#kfactors.model.FactorModel">FactorModel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Already fitted on <code>window.returns</code> with <code>context.k</code> factors. It is not refitted.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>context</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Context
+
+
+  
+      dataclass
+   (kfactors.strategy.Context)" href="../strategy/#kfactors.strategy.Context">Context</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Decision date, <code>k</code> and scratch state (not needed by this strategy).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Index exactly <code>window.returns.columns</code> (same order), float dtype, all finite,
+<code>weights.sum() == 1</code> (up to rounding). Short positions (negative weights) are
+allowed. The Series name is <code>self.name</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If the solution is not finite or <code>1' S^{-1} 1</code> is not positive. This cannot
+happen for a positive definite <code>S</code>; the check makes sure NaN weights are never
+returned silently.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="numpy.linalg.LinAlgError">LinAlgError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>S</code> is exactly singular.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>The linear system <code>S x = 1</code> is solved with :func:<code>numpy.linalg.solve</code> (faster and
+more accurate than forming <code>S^{-1}</code>), and <code>w = x / sum(x)</code>, since
+<code>sum(x) = 1' S^{-1} 1</code>.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/strategies/minvar.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 67</span>
+<span class="normal"> 68</span>
+<span class="normal"> 69</span>
+<span class="normal"> 70</span>
+<span class="normal"> 71</span>
+<span class="normal"> 72</span>
+<span class="normal"> 73</span>
+<span class="normal"> 74</span>
+<span class="normal"> 75</span>
+<span class="normal"> 76</span>
+<span class="normal"> 77</span>
+<span class="normal"> 78</span>
+<span class="normal"> 79</span>
+<span class="normal"> 80</span>
+<span class="normal"> 81</span>
+<span class="normal"> 82</span>
+<span class="normal"> 83</span>
+<span class="normal"> 84</span>
+<span class="normal"> 85</span>
+<span class="normal"> 86</span>
+<span class="normal"> 87</span>
+<span class="normal"> 88</span>
+<span class="normal"> 89</span>
+<span class="normal"> 90</span>
+<span class="normal"> 91</span>
+<span class="normal"> 92</span>
+<span class="normal"> 93</span>
+<span class="normal"> 94</span>
+<span class="normal"> 95</span>
+<span class="normal"> 96</span>
+<span class="normal"> 97</span>
+<span class="normal"> 98</span>
+<span class="normal"> 99</span>
+<span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""GMV weights ``w = S^{-1} 1 / (1' S^{-1} 1)`` with ``S = model.covariance(residual)``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    window : kfactors.data.Panel</span>
+<span class="sd">        Past data only (rows up to and including ``context.date``) for the current</span>
+<span class="sd">        universe. ``window.returns`` is a complete ``n x p`` DataFrame (no NaN).</span>
+<span class="sd">    model : kfactors.model.FactorModel</span>
+<span class="sd">        Already fitted on ``window.returns`` with ``context.k`` factors. It is not refitted.</span>
+<span class="sd">    context : kfactors.strategy.Context</span>
+<span class="sd">        Decision date, ``k`` and scratch state (not needed by this strategy).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.Series</span>
+<span class="sd">        Index exactly ``window.returns.columns`` (same order), float dtype, all finite,</span>
+<span class="sd">        ``weights.sum() == 1`` (up to rounding). Short positions (negative weights) are</span>
+<span class="sd">        allowed. The Series name is ``self.name``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If the solution is not finite or ``1' S^{-1} 1`` is not positive. This cannot</span>
+<span class="sd">        happen for a positive definite ``S``; the check makes sure NaN weights are never</span>
+<span class="sd">        returned silently.</span>
+<span class="sd">    numpy.linalg.LinAlgError</span>
+<span class="sd">        If ``S`` is exactly singular.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    The linear system ``S x = 1`` is solved with :func:`numpy.linalg.solve` (faster and</span>
+<span class="sd">    more accurate than forming ``S^{-1}``), and ``w = x / sum(x)``, since</span>
+<span class="sd">    ``sum(x) = 1' S^{-1} 1``.</span>
+<span class="sd">    """</span>
+    <span class="n">S</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">covariance</span><span class="p">(</span><span class="n">residual</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">residual</span><span class="p">)</span>
+
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">S</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">S</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]))</span>
+    <span class="n">denominator</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">denominator</span><span class="p">)</span> <span class="ow">or</span> <span class="n">denominator</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Invalid GMV portfolio weights"</span><span class="p">)</span>
+
+    <span class="n">w</span> <span class="o">=</span> <span class="n">x</span> <span class="o">/</span> <span class="n">denominator</span>
+
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-module">
+
+
+
+<a id="kfactors.strategies.statarb"></a>
+    <div class="doc doc-contents first">
+
+        <p>Avellaneda &amp; Lee (2010) residual mean-reversion (s-score) statistical arbitrage.</p>
+<p>This strategy is the <strong>trading evaluator</strong> of the k-curve: the residuals of a PCA factor model
+with <code>k</code> factors are treated as mean-reverting, and the trading rule bets on their reversion.
+If <code>k</code> is too small the "residuals" still contain common factor moves (which do not
+mean-revert); if <code>k</code> is too large the factors absorb the idiosyncratic moves we want to trade.</p>
+<p>Background (Avellaneda, M. &amp; Lee, J.-H. (2010), "Statistical arbitrage in the US equities</p>
+
+
+<details class="market&#34;,-quantitative-finance-10(7),-761-782;-sec.-2-4-and-the-estimation-appendix)" open>
+  <summary>market", Quantitative Finance 10(7), 761-782; Sec. 2-4 and the estimation appendix)</summary>
+  <ol>
+<li>On the last <code>L</code> (= 60) rows, regress every asset's returns on the <code>k</code> eigenportfolio
+   returns: <code>R_i = beta_0i + sum_j beta_ij F_j + eps_i</code>. This is
+   :meth:<code>kfactors.model.FactorModel.residual_returns</code>.</li>
+<li>The cumulative residual <code>X_i(t) = sum_{s&lt;=t} eps_i(s)</code> is modelled as an
+   Ornstein-Uhlenbeck (OU) process, i.e. in discrete time an AR(1):
+   <code>X(t+1) = a + b X(t) + zeta(t+1)</code>.</li>
+<li>OU parameters: <code>kappa = -ln(b)</code> (speed of mean reversion per period, AL multiply by 252 to
+   annualise), mean-reversion time <code>tau = 1/kappa</code> periods, equilibrium mean
+   <code>m = a / (1 - b)</code> and equilibrium standard deviation
+   <code>sigma_eq = sqrt(Var(zeta) / (1 - b^2))</code>.</li>
+<li>s-score <code>s = (X(L) - m) / sigma_eq</code>: how many equilibrium standard deviations the asset
+   is away from its equilibrium. AL use a "modified" s-score with <code>m</code> centred across assets
+   (<code>m_i - mean(m)</code>) because the regression intercept makes <code>X(L) = 0</code>.</li>
+<li>Trade only assets with fast mean reversion: <code>tau &lt; L / 2</code> (AL: <code>kappa &gt; 252/30</code>).</li>
+<li>Bang-bang rule (AL thresholds): open long if <code>s &lt; -1.25</code>, open short if <code>s &gt; +1.25</code>,
+   close a long if <code>s &gt; -0.50</code>, close a short if <code>s &lt; +0.75</code>.</li>
+<li>Every residual position is hedged with the eigenportfolios: <code>+1</code> dollar of asset <code>i</code>
+   comes with <code>-beta_ij</code> dollars of eigenportfolio <code>j</code>, so the book is factor-neutral.</li>
+</ol>
+<p>The pipeline is split into small functions that are tested separately:
+:func:<code>fit_ar1</code> -&gt; :func:<code>s_scores</code> -&gt; :func:<code>update_positions</code> -&gt; :func:<code>hedge_weights</code> -&gt;
+:meth:<code>ResidualReversion.weights</code>.</p>
+</details>
+
+
+
+
+
+
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-class">
+
+
+
+<h2 id="kfactors.strategies.statarb.ResidualReversion" class="doc doc-heading">
+            <code>ResidualReversion</code>
+
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+            <p class="doc doc-class-bases">
+              Bases: <code><a class="autorefs autorefs-internal" title="Strategy (kfactors.strategy.Strategy)" href="../strategy/#kfactors.strategy.Strategy">Strategy</a></code></p>
+
+
+
+        <p>Avellaneda &amp; Lee (2010) s-score residual mean-reversion strategy.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>estimation_window</code>
+            </td>
+            <td>
+                  <code><span title="int">int</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>L</code>: number of most recent window rows used for the residual regression and the OU
+fit (AL: 60 trading days). If the window is shorter, all its rows are used.</p>
+              </div>
+            </td>
+            <td>
+                  <code>60</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s_open</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AL thresholds, see :func:<code>update_positions</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.25</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s_close_long</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AL thresholds, see :func:<code>update_positions</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.25</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s_close_short</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AL thresholds, see :func:<code>update_positions</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.25</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_tau</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maximum mean-reversion time in rows; <code>None</code> = <code>L_eff / 2</code> where <code>L_eff</code> is the
+number of rows actually used (AL: 30 days for <code>L = 60</code>).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>center</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Use the AL modified (cross-sectionally centred) s-score, see :func:<code>s_scores</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="TypeError">TypeError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>estimation_window</code> is not an integer (bools are rejected).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>estimation_window &lt; MIN_ESTIMATION_ROWS</code>; if a threshold is not finite or the
+thresholds violate the conditions of :func:<code>update_positions</code>; or if <code>max_tau</code> is not
+<code>None</code> and not a finite number <code>&gt; 0</code>. Parameters are validated here, so a bad
+configuration fails at construction time instead of at the first decision inside the
+engine.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>State: the residual positions <code>q</code> (pd.Series of int indexed by asset id) are stored in
+<code>context.state["positions"]</code> after every call and read back at the next decision
+(<code>context.state</code> persists over one walk-forward run). The last s-score table is stored in
+<code>context.state["s_scores"]</code> for diagnostics. A fresh :class:<code>Context</code> means "start flat".</p>
+</details>
+
+
+
+
+
+
+
+              <details class="mkdocstrings-source">
+                <summary>Source code in <code>src/kfactors/strategies/statarb.py</code></summary>
+                <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">291</span>
+<span class="normal">292</span>
+<span class="normal">293</span>
+<span class="normal">294</span>
+<span class="normal">295</span>
+<span class="normal">296</span>
+<span class="normal">297</span>
+<span class="normal">298</span>
+<span class="normal">299</span>
+<span class="normal">300</span>
+<span class="normal">301</span>
+<span class="normal">302</span>
+<span class="normal">303</span>
+<span class="normal">304</span>
+<span class="normal">305</span>
+<span class="normal">306</span>
+<span class="normal">307</span>
+<span class="normal">308</span>
+<span class="normal">309</span>
+<span class="normal">310</span>
+<span class="normal">311</span>
+<span class="normal">312</span>
+<span class="normal">313</span>
+<span class="normal">314</span>
+<span class="normal">315</span>
+<span class="normal">316</span>
+<span class="normal">317</span>
+<span class="normal">318</span>
+<span class="normal">319</span>
+<span class="normal">320</span>
+<span class="normal">321</span>
+<span class="normal">322</span>
+<span class="normal">323</span>
+<span class="normal">324</span>
+<span class="normal">325</span>
+<span class="normal">326</span>
+<span class="normal">327</span>
+<span class="normal">328</span>
+<span class="normal">329</span>
+<span class="normal">330</span>
+<span class="normal">331</span>
+<span class="normal">332</span>
+<span class="normal">333</span>
+<span class="normal">334</span>
+<span class="normal">335</span>
+<span class="normal">336</span>
+<span class="normal">337</span>
+<span class="normal">338</span>
+<span class="normal">339</span>
+<span class="normal">340</span>
+<span class="normal">341</span>
+<span class="normal">342</span>
+<span class="normal">343</span>
+<span class="normal">344</span>
+<span class="normal">345</span>
+<span class="normal">346</span>
+<span class="normal">347</span>
+<span class="normal">348</span>
+<span class="normal">349</span>
+<span class="normal">350</span>
+<span class="normal">351</span>
+<span class="normal">352</span>
+<span class="normal">353</span>
+<span class="normal">354</span>
+<span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">ResidualReversion</span><span class="p">(</span><span class="n">Strategy</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Avellaneda &amp; Lee (2010) s-score residual mean-reversion strategy.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    estimation_window : int, default 60</span>
+<span class="sd">        ``L``: number of most recent window rows used for the residual regression and the OU</span>
+<span class="sd">        fit (AL: 60 trading days). If the window is shorter, all its rows are used.</span>
+<span class="sd">    s_open, s_close_long, s_close_short : float</span>
+<span class="sd">        AL thresholds, see :func:`update_positions`.</span>
+<span class="sd">    max_tau : float or None, default None</span>
+<span class="sd">        Maximum mean-reversion time in rows; ``None`` = ``L_eff / 2`` where ``L_eff`` is the</span>
+<span class="sd">        number of rows actually used (AL: 30 days for ``L = 60``).</span>
+<span class="sd">    center : bool, default True</span>
+<span class="sd">        Use the AL modified (cross-sectionally centred) s-score, see :func:`s_scores`.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    TypeError</span>
+<span class="sd">        If ``estimation_window`` is not an integer (bools are rejected).</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``estimation_window &lt; MIN_ESTIMATION_ROWS``; if a threshold is not finite or the</span>
+<span class="sd">        thresholds violate the conditions of :func:`update_positions`; or if ``max_tau`` is not</span>
+<span class="sd">        ``None`` and not a finite number ``&gt; 0``. Parameters are validated here, so a bad</span>
+<span class="sd">        configuration fails at construction time instead of at the first decision inside the</span>
+<span class="sd">        engine.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    State: the residual positions ``q`` (pd.Series of int indexed by asset id) are stored in</span>
+<span class="sd">    ``context.state["positions"]`` after every call and read back at the next decision</span>
+<span class="sd">    (``context.state`` persists over one walk-forward run). The last s-score table is stored in</span>
+<span class="sd">    ``context.state["s_scores"]`` for diagnostics. A fresh :class:`Context` means "start flat".</span>
+<span class="sd">    """</span>
+
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"residual_reversion"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">estimation_window</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">60</span><span class="p">,</span> <span class="n">s_open</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.25</span><span class="p">,</span>
+                 <span class="n">s_close_long</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.50</span><span class="p">,</span> <span class="n">s_close_short</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">,</span>
+                 <span class="n">max_tau</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">center</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">estimation_window</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">estimation_window</span><span class="p">,</span>
+                                                                 <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">integer</span><span class="p">)):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"estimation_window must be an int, got </span><span class="si">{</span><span class="n">estimation_window</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">estimation_window</span> <span class="o">&lt;</span> <span class="n">MIN_ESTIMATION_ROWS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"estimation_window must be &gt;= </span><span class="si">{</span><span class="n">MIN_ESTIMATION_ROWS</span><span class="si">}</span><span class="s2">, "</span>
+                             <span class="sa">f</span><span class="s2">"got </span><span class="si">{</span><span class="n">estimation_window</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">thresholds</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"s_open"</span><span class="p">:</span> <span class="n">s_open</span><span class="p">,</span> <span class="s2">"s_close_long"</span><span class="p">:</span> <span class="n">s_close_long</span><span class="p">,</span>
+                      <span class="s2">"s_close_short"</span><span class="p">:</span> <span class="n">s_close_short</span><span class="p">}</span>
+        <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">thresholds</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)):</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> must be finite, got </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">s_open</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">s_close_long</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">s_close_short</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+                <span class="ow">and</span> <span class="n">s_close_long</span> <span class="o">&lt;</span> <span class="n">s_open</span> <span class="ow">and</span> <span class="n">s_close_short</span> <span class="o">&lt;</span> <span class="n">s_open</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"thresholds must satisfy s_open &gt; 0, 0 &lt;= s_close_long &lt; s_open "</span>
+                             <span class="sa">f</span><span class="s2">"and 0 &lt;= s_close_short &lt; s_open, got </span><span class="si">{</span><span class="n">thresholds</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">max_tau</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">max_tau</span><span class="p">))</span> <span class="ow">and</span> <span class="n">max_tau</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"max_tau must be None or a finite number &gt; 0, got </span><span class="si">{</span><span class="n">max_tau</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">estimation_window</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">estimation_window</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">s_open</span> <span class="o">=</span> <span class="n">s_open</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">s_close_long</span> <span class="o">=</span> <span class="n">s_close_long</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">s_close_short</span> <span class="o">=</span> <span class="n">s_close_short</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">max_tau</span> <span class="o">=</span> <span class="n">max_tau</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">center</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Hedged s-score positions for the decision date ``context.date``.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        window : kfactors.data.Panel</span>
+<span class="sd">            Complete past window (no NaN) for the current universe.</span>
+<span class="sd">        model : kfactors.model.FactorModel</span>
+<span class="sd">            Fitted on ``window.returns`` with ``context.k`` factors. It is not refitted.</span>
+<span class="sd">        context : kfactors.strategy.Context</span>
+<span class="sd">            ``context.state`` carries the positions between decisions.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        pandas.Series</span>
+<span class="sd">            Index exactly ``window.returns.columns``, name ``self.name``; finite; gross</span>
+<span class="sd">            exposure ``sum(|w|)`` is 1 when at least one residual position is open and 0</span>
+<span class="sd">            otherwise.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If ``L_eff = min(estimation_window, n) &lt; MIN_ESTIMATION_ROWS`` or</span>
+<span class="sd">            ``model.k_ + 2 &gt; L_eff`` (too few rows to regress on ``k`` factors).</span>
+
+<span class="sd">        Notes</span>
+<span class="sd">        -----</span>
+<span class="sd">        One decision runs these steps:</span>
+
+<span class="sd">        1. ``L_eff = min(estimation_window, n)``; only the last ``L_eff`` rows of the window</span>
+<span class="sd">           are used.</span>
+<span class="sd">        2. ``resid, betas = model.residual_returns(R[-L_eff:])``: residual regression on the</span>
+<span class="sd">           ``k`` eigenportfolio returns.</span>
+<span class="sd">        3. ``scores = s_scores(resid, max_tau=max_tau, center=center)`` with</span>
+<span class="sd">           ``max_tau = L_eff / 2`` when ``self.max_tau`` is ``None``.</span>
+<span class="sd">        4. ``q = update_positions(s, previous, ...)`` with ``s = scores["s"]`` indexed by</span>
+<span class="sd">           ``window.returns.columns``, ``previous = context.state.get("positions")`` (flat if</span>
+<span class="sd">           absent) and this strategy's thresholds.</span>
+<span class="sd">        5. ``context.state["positions"] = q`` and ``context.state["s_scores"] = scores``.</span>
+<span class="sd">        6. ``w = hedge_weights(q, model.eigenportfolios(), betas)``.</span>
+<span class="sd">        """</span>
+        <span class="n">returns</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+        <span class="n">effective_length</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">estimation_window</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">effective_length</span> <span class="o">&lt;</span> <span class="n">MIN_ESTIMATION_ROWS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too few rows for residual reversion"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">k_</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">&gt;</span> <span class="n">effective_length</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too few rows for the requested number of factors"</span><span class="p">)</span>
+
+        <span class="n">residuals</span><span class="p">,</span> <span class="n">betas</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">residual_returns</span><span class="p">(</span><span class="n">returns</span><span class="p">[</span><span class="o">-</span><span class="n">effective_length</span><span class="p">:])</span>
+        <span class="n">max_tau</span> <span class="o">=</span> <span class="n">effective_length</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_tau</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_tau</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="n">s_scores</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">max_tau</span><span class="o">=</span><span class="n">max_tau</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+        <span class="n">columns</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span>
+        <span class="n">score_series</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="s2">"s"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+        <span class="n">positions</span> <span class="o">=</span> <span class="n">update_positions</span><span class="p">(</span>
+            <span class="n">score_series</span><span class="p">,</span>
+            <span class="n">context</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"positions"</span><span class="p">),</span>
+            <span class="n">s_open</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">s_open</span><span class="p">,</span>
+            <span class="n">s_close_long</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">s_close_long</span><span class="p">,</span>
+            <span class="n">s_close_short</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">s_close_short</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">context</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">positions</span>
+        <span class="n">context</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">"s_scores"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scores</span>
+        <span class="n">weights</span> <span class="o">=</span> <span class="n">hedge_weights</span><span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">model</span><span class="o">.</span><span class="n">eigenportfolios</span><span class="p">(),</span> <span class="n">betas</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+              </details>
+
+
+
+<div class="doc doc-children">
+
+
+
+
+
+
+
+
+
+
+<div class="doc doc-object doc-function">
+
+
+<h3 id="kfactors.strategies.statarb.ResidualReversion.weights" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">weights</span><span class="p">(</span><span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">)</span></code>
+
+</h3>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Hedged s-score positions for the decision date <code>context.date</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>window</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Panel
+
+
+  
+      dataclass
+   (kfactors.data.Panel)" href="../data/#kfactors.data.Panel">Panel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Complete past window (no NaN) for the current universe.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>model</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="FactorModel (kfactors.model.FactorModel)" href="../model/#kfactors.model.FactorModel">FactorModel</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Fitted on <code>window.returns</code> with <code>context.k</code> factors. It is not refitted.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>context</code>
+            </td>
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="Context
+
+
+  
+      dataclass
+   (kfactors.strategy.Context)" href="../strategy/#kfactors.strategy.Context">Context</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>context.state</code> carries the positions between decisions.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Index exactly <code>window.returns.columns</code>, name <code>self.name</code>; finite; gross
+exposure <code>sum(|w|)</code> is 1 when at least one residual position is open and 0
+otherwise.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>L_eff = min(estimation_window, n) &lt; MIN_ESTIMATION_ROWS</code> or
+<code>model.k_ + 2 &gt; L_eff</code> (too few rows to regress on <code>k</code> factors).</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>One decision runs these steps:</p>
+<ol>
+<li><code>L_eff = min(estimation_window, n)</code>; only the last <code>L_eff</code> rows of the window
+   are used.</li>
+<li><code>resid, betas = model.residual_returns(R[-L_eff:])</code>: residual regression on the
+   <code>k</code> eigenportfolio returns.</li>
+<li><code>scores = s_scores(resid, max_tau=max_tau, center=center)</code> with
+   <code>max_tau = L_eff / 2</code> when <code>self.max_tau</code> is <code>None</code>.</li>
+<li><code>q = update_positions(s, previous, ...)</code> with <code>s = scores["s"]</code> indexed by
+   <code>window.returns.columns</code>, <code>previous = context.state.get("positions")</code> (flat if
+   absent) and this strategy's thresholds.</li>
+<li><code>context.state["positions"] = q</code> and <code>context.state["s_scores"] = scores</code>.</li>
+<li><code>w = hedge_weights(q, model.eigenportfolios(), betas)</code>.</li>
+</ol>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/strategies/statarb.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">355</span>
+<span class="normal">356</span>
+<span class="normal">357</span>
+<span class="normal">358</span>
+<span class="normal">359</span>
+<span class="normal">360</span>
+<span class="normal">361</span>
+<span class="normal">362</span>
+<span class="normal">363</span>
+<span class="normal">364</span>
+<span class="normal">365</span>
+<span class="normal">366</span>
+<span class="normal">367</span>
+<span class="normal">368</span>
+<span class="normal">369</span>
+<span class="normal">370</span>
+<span class="normal">371</span>
+<span class="normal">372</span>
+<span class="normal">373</span>
+<span class="normal">374</span>
+<span class="normal">375</span>
+<span class="normal">376</span>
+<span class="normal">377</span>
+<span class="normal">378</span>
+<span class="normal">379</span>
+<span class="normal">380</span>
+<span class="normal">381</span>
+<span class="normal">382</span>
+<span class="normal">383</span>
+<span class="normal">384</span>
+<span class="normal">385</span>
+<span class="normal">386</span>
+<span class="normal">387</span>
+<span class="normal">388</span>
+<span class="normal">389</span>
+<span class="normal">390</span>
+<span class="normal">391</span>
+<span class="normal">392</span>
+<span class="normal">393</span>
+<span class="normal">394</span>
+<span class="normal">395</span>
+<span class="normal">396</span>
+<span class="normal">397</span>
+<span class="normal">398</span>
+<span class="normal">399</span>
+<span class="normal">400</span>
+<span class="normal">401</span>
+<span class="normal">402</span>
+<span class="normal">403</span>
+<span class="normal">404</span>
+<span class="normal">405</span>
+<span class="normal">406</span>
+<span class="normal">407</span>
+<span class="normal">408</span>
+<span class="normal">409</span>
+<span class="normal">410</span>
+<span class="normal">411</span>
+<span class="normal">412</span>
+<span class="normal">413</span>
+<span class="normal">414</span>
+<span class="normal">415</span>
+<span class="normal">416</span>
+<span class="normal">417</span>
+<span class="normal">418</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">weights</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">window</span><span class="p">,</span> <span class="n">model</span><span class="p">,</span> <span class="n">context</span><span class="p">:</span> <span class="n">Context</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Hedged s-score positions for the decision date ``context.date``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    window : kfactors.data.Panel</span>
+<span class="sd">        Complete past window (no NaN) for the current universe.</span>
+<span class="sd">    model : kfactors.model.FactorModel</span>
+<span class="sd">        Fitted on ``window.returns`` with ``context.k`` factors. It is not refitted.</span>
+<span class="sd">    context : kfactors.strategy.Context</span>
+<span class="sd">        ``context.state`` carries the positions between decisions.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.Series</span>
+<span class="sd">        Index exactly ``window.returns.columns``, name ``self.name``; finite; gross</span>
+<span class="sd">        exposure ``sum(|w|)`` is 1 when at least one residual position is open and 0</span>
+<span class="sd">        otherwise.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``L_eff = min(estimation_window, n) &lt; MIN_ESTIMATION_ROWS`` or</span>
+<span class="sd">        ``model.k_ + 2 &gt; L_eff`` (too few rows to regress on ``k`` factors).</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    One decision runs these steps:</span>
+
+<span class="sd">    1. ``L_eff = min(estimation_window, n)``; only the last ``L_eff`` rows of the window</span>
+<span class="sd">       are used.</span>
+<span class="sd">    2. ``resid, betas = model.residual_returns(R[-L_eff:])``: residual regression on the</span>
+<span class="sd">       ``k`` eigenportfolio returns.</span>
+<span class="sd">    3. ``scores = s_scores(resid, max_tau=max_tau, center=center)`` with</span>
+<span class="sd">       ``max_tau = L_eff / 2`` when ``self.max_tau`` is ``None``.</span>
+<span class="sd">    4. ``q = update_positions(s, previous, ...)`` with ``s = scores["s"]`` indexed by</span>
+<span class="sd">       ``window.returns.columns``, ``previous = context.state.get("positions")`` (flat if</span>
+<span class="sd">       absent) and this strategy's thresholds.</span>
+<span class="sd">    5. ``context.state["positions"] = q`` and ``context.state["s_scores"] = scores``.</span>
+<span class="sd">    6. ``w = hedge_weights(q, model.eigenportfolios(), betas)``.</span>
+<span class="sd">    """</span>
+    <span class="n">returns</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+    <span class="n">effective_length</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">estimation_window</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">returns</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">effective_length</span> <span class="o">&lt;</span> <span class="n">MIN_ESTIMATION_ROWS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too few rows for residual reversion"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">model</span><span class="o">.</span><span class="n">k_</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">&gt;</span> <span class="n">effective_length</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"too few rows for the requested number of factors"</span><span class="p">)</span>
+
+    <span class="n">residuals</span><span class="p">,</span> <span class="n">betas</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">residual_returns</span><span class="p">(</span><span class="n">returns</span><span class="p">[</span><span class="o">-</span><span class="n">effective_length</span><span class="p">:])</span>
+    <span class="n">max_tau</span> <span class="o">=</span> <span class="n">effective_length</span> <span class="o">/</span> <span class="mi">2</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_tau</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">max_tau</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">s_scores</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">max_tau</span><span class="o">=</span><span class="n">max_tau</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="n">window</span><span class="o">.</span><span class="n">returns</span><span class="o">.</span><span class="n">columns</span>
+    <span class="n">score_series</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">scores</span><span class="p">[</span><span class="s2">"s"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">index</span><span class="o">=</span><span class="n">columns</span><span class="p">)</span>
+    <span class="n">positions</span> <span class="o">=</span> <span class="n">update_positions</span><span class="p">(</span>
+        <span class="n">score_series</span><span class="p">,</span>
+        <span class="n">context</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"positions"</span><span class="p">),</span>
+        <span class="n">s_open</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">s_open</span><span class="p">,</span>
+        <span class="n">s_close_long</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">s_close_long</span><span class="p">,</span>
+        <span class="n">s_close_short</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">s_close_short</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">context</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">"positions"</span><span class="p">]</span> <span class="o">=</span> <span class="n">positions</span>
+    <span class="n">context</span><span class="o">.</span><span class="n">state</span><span class="p">[</span><span class="s2">"s_scores"</span><span class="p">]</span> <span class="o">=</span> <span class="n">scores</span>
+    <span class="n">weights</span> <span class="o">=</span> <span class="n">hedge_weights</span><span class="p">(</span><span class="n">positions</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="n">model</span><span class="o">.</span><span class="n">eigenportfolios</span><span class="p">(),</span> <span class="n">betas</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">weights</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">columns</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="kfactors.strategies.statarb.fit_ar1" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">fit_ar1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Least-squares AR(1) fit <code>x[t+1] = a + b * x[t] + zeta[t+1]</code>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>x</code>
+            </td>
+            <td>
+                  <code>(<span title="array">array</span> - <span title="like">like</span>, <span title="shape">shape</span>(<span title="L">L</span>))</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>One series (e.g. a cumulative residual), <code>L &gt;= 3</code>, all finite.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>a, b, var_zeta : float</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>OLS intercept and slope of <code>x[1:]</code> on <code>[1, x[:-1]]</code> and the variance of the
+regression residuals <code>zeta</code> with <code>ddof=0</code> (i.e. <code>mean(zeta**2)</code>). If <code>x[:-1]</code> is
+constant, the slope is not identified and <code>(nan, nan, nan)</code> is returned.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>x</code> is not 1-D, has fewer than 3 elements or contains NaN/inf.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Avellaneda &amp; Lee (2010), appendix: the OU parameters are obtained from this regression.
+Closed form (simple linear regression)::</p>
+<pre><code>x0, x1 = x[:-1], x[1:]
+b = sum((x0 - mean(x0)) * (x1 - mean(x1))) / sum((x0 - mean(x0))**2)
+a = mean(x1) - b * mean(x0)
+zeta = x1 - (a + b * x0)
+</code></pre>
+<p>A constant <code>x[:-1]</code> is detected by exact comparison, not by a zero denominator: for
+values such as 0.1 the floating-point mean differs from the values by rounding, so the
+centred sum of squares is tiny but not zero.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/strategies/statarb.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">48</span>
+<span class="normal">49</span>
+<span class="normal">50</span>
+<span class="normal">51</span>
+<span class="normal">52</span>
+<span class="normal">53</span>
+<span class="normal">54</span>
+<span class="normal">55</span>
+<span class="normal">56</span>
+<span class="normal">57</span>
+<span class="normal">58</span>
+<span class="normal">59</span>
+<span class="normal">60</span>
+<span class="normal">61</span>
+<span class="normal">62</span>
+<span class="normal">63</span>
+<span class="normal">64</span>
+<span class="normal">65</span>
+<span class="normal">66</span>
+<span class="normal">67</span>
+<span class="normal">68</span>
+<span class="normal">69</span>
+<span class="normal">70</span>
+<span class="normal">71</span>
+<span class="normal">72</span>
+<span class="normal">73</span>
+<span class="normal">74</span>
+<span class="normal">75</span>
+<span class="normal">76</span>
+<span class="normal">77</span>
+<span class="normal">78</span>
+<span class="normal">79</span>
+<span class="normal">80</span>
+<span class="normal">81</span>
+<span class="normal">82</span>
+<span class="normal">83</span>
+<span class="normal">84</span>
+<span class="normal">85</span>
+<span class="normal">86</span>
+<span class="normal">87</span>
+<span class="normal">88</span>
+<span class="normal">89</span>
+<span class="normal">90</span>
+<span class="normal">91</span>
+<span class="normal">92</span>
+<span class="normal">93</span>
+<span class="normal">94</span>
+<span class="normal">95</span>
+<span class="normal">96</span>
+<span class="normal">97</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">fit_ar1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Least-squares AR(1) fit ``x[t+1] = a + b * x[t] + zeta[t+1]``.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    x : array-like, shape (L,)</span>
+<span class="sd">        One series (e.g. a cumulative residual), ``L &gt;= 3``, all finite.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    a, b, var_zeta : float</span>
+<span class="sd">        OLS intercept and slope of ``x[1:]`` on ``[1, x[:-1]]`` and the variance of the</span>
+<span class="sd">        regression residuals ``zeta`` with ``ddof=0`` (i.e. ``mean(zeta**2)``). If ``x[:-1]`` is</span>
+<span class="sd">        constant, the slope is not identified and ``(nan, nan, nan)`` is returned.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``x`` is not 1-D, has fewer than 3 elements or contains NaN/inf.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Avellaneda &amp; Lee (2010), appendix: the OU parameters are obtained from this regression.</span>
+<span class="sd">    Closed form (simple linear regression)::</span>
+
+<span class="sd">        x0, x1 = x[:-1], x[1:]</span>
+<span class="sd">        b = sum((x0 - mean(x0)) * (x1 - mean(x1))) / sum((x0 - mean(x0))**2)</span>
+<span class="sd">        a = mean(x1) - b * mean(x0)</span>
+<span class="sd">        zeta = x1 - (a + b * x0)</span>
+
+<span class="sd">    A constant ``x[:-1]`` is detected by exact comparison, not by a zero denominator: for</span>
+<span class="sd">    values such as 0.1 the floating-point mean differs from the values by rounding, so the</span>
+<span class="sd">    centred sum of squares is tiny but not zero.</span>
+<span class="sd">    """</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">x</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">3</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"x must be a finite 1-D array with at least 3 elements"</span><span class="p">)</span>
+
+    <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="n">x</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">:]</span>
+    <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">x0</span> <span class="o">==</span> <span class="n">x0</span><span class="p">[</span><span class="mi">0</span><span class="p">]):</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+    <span class="n">x0_centered</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">-</span> <span class="n">x0</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+    <span class="n">denominator</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x0_centered</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">denominator</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>            <span class="c1"># differences so small that their squares underflow</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">)</span>
+
+    <span class="n">b</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">x0_centered</span> <span class="o">*</span> <span class="p">(</span><span class="n">x1</span> <span class="o">-</span> <span class="n">x1</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span> <span class="o">/</span> <span class="n">denominator</span><span class="p">)</span>
+    <span class="n">a</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">x1</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">b</span> <span class="o">*</span> <span class="n">x0</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span>
+    <span class="n">zeta</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">-</span> <span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">*</span> <span class="n">x0</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">zeta</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="kfactors.strategies.statarb.hedge_weights" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">hedge_weights</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">eigenportfolios</span><span class="p">,</span> <span class="n">betas</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Factor-hedged, gross-normalised portfolio weights.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>positions</code>
+            </td>
+            <td>
+                  <code>(<span title="array">array</span> - <span title="like">like</span>, <span title="shape">shape</span>(<span title="p">p</span>))</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Residual positions <code>q</code> in {-1, 0, 1}.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>eigenportfolios</code>
+            </td>
+            <td>
+                  <code>(<span title="ndarray">ndarray</span>, <span title="shape">shape</span>(<span title="p">p</span>, <span title="k">k</span>))</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>Q = model.eigenportfolios()</code> (column <code>j</code> = dollars in each asset per unit of
+eigenportfolio <code>j</code>). <code>k = 0</code> (shape <code>(p, 0)</code>) means no hedge.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>betas</code>
+            </td>
+            <td>
+                  <code>(<span title="ndarray">ndarray</span>, <span title="shape">shape</span>(<span title="p">p</span>, <span title="k">k</span>))</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Slopes of each asset on the eigenportfolio returns (second output of
+<code>model.residual_returns</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code>(<span title="ndarray">ndarray</span>, <span title="shape">shape</span>(<span title="p">p</span>))</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p><code>h = q - Q @ (betas.T @ q)</code> divided by <code>sum(|h|)</code> so that the gross exposure
+<code>sum(|w|)</code> is exactly 1. If <code>q</code> is all zero (or <code>h</code> is numerically zero:
+<code>sum(|h|) &lt;= 1e-12</code>) return all zeros. Always finite.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On shape mismatch, or if any input contains NaN or inf.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Why it hedges (AL 2010, Sec. 2): asset <code>i</code> earns <code>beta_0i + sum_j beta_ij F_j + eps_i</code>;
+holding <code>q_i</code> of asset <code>i</code> and <code>-q_i beta_ij</code> units of eigenportfolio <code>j</code> earns
+<code>q_i (beta_0i + eps_i)</code>, so the book has zero exposure to every factor <code>F_j</code> on the
+regression window.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/strategies/statarb.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">240</span>
+<span class="normal">241</span>
+<span class="normal">242</span>
+<span class="normal">243</span>
+<span class="normal">244</span>
+<span class="normal">245</span>
+<span class="normal">246</span>
+<span class="normal">247</span>
+<span class="normal">248</span>
+<span class="normal">249</span>
+<span class="normal">250</span>
+<span class="normal">251</span>
+<span class="normal">252</span>
+<span class="normal">253</span>
+<span class="normal">254</span>
+<span class="normal">255</span>
+<span class="normal">256</span>
+<span class="normal">257</span>
+<span class="normal">258</span>
+<span class="normal">259</span>
+<span class="normal">260</span>
+<span class="normal">261</span>
+<span class="normal">262</span>
+<span class="normal">263</span>
+<span class="normal">264</span>
+<span class="normal">265</span>
+<span class="normal">266</span>
+<span class="normal">267</span>
+<span class="normal">268</span>
+<span class="normal">269</span>
+<span class="normal">270</span>
+<span class="normal">271</span>
+<span class="normal">272</span>
+<span class="normal">273</span>
+<span class="normal">274</span>
+<span class="normal">275</span>
+<span class="normal">276</span>
+<span class="normal">277</span>
+<span class="normal">278</span>
+<span class="normal">279</span>
+<span class="normal">280</span>
+<span class="normal">281</span>
+<span class="normal">282</span>
+<span class="normal">283</span>
+<span class="normal">284</span>
+<span class="normal">285</span>
+<span class="normal">286</span>
+<span class="normal">287</span>
+<span class="normal">288</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">hedge_weights</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">eigenportfolios</span><span class="p">,</span> <span class="n">betas</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Factor-hedged, gross-normalised portfolio weights.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    positions : array-like, shape (p,)</span>
+<span class="sd">        Residual positions ``q`` in {-1, 0, 1}.</span>
+<span class="sd">    eigenportfolios : ndarray, shape (p, k)</span>
+<span class="sd">        ``Q = model.eigenportfolios()`` (column ``j`` = dollars in each asset per unit of</span>
+<span class="sd">        eigenportfolio ``j``). ``k = 0`` (shape ``(p, 0)``) means no hedge.</span>
+<span class="sd">    betas : ndarray, shape (p, k)</span>
+<span class="sd">        Slopes of each asset on the eigenportfolio returns (second output of</span>
+<span class="sd">        ``model.residual_returns``).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    ndarray, shape (p,)</span>
+<span class="sd">        ``h = q - Q @ (betas.T @ q)`` divided by ``sum(|h|)`` so that the gross exposure</span>
+<span class="sd">        ``sum(|w|)`` is exactly 1. If ``q`` is all zero (or ``h`` is numerically zero:</span>
+<span class="sd">        ``sum(|h|) &lt;= 1e-12``) return all zeros. Always finite.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        On shape mismatch, or if any input contains NaN or inf.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Why it hedges (AL 2010, Sec. 2): asset ``i`` earns ``beta_0i + sum_j beta_ij F_j + eps_i``;</span>
+<span class="sd">    holding ``q_i`` of asset ``i`` and ``-q_i beta_ij`` units of eigenportfolio ``j`` earns</span>
+<span class="sd">    ``q_i (beta_0i + eps_i)``, so the book has zero exposure to every factor ``F_j`` on the</span>
+<span class="sd">    regression window.</span>
+<span class="sd">    """</span>
+    <span class="n">q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">Q</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">eigenportfolios</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">B</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">betas</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">q</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">1</span> <span class="ow">or</span> <span class="n">Q</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">B</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positions must be 1-D and factor matrices must be 2-D"</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">q</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">Q</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="n">B</span><span class="o">.</span><span class="n">shape</span> <span class="ow">or</span> <span class="n">Q</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">!=</span> <span class="n">p</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positions, eigenportfolios and betas have incompatible shapes"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">Q</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">and</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">B</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"positions, eigenportfolios and betas must not contain NaN or inf"</span><span class="p">)</span>
+
+    <span class="n">hedged</span> <span class="o">=</span> <span class="n">q</span> <span class="o">-</span> <span class="n">Q</span> <span class="o">@</span> <span class="p">(</span><span class="n">B</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">q</span><span class="p">)</span>
+    <span class="n">gross</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">hedged</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">gross</span> <span class="o">&lt;=</span> <span class="mf">1e-12</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">hedged</span> <span class="o">/</span> <span class="n">gross</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="kfactors.strategies.statarb.s_scores" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">s_scores</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_tau</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Per-asset OU parameters and s-scores from a block of residual returns.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>residuals</code>
+            </td>
+            <td>
+                  <code>(<span title="array">array</span> - <span title="like">like</span>, <span title="shape">shape</span>(<span title="L">L</span>, <span title="p">p</span>))</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Residual returns (rows = time, oldest first), e.g. the first output of
+<code>model.residual_returns(...)</code>. All finite, <code>L &gt;= 3</code>.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>max_tau</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Maximum mean-reversion time in periods (rows). Assets with <code>tau &gt;= max_tau</code> are not
+eligible. AL use <code>max_tau = L / 2</code> (30 trading days for <code>L = 60</code>).</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>center</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If True, replace <code>m</code> by <code>m - mean(m[eligible])</code> (the AL "modified s-score"; only
+eligible assets enter the mean, and nothing is centred when no asset is eligible).</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.DataFrame">DataFrame</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Index <code>RangeIndex(p)</code> (column positions of <code>residuals</code>, also when a DataFrame is
+passed), columns exactly :data:<code>S_SCORE_COLUMNS</code> (in this order):</p>
+<ul>
+<li><code>a, b</code> : AR(1) coefficients of <code>X = cumsum(residuals, axis=0)</code> (:func:<code>fit_ar1</code>).</li>
+<li><code>kappa</code> : <code>-ln(b)</code> per period (NaN unless <code>0 &lt; b &lt; 1</code>).</li>
+<li><code>tau</code> : <code>1 / kappa</code> periods (NaN unless <code>0 &lt; b &lt; 1</code>).</li>
+<li><code>m</code> : <code>a / (1 - b)</code>, centred if <code>center</code> (NaN unless <code>0 &lt; b &lt; 1</code>).</li>
+<li><code>sigma_eq</code> : <code>sqrt(var_zeta / (1 - b**2))</code> (NaN unless <code>0 &lt; b &lt; 1</code>).</li>
+<li><code>s</code> : <code>(X[-1] - m) / sigma_eq</code> for eligible assets, <strong>NaN for ineligible ones</strong>.</li>
+<li><code>eligible</code> : bool, <code>0 &lt; b &lt; 1</code> and <code>var_zeta &gt; 0</code> and <code>tau &lt; max_tau</code>.</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code>residuals</code> is not 2-D, has fewer than 3 rows or contains NaN/inf, or if
+<code>max_tau</code> is not a finite number <code>&gt; 0</code>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<details class="note" open>
+  <summary>Notes</summary>
+  <p>Each column of <code>X = np.cumsum(residuals, axis=0)</code> is fitted with :func:<code>fit_ar1</code>. The OU
+mapping needs <code>0 &lt; b &lt; 1</code>: for <code>b &lt;= 0</code> the logarithm <code>-ln(b)</code> is undefined and for
+<code>b &gt;= 1</code> the series does not mean-revert (<code>1 - b &lt;= 0</code>). Such assets, and assets whose
+AR(1) fit is not identified, keep NaN OU parameters and are not eligible.</p>
+</details>
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/strategies/statarb.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">100</span>
+<span class="normal">101</span>
+<span class="normal">102</span>
+<span class="normal">103</span>
+<span class="normal">104</span>
+<span class="normal">105</span>
+<span class="normal">106</span>
+<span class="normal">107</span>
+<span class="normal">108</span>
+<span class="normal">109</span>
+<span class="normal">110</span>
+<span class="normal">111</span>
+<span class="normal">112</span>
+<span class="normal">113</span>
+<span class="normal">114</span>
+<span class="normal">115</span>
+<span class="normal">116</span>
+<span class="normal">117</span>
+<span class="normal">118</span>
+<span class="normal">119</span>
+<span class="normal">120</span>
+<span class="normal">121</span>
+<span class="normal">122</span>
+<span class="normal">123</span>
+<span class="normal">124</span>
+<span class="normal">125</span>
+<span class="normal">126</span>
+<span class="normal">127</span>
+<span class="normal">128</span>
+<span class="normal">129</span>
+<span class="normal">130</span>
+<span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span>
+<span class="normal">140</span>
+<span class="normal">141</span>
+<span class="normal">142</span>
+<span class="normal">143</span>
+<span class="normal">144</span>
+<span class="normal">145</span>
+<span class="normal">146</span>
+<span class="normal">147</span>
+<span class="normal">148</span>
+<span class="normal">149</span>
+<span class="normal">150</span>
+<span class="normal">151</span>
+<span class="normal">152</span>
+<span class="normal">153</span>
+<span class="normal">154</span>
+<span class="normal">155</span>
+<span class="normal">156</span>
+<span class="normal">157</span>
+<span class="normal">158</span>
+<span class="normal">159</span>
+<span class="normal">160</span>
+<span class="normal">161</span>
+<span class="normal">162</span>
+<span class="normal">163</span>
+<span class="normal">164</span>
+<span class="normal">165</span>
+<span class="normal">166</span>
+<span class="normal">167</span>
+<span class="normal">168</span>
+<span class="normal">169</span>
+<span class="normal">170</span>
+<span class="normal">171</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">s_scores</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">max_tau</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">center</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per-asset OU parameters and s-scores from a block of residual returns.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    residuals : array-like, shape (L, p)</span>
+<span class="sd">        Residual returns (rows = time, oldest first), e.g. the first output of</span>
+<span class="sd">        ``model.residual_returns(...)``. All finite, ``L &gt;= 3``.</span>
+<span class="sd">    max_tau : float</span>
+<span class="sd">        Maximum mean-reversion time in periods (rows). Assets with ``tau &gt;= max_tau`` are not</span>
+<span class="sd">        eligible. AL use ``max_tau = L / 2`` (30 trading days for ``L = 60``).</span>
+<span class="sd">    center : bool, default True</span>
+<span class="sd">        If True, replace ``m`` by ``m - mean(m[eligible])`` (the AL "modified s-score"; only</span>
+<span class="sd">        eligible assets enter the mean, and nothing is centred when no asset is eligible).</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.DataFrame</span>
+<span class="sd">        Index ``RangeIndex(p)`` (column positions of ``residuals``, also when a DataFrame is</span>
+<span class="sd">        passed), columns exactly :data:`S_SCORE_COLUMNS` (in this order):</span>
+
+<span class="sd">        * ``a, b`` : AR(1) coefficients of ``X = cumsum(residuals, axis=0)`` (:func:`fit_ar1`).</span>
+<span class="sd">        * ``kappa`` : ``-ln(b)`` per period (NaN unless ``0 &lt; b &lt; 1``).</span>
+<span class="sd">        * ``tau`` : ``1 / kappa`` periods (NaN unless ``0 &lt; b &lt; 1``).</span>
+<span class="sd">        * ``m`` : ``a / (1 - b)``, centred if ``center`` (NaN unless ``0 &lt; b &lt; 1``).</span>
+<span class="sd">        * ``sigma_eq`` : ``sqrt(var_zeta / (1 - b**2))`` (NaN unless ``0 &lt; b &lt; 1``).</span>
+<span class="sd">        * ``s`` : ``(X[-1] - m) / sigma_eq`` for eligible assets, **NaN for ineligible ones**.</span>
+<span class="sd">        * ``eligible`` : bool, ``0 &lt; b &lt; 1`` and ``var_zeta &gt; 0`` and ``tau &lt; max_tau``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If ``residuals`` is not 2-D, has fewer than 3 rows or contains NaN/inf, or if</span>
+<span class="sd">        ``max_tau`` is not a finite number ``&gt; 0``.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Each column of ``X = np.cumsum(residuals, axis=0)`` is fitted with :func:`fit_ar1`. The OU</span>
+<span class="sd">    mapping needs ``0 &lt; b &lt; 1``: for ``b &lt;= 0`` the logarithm ``-ln(b)`` is undefined and for</span>
+<span class="sd">    ``b &gt;= 1`` the series does not mean-revert (``1 - b &lt;= 0``). Such assets, and assets whose</span>
+<span class="sd">    AR(1) fit is not identified, keep NaN OU parameters and are not eligible.</span>
+<span class="sd">    """</span>
+    <span class="n">residuals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">residuals</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">residuals</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">3</span>
+            <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">residuals</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">max_tau</span><span class="p">)</span>
+            <span class="ow">or</span> <span class="n">max_tau</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"residuals must be a finite 2-D array and max_tau must be positive"</span><span class="p">)</span>
+
+    <span class="n">cumulative</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">residuals</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">residuals</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="n">p</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">eligible</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">bool</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">p</span><span class="p">):</span>
+        <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">var_zeta</span> <span class="o">=</span> <span class="n">fit_ar1</span><span class="p">(</span><span class="n">cumulative</span><span class="p">[:,</span> <span class="n">i</span><span class="p">])</span>
+        <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span>
+        <span class="k">if</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">b</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">kappa</span> <span class="o">=</span> <span class="o">-</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+            <span class="n">tau</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">kappa</span>
+            <span class="n">m</span> <span class="o">=</span> <span class="n">a</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">b</span><span class="p">)</span>
+            <span class="n">sigma_eq</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var_zeta</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">b</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span>
+            <span class="n">values</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="mi">2</span><span class="p">:</span><span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="n">kappa</span><span class="p">,</span> <span class="n">tau</span><span class="p">,</span> <span class="n">m</span><span class="p">,</span> <span class="n">sigma_eq</span>
+            <span class="n">eligible</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">var_zeta</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">tau</span> <span class="o">&lt;</span> <span class="n">max_tau</span>
+
+    <span class="k">if</span> <span class="n">center</span> <span class="ow">and</span> <span class="n">eligible</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">values</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span><span class="p">[:,</span> <span class="mi">4</span><span class="p">]</span> <span class="o">-</span> <span class="n">values</span><span class="p">[</span><span class="n">eligible</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+
+    <span class="n">values</span><span class="p">[</span><span class="n">eligible</span><span class="p">,</span> <span class="mi">6</span><span class="p">]</span> <span class="o">=</span> <span class="p">((</span><span class="n">cumulative</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">eligible</span><span class="p">]</span> <span class="o">-</span> <span class="n">values</span><span class="p">[</span><span class="n">eligible</span><span class="p">,</span> <span class="mi">4</span><span class="p">])</span>
+                           <span class="o">/</span> <span class="n">values</span><span class="p">[</span><span class="n">eligible</span><span class="p">,</span> <span class="mi">5</span><span class="p">])</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="n">S_SCORE_COLUMNS</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">result</span><span class="p">[</span><span class="s2">"eligible"</span><span class="p">]</span> <span class="o">=</span> <span class="n">eligible</span>
+    <span class="k">return</span> <span class="n">result</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h2 id="kfactors.strategies.statarb.update_positions" class="doc doc-heading">
+            <code class="highlight language-python"><span class="n">update_positions</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">previous</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">s_open</span><span class="o">=</span><span class="mf">1.25</span><span class="p">,</span> <span class="n">s_close_long</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">s_close_short</span><span class="o">=</span><span class="mf">0.75</span><span class="p">)</span></code>
+
+</h2>
+
+
+    <div class="doc doc-contents ">
+
+        <p>Avellaneda-Lee bang-bang rule: new residual positions in {-1, 0, +1}.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>s</code>
+            </td>
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Today's s-scores indexed by asset id; NaN = not tradable today.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>previous</code>
+            </td>
+            <td>
+                  <code><span title="pandas.Series">Series</span> or None</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Yesterday's positions (values in {-1, 0, 1}) indexed by asset id. Assets missing from
+<code>previous</code> (or <code>previous=None</code>) start flat (0). Assets in <code>previous</code> but not in
+<code>s</code> are dropped (they left the universe, i.e. the position is closed).</p>
+              </div>
+            </td>
+            <td>
+                  <code>None</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s_open</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AL thresholds (Sec. 4): <code>s_bo = s_so = 1.25</code>, <code>s_sc = 0.50</code>, <code>s_bc = 0.75</code>.
+Must satisfy <code>s_open &gt; 0</code>, <code>s_close_long &gt;= 0</code>, <code>s_close_short &gt;= 0</code>,
+<code>s_close_long &lt; s_open</code>, <code>s_close_short &lt; s_open</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.25</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s_close_long</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AL thresholds (Sec. 4): <code>s_bo = s_so = 1.25</code>, <code>s_sc = 0.50</code>, <code>s_bc = 0.75</code>.
+Must satisfy <code>s_open &gt; 0</code>, <code>s_close_long &gt;= 0</code>, <code>s_close_short &gt;= 0</code>,
+<code>s_close_long &lt; s_open</code>, <code>s_close_short &lt; s_open</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.25</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>s_close_short</code>
+            </td>
+            <td>
+                  <code><span title="float">float</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>AL thresholds (Sec. 4): <code>s_bo = s_so = 1.25</code>, <code>s_sc = 0.50</code>, <code>s_bc = 0.75</code>.
+Must satisfy <code>s_open &gt; 0</code>, <code>s_close_long &gt;= 0</code>, <code>s_close_short &gt;= 0</code>,
+<code>s_close_long &lt; s_open</code>, <code>s_close_short &lt; s_open</code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>1.25</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="pandas.Series">Series</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Same index as <code>s</code> (same order), integer dtype, values in {-1, 0, 1}. All
+inequalities are <strong>strict</strong>. For each asset with previous position <code>q</code>:</p>
+<ul>
+<li><code>s</code> is NaN -&gt; 0 (forced exit / stay flat).</li>
+<li><code>q == 0</code>: <code>+1</code> if <code>s &lt; -s_open</code>; <code>-1</code> if <code>s &gt; s_open</code>; else 0.</li>
+<li><code>q == +1</code> (long): <code>-1</code> if <code>s &gt; s_open</code> (close and reverse); else <code>0</code> if
+  <code>s &gt; -s_close_long</code> (close the long); else stay <code>+1</code>.</li>
+<li><code>q == -1</code> (short): <code>+1</code> if <code>s &lt; -s_open</code>; else <code>0</code> if <code>s &lt; s_close_short</code>
+  (close the short); else stay <code>-1</code>.</li>
+</ul>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="ValueError">ValueError</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>On invalid thresholds, if <code>s</code> is not a Series, if <code>previous</code> is neither a Series
+nor <code>None</code>, or if <code>previous</code> has values outside {-1, 0, 1}.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+            <details class="mkdocstrings-source">
+              <summary>Source code in <code>src/kfactors/strategies/statarb.py</code></summary>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">174</span>
+<span class="normal">175</span>
+<span class="normal">176</span>
+<span class="normal">177</span>
+<span class="normal">178</span>
+<span class="normal">179</span>
+<span class="normal">180</span>
+<span class="normal">181</span>
+<span class="normal">182</span>
+<span class="normal">183</span>
+<span class="normal">184</span>
+<span class="normal">185</span>
+<span class="normal">186</span>
+<span class="normal">187</span>
+<span class="normal">188</span>
+<span class="normal">189</span>
+<span class="normal">190</span>
+<span class="normal">191</span>
+<span class="normal">192</span>
+<span class="normal">193</span>
+<span class="normal">194</span>
+<span class="normal">195</span>
+<span class="normal">196</span>
+<span class="normal">197</span>
+<span class="normal">198</span>
+<span class="normal">199</span>
+<span class="normal">200</span>
+<span class="normal">201</span>
+<span class="normal">202</span>
+<span class="normal">203</span>
+<span class="normal">204</span>
+<span class="normal">205</span>
+<span class="normal">206</span>
+<span class="normal">207</span>
+<span class="normal">208</span>
+<span class="normal">209</span>
+<span class="normal">210</span>
+<span class="normal">211</span>
+<span class="normal">212</span>
+<span class="normal">213</span>
+<span class="normal">214</span>
+<span class="normal">215</span>
+<span class="normal">216</span>
+<span class="normal">217</span>
+<span class="normal">218</span>
+<span class="normal">219</span>
+<span class="normal">220</span>
+<span class="normal">221</span>
+<span class="normal">222</span>
+<span class="normal">223</span>
+<span class="normal">224</span>
+<span class="normal">225</span>
+<span class="normal">226</span>
+<span class="normal">227</span>
+<span class="normal">228</span>
+<span class="normal">229</span>
+<span class="normal">230</span>
+<span class="normal">231</span>
+<span class="normal">232</span>
+<span class="normal">233</span>
+<span class="normal">234</span>
+<span class="normal">235</span>
+<span class="normal">236</span>
+<span class="normal">237</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">update_positions</span><span class="p">(</span><span class="n">s</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">,</span> <span class="n">previous</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                     <span class="n">s_open</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.25</span><span class="p">,</span> <span class="n">s_close_long</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.50</span><span class="p">,</span>
+                     <span class="n">s_close_short</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.75</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Avellaneda-Lee bang-bang rule: new residual positions in {-1, 0, +1}.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    s : pandas.Series</span>
+<span class="sd">        Today's s-scores indexed by asset id; NaN = not tradable today.</span>
+<span class="sd">    previous : pandas.Series or None</span>
+<span class="sd">        Yesterday's positions (values in {-1, 0, 1}) indexed by asset id. Assets missing from</span>
+<span class="sd">        ``previous`` (or ``previous=None``) start flat (0). Assets in ``previous`` but not in</span>
+<span class="sd">        ``s`` are dropped (they left the universe, i.e. the position is closed).</span>
+<span class="sd">    s_open, s_close_long, s_close_short : float</span>
+<span class="sd">        AL thresholds (Sec. 4): ``s_bo = s_so = 1.25``, ``s_sc = 0.50``, ``s_bc = 0.75``.</span>
+<span class="sd">        Must satisfy ``s_open &gt; 0``, ``s_close_long &gt;= 0``, ``s_close_short &gt;= 0``,</span>
+<span class="sd">        ``s_close_long &lt; s_open``, ``s_close_short &lt; s_open``.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    pandas.Series</span>
+<span class="sd">        Same index as ``s`` (same order), integer dtype, values in {-1, 0, 1}. All</span>
+<span class="sd">        inequalities are **strict**. For each asset with previous position ``q``:</span>
+
+<span class="sd">        * ``s`` is NaN -&gt; 0 (forced exit / stay flat).</span>
+<span class="sd">        * ``q == 0``: ``+1`` if ``s &lt; -s_open``; ``-1`` if ``s &gt; s_open``; else 0.</span>
+<span class="sd">        * ``q == +1`` (long): ``-1`` if ``s &gt; s_open`` (close and reverse); else ``0`` if</span>
+<span class="sd">          ``s &gt; -s_close_long`` (close the long); else stay ``+1``.</span>
+<span class="sd">        * ``q == -1`` (short): ``+1`` if ``s &lt; -s_open``; else ``0`` if ``s &lt; s_close_short``</span>
+<span class="sd">          (close the short); else stay ``-1``.</span>
+
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        On invalid thresholds, if ``s`` is not a Series, if ``previous`` is neither a Series</span>
+<span class="sd">        nor ``None``, or if ``previous`` has values outside {-1, 0, 1}.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">s_open</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">s_close_long</span> <span class="o">&gt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">s_close_short</span> <span class="o">&gt;=</span> <span class="mi">0</span>
+            <span class="ow">and</span> <span class="n">s_close_long</span> <span class="o">&lt;</span> <span class="n">s_open</span> <span class="ow">and</span> <span class="n">s_close_short</span> <span class="o">&lt;</span> <span class="n">s_open</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid Avellaneda-Lee thresholds"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"s must be a pandas Series"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">previous</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"previous must be a pandas Series or None"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">previous</span><span class="o">.</span><span class="n">isin</span><span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">all</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"previous positions must be in {-1, 0, 1}"</span><span class="p">)</span>
+        <span class="n">previous</span> <span class="o">=</span> <span class="n">previous</span><span class="o">.</span><span class="n">reindex</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">fill_value</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="nb">int</span><span class="p">)</span>
+
+    <span class="n">positions</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">j</span><span class="p">,</span> <span class="n">score</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">s</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(</span><span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">score</span><span class="p">):</span>
+            <span class="k">continue</span>
+        <span class="n">old</span> <span class="o">=</span> <span class="n">previous</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+        <span class="k">if</span> <span class="n">old</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">positions</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">s_open</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">s_open</span> <span class="k">else</span> <span class="mi">0</span>
+        <span class="k">elif</span> <span class="n">old</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="n">positions</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="n">s_open</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&gt;</span> <span class="o">-</span><span class="n">s_close_long</span> <span class="k">else</span> <span class="mi">1</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">positions</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="o">-</span><span class="n">s_open</span> <span class="k">else</span> <span class="mi">0</span> <span class="k">if</span> <span class="n">score</span> <span class="o">&lt;</span> <span class="n">s_close_short</span> <span class="k">else</span> <span class="o">-</span><span class="mi">1</span>
+    <span class="k">return</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">positions</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">s</span><span class="o">.</span><span class="n">index</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+</code></pre></div></td></tr></table></div>
+            </details>
+    </div>
+
+</div>
+
+
+
+  </div>
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
