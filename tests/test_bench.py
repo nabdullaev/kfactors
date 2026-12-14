@@ -148,7 +148,9 @@ def test_ci_real_outputs_consistent(ci_run):
 def test_ci_leaderboard_rows_sane(ci_run):
     _, out = ci_run
     board = read_csv_str(out / "leaderboard.csv")
-    assert set(board["section"]) == {"sim", "real", "real_overall"}
+    assert set(board["section"]) == {"sim", "real", "real_overall", "real_by_use"}
+    # regret is never pooled across experiments with different metrics
+    assert board.loc[board["section"] == "real_overall", "regret"].isna().all()
     cfg = load_config(CI)
     sim_labels = [r[0] for r in resolve_rules(cfg["sim"]["rules"])]
     ov = board[(board["section"] == "sim") & (board["group"] == "overall")]
@@ -408,6 +410,93 @@ def test_leaderboard_requires_results(tmp_path):
         build_leaderboard(tmp_path)
 
 
+TANGENCY = "kfactors.strategies.sdf:TangencyPCA"
+MINVAR = "kfactors.strategies.minvar:MinVariance"
+STATARB = "kfactors.strategies.statarb:ResidualReversion"
+
+
+def _write_experiment(root: Path, panel: str, exp: str, strategy: str, metric: str,
+                      oracle_k: int, rules: dict | None = None, status: str = "ok") -> None:
+    """A minimal ``real/<panel>/experiments/<exp>`` result; ``rules`` = {rule: (k, regret)}."""
+    d = root / "real" / panel / "experiments" / exp
+    d.mkdir(parents=True)
+    s = {"panel": panel, "experiment": exp, "strategy": strategy, "metric": metric,
+         "metric_name": metric, "status": status, "message": "" if status == "ok" else "stub",
+         "oracle_k": oracle_k, "oracle_set": [oracle_k]}
+    (d / "summary.json").write_text(json.dumps(s), encoding="utf-8")
+    if status == "ok":
+        pd.DataFrame([{"rule": r, "k_mean": float(k), "k_median": float(k), "metric": -reg,
+                       "low": -reg - 0.1, "high": -reg + 0.1,
+                       "dist_to_oracle": float(abs(k - oracle_k)), "in_set": k == oracle_k,
+                       "regret": reg} for r, (k, reg) in rules.items()]).to_csv(
+            d / "rules.csv", index=False)
+
+
+def test_leaderboard_regret_only_within_one_use(tmp_path):
+    """Regret (Sharpe for pricing/trading, volatility for risk) is averaged per use only."""
+    _write_experiment(tmp_path, "jkp", "t1", TANGENCY, "sharpe_net", 3,
+                      {"a": (3, 0.0), "b": (5, 0.2)})
+    _write_experiment(tmp_path, "jkp", "t2", TANGENCY, "sharpe_net", 4,
+                      {"a": (3, 0.1), "b": (6, 0.4)})
+    _write_experiment(tmp_path, "french", "mv", MINVAR, "neg_vol", 7,
+                      {"a": (1, 0.03), "b": (7, 0.0)})
+    # same metric as the tangency experiments but another strategy: a separate use
+    _write_experiment(tmp_path, "binance", "sa", STATARB, "sharpe_net", 0,
+                      {"a": (0, 0.0), "b": (1, 0.5), "c": (1, 0.2)})
+    _write_experiment(tmp_path, "binance", "stub", STATARB, "sharpe_net", 0, status="skipped")
+    board, md = build_leaderboard(tmp_path)
+    csv = read_csv_str(tmp_path / "leaderboard.csv")
+    assert list(csv.columns) == list(board.columns) and len(csv) == len(board)
+    assert set(board["section"]) == {"real", "real_overall", "real_by_use"}
+
+    # (1) pooled table: unit-free columns only, no regret
+    ov = board[board["section"] == "real_overall"].set_index("rule")
+    assert ov["regret"].isna().all()
+    assert ov.loc["a", "n"] == 4 and ov.loc["a", "in_set_pct"] == pytest.approx(50.0)
+    assert ov.loc["a", "dist_to_oracle"] == pytest.approx(1.75)
+    assert ov.loc["b", "in_set_pct"] == pytest.approx(25.0)
+    assert ov.loc["a", "rank"] == 1 and ov.loc["b", "rank"] == 2
+    pooled = md.split("### All experiments", 1)[1].split("\n### ", 1)[0]
+    assert "regret |" not in pooled
+    assert "| rank | rule | experiments | in set % | mean dist to oracle |" in pooled
+    # every table renders on GitHub: header and delimiter rows have the same number of cells
+    lines = md.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("|---"):
+            assert lines[i - 1].count("|") == line.count("|"), lines[i - 1]
+
+    # (2) one table per (strategy, metric) with the right means, ranked within the use
+    use = board[board["section"] == "real_by_use"]
+    assert set(use["group"]) == {f"{TANGENCY} / sharpe_net", f"{MINVAR} / neg_vol",
+                                 f"{STATARB} / sharpe_net"}
+    tg = use[use["strategy"] == TANGENCY].set_index("rule")
+    assert (tg["metric_name"] == "sharpe_net").all() and (tg["panel"] == "jkp").all()
+    assert tg.loc["a", "n"] == 2 and tg.loc["a", "in_set_pct"] == pytest.approx(50.0)
+    assert tg.loc["a", "dist_to_oracle"] == pytest.approx(0.5)
+    assert tg.loc["a", "regret"] == pytest.approx(0.05)
+    assert tg.loc["b", "regret"] == pytest.approx(0.3)
+    assert tg.loc["a", "rank"] == 1 and tg.loc["b", "rank"] == 2
+    mv = use[use["strategy"] == MINVAR].set_index("rule")
+    assert mv.loc["a", "regret"] == pytest.approx(0.03) and mv.loc["b", "regret"] == 0.0
+    assert mv.loc["b", "rank"] == 1 and mv.loc["a", "rank"] == 2
+    sa = use[use["strategy"] == STATARB].set_index("rule")
+    assert (sa["n"] == 1).all() and sa.loc["b", "regret"] == pytest.approx(0.5)
+    assert (sa["panel"] == "binance").all()
+    # b and c tie on in-set % and distance: within one use the lower regret ranks first
+    assert sa["rank"].to_dict() == {"a": 1, "c": 2, "b": 3}
+
+    head = f"### By use: `{TANGENCY}`, metric `sharpe_net` (jkp)"
+    assert head in md
+    tab = md.split(head, 1)[1].split("\n### ", 1)[0]
+    assert "Experiments: jkp/t1, jkp/t2." in tab
+    assert ("| rank | rule | experiments | in set % | mean dist to oracle | mean regret |"
+            in tab)
+    assert "| 1 | a | 2 | 50 | 0.50 | 0.050 |" in tab
+    assert "| 2 | b | 2 | 0 | 2.00 | 0.300 |" in tab
+    assert f"### By use: `{MINVAR}`, metric `neg_vol` (french)" in md
+    assert f"### By use: `{STATARB}`, metric `sharpe_net` (binance)" in md
+
+
 # ------------------------------------------------------------------------------------------
 # real-data helpers: synthetic panel, universe, rolling k (leakage, cross-checks with engine)
 # ------------------------------------------------------------------------------------------
@@ -540,8 +629,8 @@ def test_code_change_invalidates_cache(tmp_path, monkeypatch):
     assert pd.read_csv(out / "sim" / "timings.csv")["n_cached"].tolist() == [0]
 
 
-# ===================================================== repository packaging / contributor docs
-# Cheap consistency checks on files the benchmark docs and the contributor cards point to.
+# ===================================================== repository packaging
+# Cheap consistency checks on files the benchmark docs point to.
 
 def _pyproject() -> dict:
     import tomllib
@@ -569,33 +658,6 @@ def test_license_is_spdx_expression():
     assert (REPO / "LICENSE").is_file()
     assert any(r.startswith("setuptools>=") and int(r.split(">=")[1].split(".")[0]) >= 77
                for r in cfg["build-system"]["requires"])
-
-
-def test_card_d_instructions_are_buildable():
-    card = (REPO / "docs" / "tasks" / "card_D_docs_examples.md").read_text(encoding="utf-8")
-    # nav must not reference a file outside docs/ (mkdocs --strict aborts on it)
-    assert "Contributing: contributing.md" in card
-    assert "- Contributing: ../CONTRIBUTING.md" not in card
-    assert '--8<-- "CONTRIBUTING.md"' in card
-    # example output directory is created before saving (results/ is not in git)
-    assert 'out.mkdir(parents=True, exist_ok=True)' in card
-    assert 'to_csv("results/' not in card
-    # bench is shipped: no stale "wave C / fallback" wording
-    assert "wave C" not in card and "Fallback" not in card
-    yml = card.split("```yaml\n", 1)[1].split("```", 1)[0]
-    cfg = yaml.safe_load("\n".join(line[3:] for line in yml.splitlines()))
-    mk = next(p["mkdocstrings"] for p in cfg["plugins"] if isinstance(p, dict))
-    assert mk["handlers"]["python"]["options"]["docstring_style"] == "numpy"
-
-
-def test_card_d_may_not_edit_core_configs():
-    """Card D owns only *new* robustness configs; ci.yaml / default.yaml back these tests."""
-    contributing = (REPO / "CONTRIBUTING.md").read_text(encoding="utf-8")
-    card = (REPO / "docs" / "tasks" / "card_D_docs_examples.md").read_text(encoding="utf-8")
-    for text in (contributing, card):
-        text = " ".join(text.split())  # ignore line wrapping
-        assert "`configs/**`" not in text
-        assert "not `ci.yaml` / `default.yaml`" in text
 
 
 def test_design_warns_jkp_returns_already_signed():

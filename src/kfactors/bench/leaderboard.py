@@ -15,9 +15,17 @@ Sections of ``leaderboard.csv`` (column ``section``):
   ``k_median``/``k_mean``, ``metric`` [``low``, ``high``], ``dist_to_oracle``, ``in_set`` and
   ``regret``. Skipped/failed experiments appear as one row with ``rule`` empty and their
   ``status``/``message``.
-* ``real_overall`` -- per rule across the successful experiments: ``n`` experiments,
-  ``in_set_pct``, mean ``dist_to_oracle`` and mean ``regret`` (regret is in the units of each
-  experiment's metric, so it is only comparable within one metric).
+* ``real_overall`` -- per rule across all successful experiments: ``n`` experiments,
+  ``in_set_pct``, mean ``dist_to_oracle`` and ``rank`` (by in-set %, then mean distance). Only
+  unit-free scores are pooled here, so ``regret`` is left empty in this section: regret is in
+  the units of each experiment's metric (a Sharpe ratio for ``sharpe_net``, annualised
+  volatility for ``neg_vol``), and a mean across metrics has no meaning. Older leaderboards
+  filled ``regret`` here with that cross-metric mean.
+* ``real_by_use`` -- the same scores plus mean ``regret``, computed separately for each use,
+  i.e. each (``strategy``, ``metric_name``) pair, so the mean regret is in a single unit.
+  ``group`` is ``"<strategy> / <metric_name>"``, ``panel`` lists the panels of the use
+  (comma-separated) and ``rank`` is within the use (by in-set %, then mean distance, then
+  mean regret).
 """
 from __future__ import annotations
 
@@ -120,24 +128,58 @@ def real_scores(real_dir: Path) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=list(COLUMNS))
 
 
+USE_KEYS: tuple[str, str] = ("strategy", "metric_name")
+
+
+def _ok_rows(real: pd.DataFrame) -> pd.DataFrame:
+    return real[(real["status"] == "ok") & real["rule"].notna()]
+
+
+def _rule_scores(ok: pd.DataFrame, regret: bool) -> pd.DataFrame:
+    """Per rule: n experiments, in-set %, mean distance (and mean regret), ranked.
+
+    Rank by in-set %, then mean distance; with ``regret`` (one use, one unit) ties are broken
+    by the lower mean regret.
+    """
+    g = ok.groupby("rule", sort=False)
+    cols = {"n": g.size(), "in_set_pct": 100.0 * g["in_set"].mean(),
+            "dist_to_oracle": g["dist_to_oracle"].mean()}
+    keys, asc = ["in_set_pct", "dist_to_oracle"], [False, True]
+    if regret:
+        cols["regret"] = g["regret"].mean()
+        keys, asc = keys + ["regret"], asc + [True]
+    res = pd.DataFrame(cols).reset_index()
+    res = res.sort_values(keys, ascending=asc, kind="mergesort")
+    res["rank"] = np.arange(1, len(res) + 1)
+    return res
+
+
 def real_overall(real: pd.DataFrame) -> pd.DataFrame:
-    """Per rule across successful experiments: n, in-set %, mean distance and mean regret."""
-    ok = real[(real["status"] == "ok") & real["rule"].notna()]
+    """Per rule across all successful experiments: n, in-set %, mean distance (no regret)."""
+    ok = _ok_rows(real)
     if ok.empty:
         return pd.DataFrame(columns=list(COLUMNS))
-    g = ok.groupby("rule", sort=False)
-    res = pd.DataFrame({
-        "n": g.size(),
-        "in_set_pct": 100.0 * g["in_set"].mean(),
-        "dist_to_oracle": g["dist_to_oracle"].mean(),
-        "regret": g["regret"].mean(),
-    }).reset_index()
-    res = res.sort_values(["in_set_pct", "dist_to_oracle"], ascending=[False, True],
-                          kind="mergesort")
-    res["rank"] = np.arange(1, len(res) + 1)
+    res = _rule_scores(ok, regret=False)
     res["section"] = "real_overall"
     res["group"] = "all experiments"
     return res
+
+
+def real_by_use(real: pd.DataFrame) -> pd.DataFrame:
+    """Per (strategy, metric) use and rule: n, in-set %, mean distance and mean regret."""
+    ok = _ok_rows(real)
+    if ok.empty:
+        return pd.DataFrame(columns=list(COLUMNS))
+    out = []
+    for (strategy, metric_name), sub in ok.groupby(list(USE_KEYS), sort=False, dropna=False):
+        res = _rule_scores(sub, regret=True)
+        res["section"] = "real_by_use"
+        res["group"] = f"{strategy} / {metric_name}"
+        res["strategy"] = strategy
+        res["metric_name"] = metric_name
+        res["panel"] = ",".join(map(str, pd.unique(sub["panel"])))
+        out.append(res)
+    return pd.concat(out, ignore_index=True)
 
 
 # ------------------------------------------------------------------------------------------
@@ -192,18 +234,38 @@ def _sim_md(sim: pd.DataFrame) -> list[str]:
     return out
 
 
-def _real_md(real: pd.DataFrame, overall: pd.DataFrame) -> list[str]:
+_SCORE_NAMES = {"n": "experiments", "in_set_pct": "in set %",
+                "dist_to_oracle": "mean dist to oracle", "regret": "mean regret"}
+_SCORE_FMTS = {"in set %": ".0f", "mean dist to oracle": ".2f", "mean regret": ".3f"}
+
+
+def _real_md(real: pd.DataFrame, overall: pd.DataFrame, uses: pd.DataFrame) -> list[str]:
     out = ["## Real data: what does the choice of k cost?", "",
            ("Oracle k = best fixed k in hindsight; oracle set = smallest set of k covering the "
             "bootstrap argmax draws at the configured level. A rule is *in set* when its median "
-            "k lies in the oracle set; regret = metric(oracle k) - metric(rule)."), ""]
+            "k lies in the oracle set; dist to oracle = |median k - oracle k|; "
+            "regret = metric(oracle k) - metric(rule)."), ""]
     if not overall.empty:
-        tab = overall[["rank", "rule", "n", "in_set_pct", "dist_to_oracle", "regret"]].rename(
-            columns={"n": "experiments", "in_set_pct": "in set %",
-                     "dist_to_oracle": "mean |k - oracle|", "regret": "mean regret"})
-        out += ["### All experiments", "", md_table(tab, {"in set %": ".0f",
-                                                          "mean |k - oracle|": ".2f",
-                                                          "mean regret": ".3f"}), ""]
+        tab = overall[["rank", "rule", "n", "in_set_pct", "dist_to_oracle"]].rename(
+            columns=_SCORE_NAMES)
+        out += ["### All experiments", "",
+                ("Pooled over every successful experiment (rank by in set %, then mean "
+                 "dist to oracle). Regret is not pooled: it is in the units of each "
+                 "experiment's metric, so it is averaged only within one use (strategy and "
+                 "metric) in the tables below."), "",
+                md_table(tab, _SCORE_FMTS), ""]
+    ok = _ok_rows(real)
+    for (strategy, metric_name), sub in ok.groupby(list(USE_KEYS), sort=False, dropna=False):
+        tab = uses[uses["group"] == f"{strategy} / {metric_name}"]
+        tab = tab[["rank", "rule", "n", "in_set_pct", "dist_to_oracle", "regret"]].rename(
+            columns=_SCORE_NAMES)
+        panels = ", ".join(map(str, pd.unique(sub["panel"])))
+        exps = ", ".join(f"{p}/{e}" for p, e in
+                         sub[["panel", "experiment"]].drop_duplicates().itertuples(index=False))
+        out += [f"### By use: `{strategy}`, metric `{metric_name}` ({panels})", "",
+                (f"Experiments: {exps}. Mean regret is in the units of `{metric_name}`; "
+                 "rank by in set %, then mean dist to oracle, then mean regret."), "",
+                md_table(tab, _SCORE_FMTS), ""]
     for (panel, exp), g in real.groupby(["panel", "experiment"], sort=False):
         s = g.iloc[0]
         out.append(f"### {panel} / {exp}")
@@ -259,8 +321,9 @@ def build_leaderboard(out) -> tuple[pd.DataFrame, str]:
     real = real_scores(real_dir) if real_dir.exists() else pd.DataFrame(columns=list(COLUMNS))
     if not real.empty:
         overall = real_overall(real)
-        parts += [real, overall]
-        md += _real_md(real, overall)
+        uses = real_by_use(real)
+        parts += [real, overall, uses]
+        md += _real_md(real, overall, uses)
     else:
         md += ["## Real data", "", "_No real-data results (run `real`)._", ""]
     if sim is None and real.empty:
