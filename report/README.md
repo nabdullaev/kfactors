@@ -1,7 +1,8 @@
 # Report figures and tables
 
-This folder builds the figures (vector PDF) and LaTeX tables of the project report from the
-benchmark outputs in [`results/`](../results/RESULTS.md). The generated files are committed
+This folder builds a kit of figures (vector PDF) and LaTeX tables prepared for the project
+report from the benchmark outputs in [`results/`](../results/RESULTS.md); the submitted report
+draws its own figures. The generated files are committed
 next to the scripts, so they can be compared after a re-run.
 
 | file | what it is |

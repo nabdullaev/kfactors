@@ -308,12 +308,12 @@ The full results, with the exact commands, data hashes, per-rule tables and limi
   and the variance share. A rule chooser calibrated on simulations does not generalise to
   held-out design families (MAE 0.890 against 0.776 for `onatski` alone).
 * **Choosing k from the use's own k-curve on past data beats the recommended rule, but not
-  hindsight.** A forward test with no look-ahead (at each decision, hold the k with the best
-  metric so far) beat `report()`'s pick in all seven real-data tests and the best detection rule
-  in six (90% intervals exclude 0; risk is a tie). In pricing it reached a Sharpe ratio of
-  1.17-1.57, against 1.37-1.67 for the best k in hindsight on the same months. It did not beat
-  the best rule picked in hindsight, and in trading it settles on k = 0, which still loses after
-  costs (RESULTS.md, Section 5.4).
+  hindsight.** A forward test that chooses k without look-ahead (at each decision, hold the k with
+  the best metric so far) beat `report()`'s pick in all seven real-data tests and the best
+  detection rule in six (90% intervals exclude 0; risk is a tie). In pricing it reached a Sharpe
+  ratio of 1.17-1.57, against 1.37-1.67 for the best k in hindsight on the same months. In pricing
+  and risk it did not beat the best rule picked in hindsight, and in trading it settles on k = 0,
+  which still loses after costs (RESULTS.md, Section 5.4).
 * **Reproducible.** Plain-numpy replays of the pricing and trading backtests reproduce the
   benchmark's return series exactly, and the whole benchmark runs in about 11 minutes on a
   laptop (8 jobs, data cached).
@@ -446,8 +446,9 @@ the machine and on its load:
   single-column page).
 
 [`results/RESULTS.md`](results/RESULTS.md), Section 9, lists every output file and the script
-that writes it. The figures and LaTeX tables of the project report are built from these outputs
-by the two scripts in [`report/`](report/README.md), in about 3 seconds:
+that writes it. A kit of figures and LaTeX tables prepared for the project report is built from
+these outputs by the two scripts in [`report/`](report/README.md), in about 3 seconds (the
+submitted report draws its own figures):
 
 ```bash
 .venv/bin/python report/figures/make_report_figures.py
@@ -510,7 +511,7 @@ requirements.txt  exact versions of the dependencies used for results/
 results/          benchmark outputs of configs/default.yaml: RESULTS.md, leaderboard.{csv,md}, sim/,
                   real/<panel>/, derived/ (derived tables and replay scripts); statarb_sensitivity/
                   holds the outputs of configs/statarb_sensitivity.yaml (trading design check)
-report/           scripts that build the report's figures (PDF) and LaTeX tables from results/,
+report/           scripts that build a figure (PDF) and LaTeX table kit for the report from results/,
                   their outputs and references.bib (see report/README.md)
 .github/workflows/ci.yml   ruff + pytest with coverage on Python 3.11 / 3.12 / 3.13; tests against the built wheel
 ```

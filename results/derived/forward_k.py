@@ -3,9 +3,9 @@
 Question
 --------
 The k-curves of RESULTS.md Sections 3-5 pick the best fixed k (the "oracle k") in hindsight, on
-the same period on which it is scored. RESULTS.md Section 7 lists this as a limitation: no
-experiment chose k from a k-curve on past data and then checked it on later data. This script
-does that check with the saved walk-forward outputs only (no re-run of the benchmark):
+the same period on which it is scored (a limitation listed in RESULTS.md Section 7). This script
+chooses k from the k-curve on past data only and checks it on later data (RESULTS.md Section
+5.4), using the saved walk-forward outputs only (no re-run of the benchmark):
 
 * at every decision date, the *forward rule* picks the fixed k with the best metric on the
   fixed-k strategy returns realised up to that date (the past part of the k-curve);
@@ -57,8 +57,8 @@ The mapping is exact by the contract and the dates, so the primary specification
 dated <= the decision date. A conservative variant that drops the last known row
 (``expanding_1row_less``) is reported with the robustness checks.
 
-Pre-declared specification (fixed before seeing any result)
------------------------------------------------------------
+Primary specification
+---------------------
 * Selection score: the experiment's own metric (``kfactors.evaluate.METRICS``: annualised
   Sharpe ratio of net returns for pricing and trading, minus annualised volatility for risk) on
   all known fixed-k returns from the first test row up to the decision (expanding window). Ties
@@ -505,7 +505,7 @@ def write_markdown(df: pd.DataFrame, timing: list[dict], checks: dict, path: Pat
          "direct test.",
          "* Intervals: 90%, paired stationary bootstrap with one index matrix shared by all "
          "series (same construction as the k-curves).",
-         "* The specification was fixed before the results were seen; the trailing windows "
+         "* The expanding window is the primary specification; the trailing windows "
          "and the one-row-less variant are secondary robustness checks.", "",
          "## Timing (no look-ahead)", "",
          "A decision at panel row t sees rows <= t; its weights earn rows t+1+lag .. "
@@ -618,8 +618,8 @@ def write_markdown(df: pd.DataFrame, timing: list[dict], checks: dict, path: Pat
           "fixed-k returns still use factor signs known afterwards (RESULTS.md Section 7); the "
           "grids, kmax, windows, strategies and warm-up were chosen after the full-sample "
           "k-curves were seen; there is no multiple-testing correction across the 7 tests and "
-          "9 rules; the forward rule does not beat the best rule picked in hindsight; and in "
-          "trading it settles on k = 0, whose net Sharpe ratio is still negative.",
+          "9 rules; the forward rule does not beat the best rule picked in hindsight in pricing "
+          "or risk; and in trading it settles on k = 0, whose net Sharpe ratio is still negative.",
           "* `forward_k_paths.csv`: `known_rows` is the number of rows known at the decision; "
           "the `expanding_1row_less` specification uses one row fewer than that.", ""]
     path.write_text("\n".join(L), encoding="utf-8")

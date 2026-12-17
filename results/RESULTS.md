@@ -19,8 +19,9 @@ The project tested three hypotheses:
 Short answers (details in Section 6): H1 holds. H2 holds clearly for pricing and weakly for
 risk; the trading test does not inform H2 because no `k >= 1` works after costs. H3 is not
 supported in the form tested here. Choosing `k` from the past part of the use's own k-curve,
-with no look-ahead, beat `report()`'s recommended rule in all seven real-data tests, but not the
-best rule picked in hindsight (Section 5.4).
+with no look-ahead in that choice, beat `report()`'s recommended rule in all seven real-data
+tests, but not the best `k` in hindsight, nor (in pricing and risk) the best rule picked in
+hindsight; in trading it settles on `k` = 0, which still loses (Section 5.4).
 
 None of the results is a claim of alpha or of investable performance (see Section 7).
 
@@ -45,7 +46,7 @@ None of the results is a claim of alpha or of investable performance (see Sectio
 | package | `kfactors 0.1.0a1`, editable install from this repository |
 | commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/` and `configs/` are unchanged relative to it; `tests/` adds `test_download_data.py` (4 offline tests of `scripts/download_data.py`) and `test_forward_k.py` (Section 5.4) |
 | code fingerprint | `kfactors.bench.code_fingerprint()` = `3a662884ef74f0b467cd` (SHA-256 over every `.py` file of the package; part of every bench cache key) |
-| tests (CI on this commit) | `ruff check` clean; `pytest`: 1,092 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.08%, on Python 3.11, 3.12 and 3.13; the same suite passes against the built wheel. These are the numbers of the suite at that commit; with `test_download_data.py` added, a local `pytest -q` (Python 3.11.14, `.venv`) gives 1,096 passed, 8 skipped, 3 deselected; `test_forward_k.py` adds 19 tests of the forward-test script of Section 5.4, for 1,115 passed, 8 skipped, 3 deselected |
+| tests | CI on the final code: `ruff check` clean; `pytest`: 1,115 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.22%, on Python 3.11, 3.12 and 3.13; the built-wheel job skips the 23 tests of the repository scripts (`test_download_data.py`, 4; `test_forward_k.py`, 19, Section 5.4) and gives 1,092 passed, 31 skipped. At commit `96a1ff1` (the benchmark run) CI gave 1,092 passed, 8 skipped, 3 deselected, coverage 95.08% |
 | configs | `configs/default.yaml`, sha256 `85697e02e674d753e802b72d89bfbd6b75a59ef9566896db6b84a69c5e8db3b3`; `configs/statarb_sensitivity.yaml`, sha256 `9e951fe266fec74aa5f1d7e6c6116ff3d58d3fdbc639bbe8a3d8e7c514d47b5b`; resolved copies in `results/config_resolved_{sim,real}.json` and `results/statarb_sensitivity/config_resolved_real.json` |
 | seed | 0 (per-design simulation seeds, bootstrap indices and the `parallel` rule are all derived from it) |
 | Python and libraries | Python 3.11.14; numpy 2.4.6, pandas 3.1.0, scipy 1.17.1, scikit-learn 1.9.1, joblib 1.6.0, matplotlib 3.11.2, PyYAML 6.0.3, requests 2.34.2 (`.venv`) |
@@ -678,7 +679,9 @@ lower volatility). Regret = metric of the oracle `k` minus metric of the forward
   excludes 0 in three of the four tests) and is within 0.02 volatility points in risk. Its chosen
   `k` sits in the region the hindsight k-curves point to: pricing medians 18-38, and 75-94% of the
   pricing decisions fall in the full-sample oracle set. In risk the median is 4, outside the
-  oracle set {7, 8, 9, 11}, but the volatility curve is flat there (Section 3.3).
+  oracle set {7, 8, 9, 11} and just below the flat part of the volatility curve (about 5 to 15,
+  Section 3.3); from 2001 on it chose `k` = 5-8, and over the scored rows it ends within 0.02
+  volatility points of the best `k`.
 * **Against the best rule picked in hindsight**, it is not better in any pricing or risk test, and
   it is worse at w120 with 10 bps (kaiser, interval excludes 0). Picking that rule needs
   hindsight; the forward rule does not.
@@ -686,8 +689,8 @@ lower volatility). Regret = metric of the oracle `k` minus metric of the forward
   but its net Sharpe ratio is still negative: it does not make the strategy work.
 * **Robustness.** Trailing windows (60 or 120 months for pricing, 252 or 1,260 days for risk, 90 or
   365 days for trading) switch `k` more often and do worse than the expanding window in all 7
-  tests; they still beat `onatski`, with intervals excluding 0 in 12 of the 14 runs (not in
-  trading with the 90-day window). Dropping the last known row changes little.
+  tests; they still beat `onatski`, with intervals excluding 0 in 12 of the 14 runs (not with the
+  90-day trailing window in either trading test). Dropping the last known row changes little.
 * **Switching costs are not in the saved returns.** When the forward rule switches `k`, the saved
   net return of the new `k` charges the turnover from that strategy's own previous book, not from
   the book that was held. The weights are not saved, so this cost is unknown; a worst-case bound
@@ -734,11 +737,11 @@ the rule from seven diagnostics does not generalise across design families (MAE 
 useful `k` differed across the three use/panel pairs (H2), one recommendation per panel may not
 fit every use of that panel; this is an argument, not a measured result, since no panel was
 tested under more than one use. The results suggest checking the k-curve of the intended use on
-past data rather than trusting a detection rule. A forward test with no look-ahead
-(Section 5.4) supports this in part: choosing `k` from the past part of the use's own k-curve
-beat `onatski` in all 7 tests and the best detection rule in 6 of 7, but it did not beat the
-best rule picked in hindsight, lost 0.09-0.21 Sharpe units to the best `k` in hindsight in
-pricing, and did not make the trading strategy profitable. `report()` is useful as a
+past data rather than trusting a detection rule. A forward test that chooses `k` without
+look-ahead (Section 5.4) supports this in part: choosing `k` from the past part of the use's own
+k-curve beat `onatski` in all 7 tests and the best detection rule in 6 of 7, but it did not beat
+the best rule picked in hindsight in pricing or risk, lost 0.09-0.21 Sharpe units to the best `k`
+in hindsight in pricing, and did not make the trading strategy profitable. `report()` is useful as a
 description of how stable each rule's `k` is.
 
 ## 7. Limitations
@@ -849,7 +852,10 @@ Reading:
 
 * **The eight spectrum rules are cheap, and they all cost the same.** Each one computes one
   eigenvalue spectrum, and it does so on the smaller side of the panel. So about 3 ms is enough
-  even for 2,000 series or 2,000 days. Making the panel 8 times wider or longer (250 to 2,000)
+  even for 2,000 series or 2,000 days in this timing run. The per-call times recorded inside the
+  simulation run (`results/sim/raw.csv`, column `seconds`, 8 jobs at once) are higher at
+  250 x 625 (median `onatski` 4.55 ms, `mp` 4.50 ms, `parallel` 555 ms); the cause was not
+  profiled. Making the panel 8 times wider or longer (250 to 2,000)
   makes a call only about 1.7 times slower. The time jumps between 100 and 250 because there the
   smaller side itself grows. Above 250 the smaller side stays at 250, so the eigen-decomposition
   costs the same and only the Gram product grows. At the largest sizes these
@@ -929,8 +935,9 @@ The full step-by-step guide is the README section "Reproduce the results"; in sh
   * `scaling_benchmark.py` -> `scaling.csv`, `scaling.md`, `scaling.png`, `scaling.pdf`,
     `scaling_report.pdf` (Section 8; timings, so not byte-reproducible).
 * `results/cache/`, `results/statarb_sensitivity/cache/`: bench caches (git-ignored).
-* `report/` (repository root, not under `results/`): the figures and LaTeX tables of the project
-  report, built from the files above. `report/figures/make_report_figures.py` ->
+* `report/` (repository root, not under `results/`): a kit of figures and LaTeX tables prepared
+  for the project report, built from the files above (the submitted report draws its own
+  figures). `report/figures/make_report_figures.py` ->
   `fig1`-`fig6` (PDF), `figure_numbers.json`, `preview/*.png`;
   `report/tables/make_report_tables.py` -> `tab_*.tex`. `report/README.md` lists the input
   files of every output; both scripts are deterministic and need no data download.
