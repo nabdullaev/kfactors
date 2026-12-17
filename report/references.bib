@@ -2,9 +2,13 @@
 %
 % Every journal entry below was checked against its Crossref record (title, authors, year,
 % journal, volume, issue, pages, DOI). A DOI is given only when Crossref returned it for that
-% exact paper. Software and data entries have no DOI; their URLs were opened and checked.
+% exact paper. Software and data entries have no DOI (except skfolio, whose README gives one);
+% their URLs were opened and checked. The year of a software or data entry is the year of the
+% release or data version that was used; each such entry says where its year comes from.
 % Where sources disagree, the choice is stated in a comment next to the entry.
-% Use with natbib, e.g. \bibliographystyle{plainnat} (author-year) or abbrvnat.
+% Use with natbib, e.g. \bibliographystyle{plainnat} (author-year, or numeric with
+% \PassOptionsToPackage{numbers}{natbib}) or abbrvnat. Every entry has a year, and the data
+% entry jkp_data (2026) prints differently from the paper jensen2023replication (2023).
 %
 % Which entry to cite where:
 %   selection rules ........ marchenko1967distribution, laloux1999noise, gavish2014optimal,
@@ -277,7 +281,7 @@
 
 @article{bailey2012sharpe,
   author  = {Bailey, David H. and L{\'o}pez de Prado, Marcos},
-  title   = {The Sharpe ratio efficient frontier},
+  title   = {The {S}harpe ratio efficient frontier},
   journal = {The Journal of Risk},
   year    = {2012},
   volume  = {15},
@@ -288,7 +292,7 @@
 
 @article{bailey2014deflated,
   author  = {Bailey, David H. and L{\'o}pez de Prado, Marcos},
-  title   = {The Deflated Sharpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality},
+  title   = {The Deflated {S}harpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality},
   journal = {The Journal of Portfolio Management},
   year    = {2014},
   volume  = {40},
@@ -323,23 +327,32 @@
   doi     = {10.1111/jofi.13249}
 }
 
+% Year = the data release used: the jkpfactors.com update with data through December 2025,
+% published in 2026 (the panel ends 2025-12-31). The year also tells this data entry apart from
+% the paper jensen2023replication in author-year citations.
 @misc{jkp_data,
   author       = {Jensen, Theis Ingerslev and Kelly, Bryan and Pedersen, Lasse Heje},
-  title        = {{JKP} Global Factor Data},
+  title        = {{JKP Global Factor Data}},
+  year         = {2026},
   howpublished = {\url{https://jkpfactors.com}},
-  note         = {US, monthly, value-weighted (capped) factor returns; licence CC BY-NC 4.0}
+  note         = {US, monthly, value-weighted (capped) factor returns, data through December 2025; licence CC BY-NC 4.0}
 }
 
+% Year = the data version used: the daily file with data through September 2026.
 @misc{french_data_library,
   author       = {French, Kenneth R.},
-  title        = {Data Library},
+  title        = {{Data Library}},
+  year         = {2026},
   howpublished = {\url{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}},
   note         = {100 Portfolios Formed on Size and Book-to-Market (10 x 10), daily}
 }
 
+% Year = the version of the collection used, under the Binance Vision Dataset Terms version 1.0
+% (2026); the klines used cover June 2021 to December 2025.
 @misc{binance_vision,
   author       = {{Binance}},
-  title        = {Binance Data Collection},
+  title        = {{Binance Data Collection}},
+  year         = {2026},
   howpublished = {\url{https://data.binance.vision}},
   note         = {Spot klines, daily, USDT pairs; licence CC BY-NC-SA 4.0 (Binance Vision Dataset Terms)}
 }
@@ -374,30 +387,42 @@
   doi       = {10.25080/Majora-92bf1922-011}
 }
 
+% Year = PyPI release year of version 0.2.0 (the version installed in the kfactors .venv).
 @misc{optht,
   author       = {Erichson, N. Benjamin and Dahdah, Steven},
   title        = {optht: Optimal hard threshold for matrix denoising},
+  year         = {2021},
   howpublished = {\url{https://github.com/erichson/optht}},
   note         = {Python package, version 0.2.0}
 }
 
+% Year = PyPI release year of version 0.6.0 (the version whose metadata the tools table cites).
 @misc{horns,
   author       = {Mathias, Sam},
   title        = {Horns: {H}orn's parallel analysis in {P}ython},
+  year         = {2024},
   howpublished = {\url{https://github.com/sammosummo/Horns}},
   note         = {Python package, version 0.6.0}
 }
 
+% Authors, title, year and concept DOI as in the "Citation" section of the skfolio README; that
+% citation covers all versions. The code was read on the GitHub main branch, so no version is
+% pinned (skfolio is not a kfactors dependency).
 @misc{skfolio,
-  key          = {skfolio},
-  title        = {skfolio: portfolio optimization built on top of scikit-learn},
+  author       = {Delatte, Hugo and Nicolini, Carlo and Manzi, Matteo},
+  title        = {skfolio},
+  year         = {2026},
   howpublished = {\url{https://github.com/skfolio/skfolio}},
-  note         = {Python library; class \texttt{DenoiseCovariance}}
+  doi          = {10.5281/zenodo.16148630},
+  note         = {Python library for portfolio optimization; class \texttt{DenoiseCovariance}}
 }
 
+% Author as in the PyPI metadata. Year = release 1.0.0 on PyPI; the GitHub master branch that
+% was read has not changed since the same year.
 @misc{arbitragelab,
-  author       = {{Hudson \& Thames}},
-  title        = {ArbitrageLab},
+  author       = {{Hudson and Thames Quantitative Research}},
+  title        = {{ArbitrageLab}},
+  year         = {2024},
   howpublished = {\url{https://github.com/hudson-and-thames/arbitragelab}},
   note         = {Python library; class \texttt{PCAStrategy}}
 }

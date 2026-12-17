@@ -55,7 +55,7 @@ kfactors makes that gap measurable instead of anecdotal ("detectable vs useful")
 Requires Python >= 3.11.
 
 ```bash
-git clone https://github.com/nabdullaev/kfactors.git && cd kfactors
+git clone https://github.com/nabdullaev/kfactors.git && cd kfactors   # or: unzip kfactors_Code.zip && cd kfactors
 python -m venv .venv
 .venv/bin/python -m pip install -e ".[dev]"     # dev = pytest, pytest-cov, ruff, statsmodels, optht
 .venv/bin/python -m pytest -q                    # offline suite; network/slow tests are excluded
@@ -220,7 +220,7 @@ Nothing is redistributed in this repository except tiny synthetic test fixtures.
 | Loader | Source | Licence / terms |
 |---|---|---|
 | `load_jkp(region="usa", freq="monthly", weighting="vw_cap")` | JKP Global Factor Data, 153 anomaly factors (Jensen, Kelly & Pedersen 2023, *J. Finance* 78(5)), [jkpfactors.com](https://jkpfactors.com) | **CC BY-NC 4.0** (stated on jkpfactors.com) |
-| `load_french(dataset="100_size_bm" \| "25_size_bm" \| "49_industries", freq="daily" \| "monthly", weighting="vw" \| "ew")` | Kenneth R. French Data Library | No formal licence; free for research use, cite the source |
+| `load_french(dataset="100_size_bm" \| "25_size_bm" \| "49_industries", freq="daily" \| "monthly", weighting="vw" \| "ew")` | Kenneth R. French Data Library, [mba.tuck.dartmouth.edu](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | No formal licence; free for research use, cite the source |
 | `load_binance(top=100, start, end, ...)` | Binance Vision daily spot klines (USDT pairs), [data.binance.vision](https://data.binance.vision); top-`top` universe by trailing median quote volume. Stablecoins, leveraged tokens and (by default) wrapped/staked duplicates (WBTC, WBETH, BETH, BNSOL; `DERIVATIVE_BASES`) are excluded. A reused ticker becomes `<BASE>_2` after a gap > `max_gap` days or a gap with a price jump > `max_jump` (LUNA -> LUNA_2 from 2022-05-31) | **CC BY-NC-SA 4.0** (Binance Vision Dataset Terms v1.0, Aug. 2026). Commercial use needs a separate licence from Binance. |
 
 Data quirks worth knowing:
@@ -306,9 +306,14 @@ The full results, with the exact commands, data hashes, per-rule tables and limi
 * **Simple statistics did not tell us which rule to trust.** `report()` recommends `onatski` on
   all three panels; its k is in none of the seven oracle sets, against two of seven for Kaiser
   and the variance share. A rule chooser calibrated on simulations does not generalise to
-  held-out design families (MAE 0.890 against 0.776 for `onatski` alone). The results suggest
-  checking the k-curve of the intended use on past data rather than trusting a detection rule;
-  whether a k chosen this way holds up out of sample was not tested.
+  held-out design families (MAE 0.890 against 0.776 for `onatski` alone).
+* **Choosing k from the use's own k-curve on past data beats the recommended rule, but not
+  hindsight.** A forward test with no look-ahead (at each decision, hold the k with the best
+  metric so far) beat `report()`'s pick in all seven real-data tests and the best detection rule
+  in six (90% intervals exclude 0; risk is a tie). In pricing it reached a Sharpe ratio of
+  1.17-1.57, against 1.37-1.67 for the best k in hindsight on the same months. It did not beat
+  the best rule picked in hindsight, and in trading it settles on k = 0, which still loses after
+  costs (RESULTS.md, Section 5.4).
 * **Reproducible.** Plain-numpy replays of the pricing and trading backtests reproduce the
   benchmark's return series exactly, and the whole benchmark runs in about 11 minutes on a
   laptop (8 jobs, data cached).
@@ -329,8 +334,8 @@ check is run with `python -m kfactors.bench real --config configs/statarb_sensit
 ## Reproduce the results
 
 These steps rebuild the numbers, tables and figures in [`results/`](results/RESULTS.md) from
-public data. Run them from the repository root. On Windows replace `.venv/bin/python` with
-`.venv\Scripts\python`.
+public data. Run them from the repository root (the `kfactors/` folder of a git clone or of the
+unzipped `kfactors_Code.zip`). On Windows replace `.venv/bin/python` with `.venv\Scripts\python`.
 
 **1. Install the pinned environment.** `requirements.txt` pins the exact versions of the direct
 dependencies used for `results/` (run on Python 3.11; the same pins install on 3.12 and 3.13).
@@ -345,9 +350,14 @@ python3.11 -m venv .venv                        # Python 3.11 or newer
 excluded by `pyproject.toml`.
 
 ```bash
-.venv/bin/python -m pytest -q                   # about half a minute; ends with "N passed, ..."
+.venv/bin/python -m pytest -q                   # about 25 s (the first run in a fresh environment can take about a minute)
 .venv/bin/ruff check src tests examples scripts # linter
 ```
+
+The test run ends with "N passed, 8 skipped, 3 deselected". One skipped test needs the optional
+`horns` package; the other seven are scikit-learn array-API checks that run only when the
+environment variable `SCIPY_ARRAY_API=1` is set. The three deselected tests download live data
+(marker `network`).
 
 **3. Get the data.** Raw market data are not part of the repository.
 `scripts/download_data.py` downloads every file the benchmark and the examples need into the
@@ -365,7 +375,7 @@ fingerprints of [`results/RESULTS.md`](results/RESULTS.md), Section 1.4).
 | source | data | size | used for |
 |---|---|---|---|
 | JKP Global Factor Data, [jkpfactors.com](https://jkpfactors.com) | monthly returns of 153 US anomaly factors | 1 file, 2.7 MB | pricing test, example 01 |
-| Kenneth R. French Data Library | daily returns of 100 portfolios sorted by size and book-to-market | 1 file, 15.8 MB | risk test, example 03 |
+| Kenneth R. French Data Library, [mba.tuck.dartmouth.edu](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html) | daily returns of 100 portfolios sorted by size and book-to-market | 1 file, 15.8 MB | risk test, example 03 |
 | Binance Vision, [data.binance.vision](https://data.binance.vision) | daily prices and volumes of 552 coins traded against USDT, 2021-06 to 2025-12 | 19,021 files, 32.9 MB; the first download takes 10-30 minutes | trading test, example 02 |
 
 The JKP and French files are updated by their publishers, so a later download can differ from
@@ -387,6 +397,7 @@ its numbers can differ slightly from the published ones. The licences are listed
 .venv/bin/python results/derived/spectrum_rolling.py configs/default.yaml results/derived
 .venv/bin/python results/derived/h3_useful.py results/derived results
 .venv/bin/python results/derived/trading_design_check.py results/statarb_sensitivity results/derived
+.venv/bin/python results/derived/forward_k.py    # forward test of choosing k from past data, about 5 s
 # independent replays of the pricing and trading backtests
 .venv/bin/python results/derived/replay_jkp.py
 .venv/bin/python results/derived/replay_statarb.py --rules
@@ -404,9 +415,9 @@ Wall-clock times of that run (Apple M4 Pro laptop, 8 jobs, data already cached):
 | derived tables (five scripts) | 8 s |
 | replays | JKP 6 s; stat-arb 97 s (main) and about 3 min (design check) |
 
-The commands write into `results/` and replace the committed outputs, so keep a copy (or use
-git to restore them) if you want to compare. `--no-cache` recomputes everything instead of
-reading the bench cache in `results/cache/`. With the same data, seed and library versions the
+The commands write into `results/` and replace the committed outputs, so keep a copy of
+`results/` before re-running if you want to compare. `--no-cache` recomputes everything instead
+of reading the bench cache in `results/cache/`. With the same data, seed and library versions the
 outputs are deterministic, and `--n-jobs` does not change them. The replay scripts print the
 largest difference between their own return series and the benchmark's (0 in the published
 run).
@@ -443,17 +454,21 @@ by the two scripts in [`report/`](report/README.md), in about 3 seconds:
 .venv/bin/python report/tables/make_report_tables.py
 ```
 
-**6. Run the worked examples.** Each one runs on the cached real data and writes into
-`results/examples/` (ignored by git, so the committed results are not touched):
+**6. Run the worked examples.** Each one runs on the cached real data (step 3) and writes into
+`results/examples/`, a separate folder (ignored by git), so the committed results are not
+touched. The times are for the same laptop, with the data already cached:
 
 ```bash
-.venv/bin/python examples/01_factor_zoo.py                          # JKP: report() and the k-curve of a tangency portfolio
-.venv/bin/python examples/02_crypto_statarb.py --quick --n-boot 100 # Binance: small 2024 panel, a smoke test
-.venv/bin/python examples/02_crypto_statarb.py                      # Binance: the full top-100 stat-arb run
-.venv/bin/python examples/03_french_robustness.py                   # French: benchmark run, summary table and heatmap
+.venv/bin/python examples/01_factor_zoo.py                          # JKP: report() and the k-curve of a tangency portfolio, about 80 s
+.venv/bin/python examples/02_crypto_statarb.py --quick --n-boot 100 # Binance: small 2024 panel, a smoke test, about 6 s
+.venv/bin/python examples/02_crypto_statarb.py                      # Binance: the full top-100 stat-arb run, about 2 min
+.venv/bin/python examples/03_french_robustness.py                   # French: benchmark run, summary table and heatmap, about 4.5 min
 ```
 
-Step-by-step walkthroughs of the three examples are on the documentation site.
+The fastest way to see kfactors on real data: download only the JKP file (one file, 2.7 MB)
+with `.venv/bin/python scripts/download_data.py --only jkp`, then run
+`examples/01_factor_zoo.py`. Step-by-step walkthroughs of the three examples are on the
+documentation site.
 
 **7. Read the documentation.** The site
 [nabdullaev.github.io/kfactors](https://nabdullaev.github.io/kfactors/) has the installation

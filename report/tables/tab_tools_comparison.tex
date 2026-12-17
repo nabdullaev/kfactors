@@ -26,7 +26,7 @@
   \setlength{\tabcolsep}{4pt}
   \begin{tabular}{@{}p{0.2\linewidth}p{0.36\linewidth}p{0.38\linewidth}@{}}
     \toprule
-    \raggedright Tool & \raggedright How $k$ is chosen & \raggedright Limitation for return panels \tabularnewline
+    \raggedright Tool & \raggedright How $k$ is chosen & \raggedright What it lacks for return panels (kfactors: what it adds) \tabularnewline
     \midrule
     \raggedright scikit-learn 1.9.1 & \raggedright \texttt{PCA(n\_components=0.9)} (variance share) or \texttt{"mle"} (Minka) & \raggedright \texttt{"mle"} raises an error when $n < p$; no rule from random matrix theory or econometrics \tabularnewline
     \raggedright statsmodels 0.15.0 & \raggedright \texttt{PCA.ic}: Bai--Ng $IC_{p1}$--$IC_{p3}$ values & \raggedright returns criterion values, not $k$; source marked ``needs careful testing''; no test covers \texttt{.ic} \tabularnewline

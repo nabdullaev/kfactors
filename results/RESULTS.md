@@ -18,7 +18,9 @@ The project tested three hypotheses:
 
 Short answers (details in Section 6): H1 holds. H2 holds clearly for pricing and weakly for
 risk; the trading test does not inform H2 because no `k >= 1` works after costs. H3 is not
-supported in the form tested here.
+supported in the form tested here. Choosing `k` from the past part of the use's own k-curve,
+with no look-ahead, beat `report()`'s recommended rule in all seven real-data tests, but not the
+best rule picked in hindsight (Section 5.4).
 
 None of the results is a claim of alpha or of investable performance (see Section 7).
 
@@ -41,9 +43,9 @@ None of the results is a claim of alpha or of investable performance (see Sectio
 | item | value |
 |---|---|
 | package | `kfactors 0.1.0a1`, editable install from this repository |
-| commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/` and `configs/` are unchanged relative to it; `tests/` adds `test_download_data.py` (4 offline tests of `scripts/download_data.py`) |
+| commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/` and `configs/` are unchanged relative to it; `tests/` adds `test_download_data.py` (4 offline tests of `scripts/download_data.py`) and `test_forward_k.py` (Section 5.4) |
 | code fingerprint | `kfactors.bench.code_fingerprint()` = `3a662884ef74f0b467cd` (SHA-256 over every `.py` file of the package; part of every bench cache key) |
-| tests (CI on this commit) | `ruff check` clean; `pytest`: 1,092 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.08%, on Python 3.11, 3.12 and 3.13; the same suite passes against the built wheel. These are the numbers of the suite at that commit; with `test_download_data.py` added, a local `pytest -q` (Python 3.11.14, `.venv`) gives 1,096 passed, 8 skipped, 3 deselected |
+| tests (CI on this commit) | `ruff check` clean; `pytest`: 1,092 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.08%, on Python 3.11, 3.12 and 3.13; the same suite passes against the built wheel. These are the numbers of the suite at that commit; with `test_download_data.py` added, a local `pytest -q` (Python 3.11.14, `.venv`) gives 1,096 passed, 8 skipped, 3 deselected; `test_forward_k.py` adds 19 tests of the forward-test script of Section 5.4, for 1,115 passed, 8 skipped, 3 deselected |
 | configs | `configs/default.yaml`, sha256 `85697e02e674d753e802b72d89bfbd6b75a59ef9566896db6b84a69c5e8db3b3`; `configs/statarb_sensitivity.yaml`, sha256 `9e951fe266fec74aa5f1d7e6c6116ff3d58d3fdbc639bbe8a3d8e7c514d47b5b`; resolved copies in `results/config_resolved_{sim,real}.json` and `results/statarb_sensitivity/config_resolved_real.json` |
 | seed | 0 (per-design simulation seeds, bootstrap indices and the `parallel` rule are all derived from it) |
 | Python and libraries | Python 3.11.14; numpy 2.4.6, pandas 3.1.0, scipy 1.17.1, scikit-learn 1.9.1, joblib 1.6.0, matplotlib 3.11.2, PyYAML 6.0.3, requests 2.34.2 (`.venv`) |
@@ -65,6 +67,7 @@ instead of reading `results/cache/`; the market data come from the download cach
 .venv/bin/python results/derived/spectrum_rolling.py configs/default.yaml results/derived
 .venv/bin/python results/derived/h3_useful.py results/derived results
 .venv/bin/python results/derived/trading_design_check.py results/statarb_sensitivity results/derived
+.venv/bin/python results/derived/forward_k.py
 # independent replays (Section 1.6)
 .venv/bin/python results/derived/replay_jkp.py
 .venv/bin/python results/derived/replay_statarb.py --rules
@@ -84,6 +87,7 @@ directory). The bench logs of this run are `results/bench.log` (the `sim` and `r
 | `bench real`, `default.yaml` | 3 min 11 s (bench: 190.8 s) | 3 panels, 7 experiments, 0 failed, 0 skipped |
 | `bench real`, `statarb_sensitivity.yaml` | 3 min 13 s (bench: 192.5 s) | 1 panel, 6 experiments, 0 failed, 0 skipped |
 | derived tables | 8 s | the five table scripts; re-running them reproduces their outputs byte for byte |
+| forward test | 5 s | `forward_k.py` (Section 5.4); re-running it reproduces its outputs byte for byte |
 | replays | JKP 6 s; stat-arb 97 s (main, 50 columns) and about 3 min (design check, 96 columns) | single process |
 
 ### 1.4 Data
@@ -636,6 +640,65 @@ Pooled over the seven experiments (`results/leaderboard.md`, "All experiments"),
 rates are: `bai_ng` 3/7, `gavish_donoho` 2/7, `kaiser` 2/7, `variance_share` 2/7, every
 detection rule 0/7.
 
+### 5.4 Choosing k from the past part of the k-curve (forward test)
+
+The oracle `k` of Sections 3 and 5.3 is chosen in hindsight on the period it is scored on. This
+section checks whether a `k` chosen from the *past* part of the use's own k-curve holds up on
+later data. `results/derived/forward_k.py` reads the saved fixed-`k` return series of every
+experiment (`returns.csv`; the benchmark is not re-run). At every decision date the forward rule
+takes the fixed `k` with the best metric on the returns realised up to that date (expanding
+window from the first test row; exact ties go to the smaller `k`), holds it for the next holding
+period and earns the saved return of that fixed-`k` strategy over it. A decision at row `t` sees
+rows `<= t`, as in the engine; the script checks this against the dates of every decision. The
+forward rule starts after a warm-up of 60 months (pricing), 252 days (risk) or 180 days
+(trading), and every comparison below is on exactly its holding rows. The oracle `k` here is the
+best fixed `k` on those rows, in hindsight. Intervals are 90%, from the same paired bootstrap as
+the k-curves. Sources: `results/derived/forward_k.{csv,md}`, `forward_k_paths.csv` (the chosen
+`k` at every decision).
+
+| use / experiment | forward | oracle k: metric (same rows) | regret [90%] | forward - onatski [90%] | forward - best rule in hindsight [90%] | chosen k: median [IQR], switches |
+|---|---|---|---|---|---|---|
+| pricing, w240 | 1.570 | 38: 1.663 | +0.093 [-0.006, +0.191] | +1.571 [+1.055, +2.057] | gavish_donoho: -0.035 [-0.149, +0.080] | 38 [28, 38], 15 of 346 |
+| pricing, w120 | 1.507 | 33: 1.673 | +0.166 [+0.018, +0.341] | +1.296 [+0.901, +1.697] | gavish_donoho: -0.065 [-0.245, +0.095] | 33 [26, 36], 30 of 346 |
+| pricing, w240, 10 bps | 1.344 | 38: 1.518 | +0.174 [+0.042, +0.307] | +1.371 [+0.849, +1.874] | gavish_donoho: -0.106 [-0.253, +0.038] | 31 [28, 38], 29 of 346 |
+| pricing, w120, 10 bps | 1.166 | 18: 1.374 | +0.208 [+0.113, +0.306] | +1.002 [+0.604, +1.388] | kaiser: -0.139 [-0.250, -0.027] | 18 [18, 23], 46 of 346 |
+| risk, minvar w126 | 9.02% | 7: 8.99% | +0.02 [-0.01, +0.05] | +0.44 [+0.31, +0.57] | gavish_donoho: -0.03 [-0.07, +0.02] | 4 [4, 7], 11 of 739 |
+| trading, statarb w60 | -0.115 | 0: -0.041 | +0.073 [-0.019, +0.192] | +0.856 [+0.143, +1.545] | onatski: +0.856 [+0.143, +1.545] | 0 [0, 0], 5 of 1,277 |
+| trading, statarb w90 | -0.242 | 0: -0.242 | 0 (identical to `k` = 0) | +1.128 [+0.390, +1.873] | mp: +1.019 [+0.306, +1.726] | 0 [0, 0], 0 of 1,277 |
+
+Units are net Sharpe ratio for pricing and trading and annualised volatility (points) for risk.
+Differences are signed so that a positive number means the forward rule is better (for risk:
+lower volatility). Regret = metric of the oracle `k` minus metric of the forward rule.
+
+* **Against `report()`'s recommended rule** (`onatski`), the forward rule is better in all 7
+  tests, and every interval excludes 0. It is also better than the best *detection* rule of each
+  test (intervals exclude 0) in the four pricing and the two trading tests; in risk it ties
+  `mp_market` (+0.04 [-0.01, +0.11] points).
+* **Against the best `k` in hindsight**, it loses 0.09-0.21 Sharpe units in pricing (the interval
+  excludes 0 in three of the four tests) and is within 0.02 volatility points in risk. Its chosen
+  `k` sits in the region the hindsight k-curves point to: pricing medians 18-38, and 75-94% of the
+  pricing decisions fall in the full-sample oracle set. In risk the median is 4, outside the
+  oracle set {7, 8, 9, 11}, but the volatility curve is flat there (Section 3.3).
+* **Against the best rule picked in hindsight**, it is not better in any pricing or risk test, and
+  it is worse at w120 with 10 bps (kaiser, interval excludes 0). Picking that rule needs
+  hindsight; the forward rule does not.
+* **Trading.** The forward rule settles on `k` = 0 (no hedge), the best fixed `k` of these rows,
+  but its net Sharpe ratio is still negative: it does not make the strategy work.
+* **Robustness.** Trailing windows (60 or 120 months for pricing, 252 or 1,260 days for risk, 90 or
+  365 days for trading) switch `k` more often and do worse than the expanding window in all 7
+  tests; they still beat `onatski`, with intervals excluding 0 in 12 of the 14 runs (not in
+  trading with the 90-day window). Dropping the last known row changes little.
+* **Switching costs are not in the saved returns.** When the forward rule switches `k`, the saved
+  net return of the new `k` charges the turnover from that strategy's own previous book, not from
+  the book that was held. The weights are not saved, so this cost is unknown; a worst-case bound
+  of 2 x cost per switch lowers the net Sharpe ratio from 1.344 to 1.137 (w240, 10 bps) and from
+  1.166 to 0.873 (w120, 10 bps).
+
+The test removes look-ahead only from the choice of `k`. The JKP fixed-`k` returns still use
+factor signs known afterwards (Section 7); the `k` grids, `kmax`, windows, strategies and
+warm-up were chosen after the full-sample k-curves had been seen; and there is no correction for
+multiple testing across the 7 tests and 9 rules.
+
 ## 6. Answers to H1-H3
 
 **H1: no rule is always right, even when the true k is known. Supported.** The best rule
@@ -671,9 +734,12 @@ the rule from seven diagnostics does not generalise across design families (MAE 
 useful `k` differed across the three use/panel pairs (H2), one recommendation per panel may not
 fit every use of that panel; this is an argument, not a measured result, since no panel was
 tested under more than one use. The results suggest checking the k-curve of the intended use on
-past data rather than trusting a detection rule; whether a `k` chosen this way holds up out of
-sample was not tested here. `report()` is useful as a description of how stable each rule's
-`k` is.
+past data rather than trusting a detection rule. A forward test with no look-ahead
+(Section 5.4) supports this in part: choosing `k` from the past part of the use's own k-curve
+beat `onatski` in all 7 tests and the best detection rule in 6 of 7, but it did not beat the
+best rule picked in hindsight, lost 0.09-0.21 Sharpe units to the best `k` in hindsight in
+pricing, and did not make the trading strategy profitable. `report()` is useful as a
+description of how stable each rule's `k` is.
 
 ## 7. Limitations
 
@@ -697,9 +763,11 @@ sample was not tested here. `report()` is useful as a description of how stable 
 * **Use and panel are confounded.** Each use is tested on one panel only (pricing on JKP
   monthly factors, risk on French daily portfolios, trading on Binance daily coins), so
   differences between uses cannot be separated from differences between panels.
-* **No forward test of choosing k from a k-curve.** The oracle `k` is chosen in hindsight on
-  the same period it is scored on. No experiment chose `k` from a k-curve on past data and then
-  checked it on later data.
+* **The oracle `k` is chosen in hindsight** on the same period it is scored on. The forward test
+  of Section 5.4 chooses `k` from past data only, but it removes look-ahead only from the choice
+  of `k`: the JKP signs are still ex post, the design (grids, `kmax`, windows, strategies,
+  warm-up) was fixed after the full-sample k-curves had been seen, and switching costs are only
+  bounded, not charged.
 * **Risk test.** One dataset of 100 already diversified portfolios, one window (126 days), the
   diagonal residual only, and weights held constant between 21-day rebalancing dates (the
   implied re-balancing is not charged; costs are 0 in this experiment anyway).
@@ -855,6 +923,7 @@ The full step-by-step guide is the README section "Reproduce the results"; in sh
   * `spectrum_rolling.py` -> `spectrum_rolling.csv`, `spectrum_rolling_summary.csv`;
   * `h3_useful.py` -> `h3_useful.csv`, `h3_useful_summary.csv`;
   * `trading_design_check.py` -> `trading_design_check.csv`, `trading_design_check_lag.csv`;
+  * `forward_k.py` -> `forward_k.csv`, `forward_k_paths.csv`, `forward_k.md` (Section 5.4);
   * `replay_jkp.py` -> `replay_jkp.csv`; `replay_statarb.py` -> `replay_statarb.csv`,
     `replay_statarb_design_check.csv`;
   * `scaling_benchmark.py` -> `scaling.csv`, `scaling.md`, `scaling.png`, `scaling.pdf`,

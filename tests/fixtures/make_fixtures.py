@@ -2,7 +2,7 @@
 
 Run from the repo root:  .venv/bin/python tests/fixtures/make_fixtures.py
 
-The files mimic the real formats verified on 2026-11-03:
+The files mimic the real formats of the three sources:
 
 * JKP: zip with one CSV ``[usa]_[all_factors]_[monthly]_[vw_cap].csv``; long format, header
   ``location,name,freq,weighting,direction,n_stocks,n_stocks_min,date,ret``; decimal returns;

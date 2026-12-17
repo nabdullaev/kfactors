@@ -62,7 +62,14 @@ change a figure or a table.
 
 ## Using the files in LaTeX
 
-The tables need `\usepackage{booktabs}`; the figures need `\usepackage{graphicx}`. The figures
-are drawn for the NeurIPS text width of 5.5 in (the PDFs are 4.9-5.8 in wide after cropping),
+The tables need `\usepackage{booktabs}`; the figures need `\usepackage{graphicx}`.
+
+All five tables fit the NeurIPS text width of 5.5 in with the NeurIPS fonts (Times, 10 pt). The
+tools and reference-check tables use `\small` and column widths given as fractions of
+`\linewidth`. The three wide tables (`tab_sim_leaderboard`, `tab_real_per_use`, `tab_h3`; meant
+for the appendix) set their font to 8 pt themselves (`\fontsize{8}{9.5}\selectfont`): the
+NeurIPS style makes `\footnotesize` 9 pt, and at 9 pt these tables are wider than the text.
+
+The figures are drawn for the same text width (the PDFs are 4.9-5.8 in wide after cropping),
 so `\includegraphics[width=\linewidth]{...}` (Figure 5: `0.9\linewidth`) keeps the text close
 to its drawn size of 7-8 pt.
