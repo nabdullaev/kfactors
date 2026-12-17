@@ -1,11 +1,13 @@
 # kfactors: results
 
 This document reports the benchmark results of kfactors: how well nine rules for the number of
-PCA factors `k` recover a known `k` in simulations, and what each rule's choice costs on real
-return panels for three uses (pricing, risk, trading). Every number below is read from the
-benchmark outputs in `results/` (or from the small scripts in `results/derived/`) of one run
-of the commands in Section 1. Independent plain-numpy replays reproduce the pricing and trading
-return series bit for bit (Section 1.6).
+PCA factors `k` recover a known `k` in simulations, what each rule's choice costs on real
+return panels for three uses (pricing, risk, trading), and how long each rule takes as the
+panel grows (Section 8). Every number below is read from the benchmark outputs in `results/`
+(or from the small scripts in `results/derived/`) of one run of the commands in Section 1; the
+runtime and scaling timings of Section 8 come from a separate run of
+`results/derived/scaling_benchmark.py`. Independent plain-numpy replays reproduce the pricing
+and trading return series bit for bit (Section 1.6).
 
 The project tested three hypotheses:
 
@@ -29,7 +31,8 @@ None of the results is a claim of alpha or of investable performance (see Sectio
 5. [Can simple statistics pick the rule? (H3)](#5-can-simple-statistics-pick-the-rule-h3)
 6. [Answers to H1-H3](#6-answers-to-h1-h3)
 7. [Limitations](#7-limitations)
-8. [File index and how to reproduce](#8-file-index-and-how-to-reproduce)
+8. [Runtime and scaling of the rules](#8-runtime-and-scaling-of-the-rules)
+9. [File index and how to reproduce](#9-file-index-and-how-to-reproduce)
 
 ## 1. What was run
 
@@ -38,9 +41,9 @@ None of the results is a claim of alpha or of investable performance (see Sectio
 | item | value |
 |---|---|
 | package | `kfactors 0.1.0a1`, editable install from this repository |
-| commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/`, `tests/` and `configs/` are unchanged relative to it |
+| commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/` and `configs/` are unchanged relative to it; `tests/` adds `test_download_data.py` (4 offline tests of `scripts/download_data.py`) |
 | code fingerprint | `kfactors.bench.code_fingerprint()` = `3a662884ef74f0b467cd` (SHA-256 over every `.py` file of the package; part of every bench cache key) |
-| tests (CI on this commit) | `ruff check` clean; `pytest`: 1,092 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.08%, on Python 3.11, 3.12 and 3.13; the same suite passes against the built wheel |
+| tests (CI on this commit) | `ruff check` clean; `pytest`: 1,092 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.08%, on Python 3.11, 3.12 and 3.13; the same suite passes against the built wheel. These are the numbers of the suite at that commit; with `test_download_data.py` added, a local `pytest -q` (Python 3.11.14, `.venv`) gives 1,096 passed, 8 skipped, 3 deselected |
 | configs | `configs/default.yaml`, sha256 `85697e02e674d753e802b72d89bfbd6b75a59ef9566896db6b84a69c5e8db3b3`; `configs/statarb_sensitivity.yaml`, sha256 `9e951fe266fec74aa5f1d7e6c6116ff3d58d3fdbc639bbe8a3d8e7c514d47b5b`; resolved copies in `results/config_resolved_{sim,real}.json` and `results/statarb_sensitivity/config_resolved_real.json` |
 | seed | 0 (per-design simulation seeds, bootstrap indices and the `parallel` rule are all derived from it) |
 | Python and libraries | Python 3.11.14; numpy 2.4.6, pandas 3.1.0, scipy 1.17.1, scikit-learn 1.9.1, joblib 1.6.0, matplotlib 3.11.2, PyYAML 6.0.3, requests 2.34.2 (`.venv`) |
@@ -720,17 +723,103 @@ sample was not tested here. `report()` is useful as a description of how stable 
   (non-commercial). Cite Jensen, Kelly and Pedersen (2023), the Kenneth R. French Data Library
   and Binance Vision.
 
-## 8. File index and how to reproduce
+## 8. Runtime and scaling of the rules
+
+How long does one call take as the panel grows? `results/derived/scaling_benchmark.py` times the
+library on simulated panels. This is a separate run from the commands of Section 1.2, with
+the same package code (code fingerprint `3a662884ef74f0b467cd`, as in Section 1.1). Sources:
+`results/derived/scaling.csv` (every cell with median, min and max) and `scaling.md` (full
+tables and the environment).
+
+| item | value |
+|---|---|
+| panels | `kfactors.sim.simulate(SimSpec(n, p, k=4, regime="pervasive", noise="gauss"), random_state=0)`: 4 strong factors plus Gaussian noise. Grid A: n = 250 rows (observations), p = 50, 100, 250, 500, 1000, 2000 columns (series). Grid B: p = 250, n = 100, 250, 500, 1000, 2000. |
+| methods | the nine rules via `select_k(X, rule, random_state=0)` with default settings (`kmax = 20`, correlation matrix; `parallel` uses 100 shuffled copies); `report(X)` with default settings (all nine rules plus 200 bootstrap re-draws) at 250 x 250, 250 x 1000 and 1000 x 250 only; the four baselines in `kfactors.baselines` (`sklearn_variance_share`, `sklearn_mle`, `statsmodels_bai_ng`, `optht_threshold`). `horns_parallel` was not timed because the optional package `horns` is not installed. |
+| timing | wall clock of the call only (the simulation is not timed), garbage collector off, one warm-up call, then the median of 5 calls. A cell whose warm-up call took at least 2 s keeps it as the first sample and gets at most 60 s: `report` at 1000 x 250 has 3 calls, every other cell has 5. |
+| machine | Apple M4 Pro, 14 cores, 48 GB RAM, macOS 26.7.3. numpy uses Apple Accelerate for linear algebra; its thread count was not pinned and is not reported by `threadpoolctl`. 1-minute load average: 1.57 at the start, 1.25 at the end. |
+| versions | Python 3.11.14; kfactors 0.1.0a1, numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1, statsmodels 0.15.0, optht 0.2.0, pandas 3.1.0 |
+| run | 133 method x size cells on 10 sizes: 129 timed, 4 not applicable (below). The timing loop took 211 s. `scaling.csv` lists the shared 250 x 250 size under both grids (147 rows). |
+
+Median time per call at the largest sizes, and the fitted scaling exponent: the slope of log
+time on log size over the sizes from 250 up (four sizes per grid). Exponent 1 means that twice
+the size takes twice the time. Exponent 0.25 means that 8 times the size takes about 1.7 times
+the time. These are slopes over 250-2,000 only, not general growth rates. For the kfactors
+rules the smaller side of the panel stays at 250 in this range, so the eigen-decomposition is a
+fixed cost and only the Gram product grows; for much wider or longer panels their time becomes
+proportional to the larger side.
+
+| method | n = 250, p = 2000 | exponent in p | n = 2000, p = 250 | exponent in n |
+|---|---|---|---|---|
+| the eight spectrum rules (all except `parallel`) | 2.83-2.87 ms | 0.25-0.26 | 2.72-2.75 ms | 0.22-0.23 |
+| `parallel` | 523 ms | 0.27 | 523 ms | 0.27 |
+| `report` (1) | 11.2 s (p = 1000) | 0.24 | 17.4 s (n = 1000) | 0.55 |
+| `sklearn_variance_share` | 20.0 ms | 0.73 | 17.1 ms | 0.65 |
+| `sklearn_mle` | no result (p > n) | n/a (2) | 1.43 s | 0.02 |
+| `statsmodels_bai_ng` | 32.1 ms | 0.69 | 31.0 ms | 0.68 |
+| `optht_threshold` | 13.2 ms | 0.42 | 11.9 ms | 0.37 |
+
+(1) `report` was timed at three sizes only (8.10 s at 250 x 250), so each of its exponents
+rests on two sizes and is a rough slope.
+
+(2) `sklearn_mle` runs only where p <= n, so grid A has a single size with p >= 250. Over
+p = 50, 100 and 250 (n = 250) its slope is 2.97: the time grows with about the cube of p.
+
+Figure: `results/derived/scaling.png` (vector version `scaling.pdf`, 11 inches wide, for
+slides). It shows the median time per call against p (left) and against n (right) on log-log
+axes. The eight spectrum rules are drawn as one line because their times overlap.
+`results/derived/scaling_report.pdf` is the same figure 5.5 inches wide, with the legend below,
+for a single-column report page.
+
+Reproduce (absolute times depend on the machine and on its load):
+
+```bash
+.venv/bin/python results/derived/scaling_benchmark.py results/derived           # times every cell, about 3.5 min
+.venv/bin/python results/derived/scaling_benchmark.py results/derived --replot  # redraws the figures from scaling.csv only
+```
+
+Reading:
+
+* **The eight spectrum rules are cheap, and they all cost the same.** Each one computes one
+  eigenvalue spectrum, and it does so on the smaller side of the panel. So about 3 ms is enough
+  even for 2,000 series or 2,000 days. Making the panel 8 times wider or longer (250 to 2,000)
+  makes a call only about 1.7 times slower. The time jumps between 100 and 250 because there the
+  smaller side itself grows. Above 250 the smaller side stays at 250, so the eigen-decomposition
+  costs the same and only the Gram product grows. At the largest sizes these
+  rules are 4-11 times faster than the three baselines that ran at every size, and the
+  baselines' times grow faster (exponents 0.37-0.73).
+* **Resampling is where the time goes.** `parallel` computes the spectrum again for 100 shuffled
+  copies of the panel. It is 160-200 times slower than a spectrum rule (0.04-0.52 s). `report`
+  runs every rule on the panel and on 200 bootstrap re-draws. It takes 8.1-17.4 s per call,
+  about 4,800-8,000 spectrum-rule calls. It grows faster with more rows than with more
+  columns (17.4 s at 1000 x 250 against 11.2 s at 250 x 1000). The cause of that difference
+  was not profiled.
+* **What fails when p > n: only scikit-learn's `sklearn_mle`.** When there are more series than
+  observations, it gives no answer (4 of the 10 sizes: 250 x 500, 250 x 1000, 250 x 2000 and
+  100 x 250). With p = 250 series (grid B) it takes about 1.4 s at every n, 520-820 times a
+  spectrum rule. With n = 250 it grows steeply with p: 11.7 ms at p = 50, 90.6 ms at p = 100
+  and 1.38 s at p = 250, about the cube of p on these three sizes (twice the series, about 8
+  times the time; footnote 2). Every kfactors rule and the other three baselines ran at every
+  size, up to p = 8n; `report` ran at all three sizes it was timed at (up to p = 4n).
+* The timed calls did real work. At 250 x 250 (true k = 4), seven of the nine rules, `report`,
+  `statsmodels_bai_ng` and `optht_threshold` return 4. `variance_share` and `kaiser` stop at the
+  cap of 20, `sklearn_variance_share` returns 90 (the over-counting of Section 2), and
+  `sklearn_mle` returns 5. This benchmark measures time only; it does not score accuracy.
+
+## 9. File index and how to reproduce
 
 ### Reproduce
 
-1. Install: `python -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"` (Python >= 3.11).
-2. Data: the first `bench real` call downloads the public data into `~/.cache/kfactors` (JKP
-   about 3 MB, French about 16 MB, Binance about 19,000 monthly files). Binance downloads use
-   32 parallel requests, set by `args.n_jobs` in the panel config; `--n-jobs` does not affect
-   downloads. Compare the cache with Section 1.4 (`manifest.json` records every
-   file's SHA-256) to make sure the data are the same; the panel fingerprints in
-   `results/real/<panel>/panel.json` must match.
+The full step-by-step guide is the README section "Reproduce the results"; in short:
+
+1. Install the pinned environment (README step 1): `python3.11 -m venv .venv`, then
+   `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/python -m pip install -e .`.
+2. Data (README step 3): `.venv/bin/python scripts/download_data.py` downloads what is missing
+   into `~/.cache/kfactors` (JKP about 3 MB, French about 16 MB, Binance about 19,000 monthly
+   files) and then checks it; `scripts/download_data.py --check` only checks and never
+   downloads. The check compares every file with the cache's `manifest.json` (SHA-256 and size)
+   and compares the file hashes and the panel fingerprints with Section 1.4 (the fingerprints
+   are also in `results/real/<panel>/panel.json`). A later update by a publisher shows up as
+   `DIFFERS`.
 3. Run the commands of Section 1.2. With the same data, seed and library versions the outputs
    are deterministic; `--n-jobs` does not change them.
 4. Check: `replay_jkp.py` and `replay_statarb.py` print the largest difference from the bench
@@ -767,8 +856,16 @@ sample was not tested here. `report()` is useful as a description of how stable 
   * `h3_useful.py` -> `h3_useful.csv`, `h3_useful_summary.csv`;
   * `trading_design_check.py` -> `trading_design_check.csv`, `trading_design_check_lag.csv`;
   * `replay_jkp.py` -> `replay_jkp.csv`; `replay_statarb.py` -> `replay_statarb.csv`,
-    `replay_statarb_design_check.csv`.
+    `replay_statarb_design_check.csv`;
+  * `scaling_benchmark.py` -> `scaling.csv`, `scaling.md`, `scaling.png`, `scaling.pdf`,
+    `scaling_report.pdf` (Section 8; timings, so not byte-reproducible).
 * `results/cache/`, `results/statarb_sensitivity/cache/`: bench caches (git-ignored).
+* `report/` (repository root, not under `results/`): the figures and LaTeX tables of the project
+  report, built from the files above. `report/figures/make_report_figures.py` ->
+  `fig1`-`fig6` (PDF), `figure_numbers.json`, `preview/*.png`;
+  `report/tables/make_report_tables.py` -> `tab_*.tex`. `report/README.md` lists the input
+  files of every output; both scripts are deterministic and need no data download.
 
 Figures: simulation heatmaps `results/sim/heatmap{,_mae}.png`; spectra, rolling `k` and
-`report()` plots in `results/real/<panel>/`; k-curves in `.../experiments/<experiment>/kcurve.png`.
+`report()` plots in `results/real/<panel>/`; k-curves in `.../experiments/<experiment>/kcurve.png`;
+runtime and scaling `results/derived/scaling.{png,pdf}` (report size: `scaling_report.pdf`).

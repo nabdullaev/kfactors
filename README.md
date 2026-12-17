@@ -62,6 +62,8 @@ python -m venv .venv
 ```
 
 Runtime dependencies: numpy, pandas, scipy, scikit-learn, joblib, matplotlib, pyyaml, requests.
+To rebuild `results/` with the exact library versions used for it, install from
+`requirements.txt` instead (see [Reproduce the results](#reproduce-the-results)).
 
 ## 30-second quickstart
 
@@ -250,7 +252,8 @@ kfactors-bench {sim,real,all,leaderboard} --config ... --out ...
 ```
 
 The exact commands behind `results/` (including `--calibrate` and the trading design check) are
-in [`results/RESULTS.md`](results/RESULTS.md), Section 1.2.
+in [`results/RESULTS.md`](results/RESULTS.md), Section 1.2, and step by step in
+[Reproduce the results](#reproduce-the-results) below.
 
 * `sim` applies every rule to every design of `kfactors.sim.design_grid("default")` and every
   replication. The grid has 111 designs:
@@ -323,6 +326,145 @@ best k is chosen in hindsight (see the limitations in `results/RESULTS.md`). The
 check is run with `python -m kfactors.bench real --config configs/statarb_sensitivity.yaml
 --out results/statarb_sensitivity`.
 
+## Reproduce the results
+
+These steps rebuild the numbers, tables and figures in [`results/`](results/RESULTS.md) from
+public data. Run them from the repository root. On Windows replace `.venv/bin/python` with
+`.venv\Scripts\python`.
+
+**1. Install the pinned environment.** `requirements.txt` pins the exact versions of the direct
+dependencies used for `results/` (run on Python 3.11; the same pins install on 3.12 and 3.13).
+
+```bash
+python3.11 -m venv .venv                        # Python 3.11 or newer
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip install -e .
+```
+
+**2. Run the tests.** The offline suite needs no data download; network and slow tests are
+excluded by `pyproject.toml`.
+
+```bash
+.venv/bin/python -m pytest -q                   # about half a minute; ends with "N passed, ..."
+.venv/bin/ruff check src tests examples scripts # linter
+```
+
+**3. Get the data.** Raw market data are not part of the repository.
+`scripts/download_data.py` downloads every file the benchmark and the examples need into the
+kfactors cache (`$KFACTORS_DATA`, default `~/.cache/kfactors`) and skips files that are already
+there. It then checks each file against the SHA-256 recorded in the cache's `manifest.json` and
+tells you whether the data are the same as the snapshot behind `results/` (file hashes and panel
+fingerprints of [`results/RESULTS.md`](results/RESULTS.md), Section 1.4).
+
+```bash
+.venv/bin/python scripts/download_data.py                   # download what is missing, then verify
+.venv/bin/python scripts/download_data.py --check           # verify only; never downloads
+.venv/bin/python scripts/download_data.py --only jkp,french # a subset of the sources
+```
+
+| source | data | size | used for |
+|---|---|---|---|
+| JKP Global Factor Data, [jkpfactors.com](https://jkpfactors.com) | monthly returns of 153 US anomaly factors | 1 file, 2.7 MB | pricing test, example 01 |
+| Kenneth R. French Data Library | daily returns of 100 portfolios sorted by size and book-to-market | 1 file, 15.8 MB | risk test, example 03 |
+| Binance Vision, [data.binance.vision](https://data.binance.vision) | daily prices and volumes of 552 coins traded against USDT, 2021-06 to 2025-12 | 19,021 files, 32.9 MB; the first download takes 10-30 minutes | trading test, example 02 |
+
+The JKP and French files are updated by their publishers, so a later download can differ from
+the snapshot behind `results/`. The script then prints `DIFFERS`: the benchmark still runs, but
+its numbers can differ slightly from the published ones. The licences are listed under
+[Data sources](#data-sources).
+
+**4. Run the benchmark.** These are the commands behind `results/`, in order
+([`results/RESULTS.md`](results/RESULTS.md), Section 1.2):
+
+```bash
+# benchmark
+.venv/bin/python -m kfactors.bench sim  --config configs/default.yaml --out results/ --reps 20 --n-jobs 8 --calibrate --no-cache
+.venv/bin/python -m kfactors.bench real --config configs/default.yaml --out results/ --n-jobs 8 --no-cache
+.venv/bin/python -m kfactors.bench real --config configs/statarb_sensitivity.yaml --out results/statarb_sensitivity --n-jobs 8 --no-cache
+# derived tables (read the outputs above; deterministic)
+.venv/bin/python results/derived/sim_tables.py results results/derived
+.venv/bin/python results/derived/real_tables.py results results/derived
+.venv/bin/python results/derived/spectrum_rolling.py configs/default.yaml results/derived
+.venv/bin/python results/derived/h3_useful.py results/derived results
+.venv/bin/python results/derived/trading_design_check.py results/statarb_sensitivity results/derived
+# independent replays of the pricing and trading backtests
+.venv/bin/python results/derived/replay_jkp.py
+.venv/bin/python results/derived/replay_statarb.py --rules
+.venv/bin/python results/derived/replay_statarb.py --results results/statarb_sensitivity --tag design_check \
+    statarb_w60_lag1 statarb_w60_lag0 statarb_w90_lag1 statarb_w90_lag0 statarb_w252_lag1 statarb_w252_lag0
+```
+
+Wall-clock times of that run (Apple M4 Pro laptop, 8 jobs, data already cached):
+
+| step | time |
+|---|---|
+| `bench sim` (111 designs x 20 replications x 17 rule settings) | 4 min 38 s |
+| `bench real`, `configs/default.yaml` (3 panels, 7 experiments) | 3 min 11 s |
+| `bench real`, `configs/statarb_sensitivity.yaml` (6 experiments) | 3 min 13 s |
+| derived tables (five scripts) | 8 s |
+| replays | JKP 6 s; stat-arb 97 s (main) and about 3 min (design check) |
+
+The commands write into `results/` and replace the committed outputs, so keep a copy (or use
+git to restore them) if you want to compare. `--no-cache` recomputes everything instead of
+reading the bench cache in `results/cache/`. With the same data, seed and library versions the
+outputs are deterministic, and `--n-jobs` does not change them. The replay scripts print the
+largest difference between their own return series and the benchmark's (0 in the published
+run).
+
+The runtime and scaling benchmark of the rules is a separate run on simulated panels (no data
+download; [`results/RESULTS.md`](results/RESULTS.md), Section 8). Its absolute times depend on
+the machine and on its load:
+
+```bash
+.venv/bin/python results/derived/scaling_benchmark.py results/derived           # times every cell, about 3.5 min
+.venv/bin/python results/derived/scaling_benchmark.py results/derived --replot  # redraws the figures from scaling.csv only
+```
+
+**5. Where the outputs go.**
+
+* `results/leaderboard.{md,csv}`: the simulation leaderboard and the per-use real-data tables.
+* `results/sim/`: every rule call of the simulation study, accuracy tables, heatmaps and the
+  calibrated rule chooser.
+* `results/real/<panel>/`: the eigenvalue spectrum, the rolling k of every rule and the
+  `report()` output; `experiments/<experiment>/` holds each k-curve (`curve.csv`,
+  `kcurve.png`), the per-rule table (`rules.csv`), the best k in hindsight (`summary.json`)
+  and the return series.
+* `results/statarb_sensitivity/`: the trading design check, in the same layout.
+* `results/derived/`: the derived tables, the replay outputs and the runtime and scaling
+  benchmark (`scaling.{csv,md,png,pdf}`; `scaling_report.pdf` is the figure sized for a
+  single-column page).
+
+[`results/RESULTS.md`](results/RESULTS.md), Section 9, lists every output file and the script
+that writes it. The figures and LaTeX tables of the project report are built from these outputs
+by the two scripts in [`report/`](report/README.md), in about 3 seconds:
+
+```bash
+.venv/bin/python report/figures/make_report_figures.py
+.venv/bin/python report/tables/make_report_tables.py
+```
+
+**6. Run the worked examples.** Each one runs on the cached real data and writes into
+`results/examples/` (ignored by git, so the committed results are not touched):
+
+```bash
+.venv/bin/python examples/01_factor_zoo.py                          # JKP: report() and the k-curve of a tangency portfolio
+.venv/bin/python examples/02_crypto_statarb.py --quick --n-boot 100 # Binance: small 2024 panel, a smoke test
+.venv/bin/python examples/02_crypto_statarb.py                      # Binance: the full top-100 stat-arb run
+.venv/bin/python examples/03_french_robustness.py                   # French: benchmark run, summary table and heatmap
+```
+
+Step-by-step walkthroughs of the three examples are on the documentation site.
+
+**7. Read the documentation.** The site
+[nabdullaev.github.io/kfactors](https://nabdullaev.github.io/kfactors/) has the installation
+guide, a quick start, the concepts, advice on choosing a rule, the three examples and the API
+reference. Its sources are in `docs/`; to build it locally:
+
+```bash
+.venv/bin/python -m pip install -r docs/requirements.txt
+.venv/bin/mkdocs build --strict                 # or: .venv/bin/mkdocs serve
+```
+
 ## Project structure
 
 ```
@@ -345,11 +487,16 @@ src/kfactors/
   bench/          benchmark CLI
 tests/            one test file per module (e.g. test_minvar.py, test_statarb.py, test_baselines.py);
                   tests/fixtures/ holds tiny synthetic data files
-docs/             design.md (interfaces, conventions, leakage contract)
+docs/             documentation site sources; design.md (interfaces, conventions, leakage contract)
 configs/          benchmark configurations
+examples/         three worked examples on real data (factor zoo, crypto stat-arb, French portfolios)
+scripts/          download_data.py (downloads and verifies the public raw data)
+requirements.txt  exact versions of the dependencies used for results/
 results/          benchmark outputs of configs/default.yaml: RESULTS.md, leaderboard.{csv,md}, sim/,
                   real/<panel>/, derived/ (derived tables and replay scripts); statarb_sensitivity/
                   holds the outputs of configs/statarb_sensitivity.yaml (trading design check)
+report/           scripts that build the report's figures (PDF) and LaTeX tables from results/,
+                  their outputs and references.bib (see report/README.md)
 .github/workflows/ci.yml   ruff + pytest with coverage on Python 3.11 / 3.12 / 3.13; tests against the built wheel
 ```
 

@@ -1,0 +1,1105 @@
+{
+ "results_dir": "kfactors/results",
+ "note": "values as plotted; regret in Sharpe units except risk (volatility points)",
+ "fig1_eigenvalues_noise_vs_real": {
+  "panel_a": {
+   "source": "simulated in this script (numpy default_rng)",
+   "seed": 125,
+   "n": 250,
+   "p": 125,
+   "matrix": "sample correlation matrix",
+   "gamma_p_over_n_minus_1": 0.502008,
+   "mp_support": [
+    0.084958,
+    2.919059
+   ],
+   "sample_min": 0.093022,
+   "sample_max": 2.851983
+  },
+  "panel_b": {
+   "source": [
+    "kfactors/results/real/french_100_daily/spectrum.json",
+    "kfactors/results/real/french_100_daily/report_rules.csv"
+   ],
+   "window": [
+    "2026-04-01",
+    "2026-09-30"
+   ],
+   "n": 126,
+   "p": 99,
+   "eigenvalues_shown": 25,
+   "lambda_1": 45.743379,
+   "lambda_1_share": 0.462054,
+   "plain_mp_edge": 3.571888,
+   "k_mp": 3,
+   "market_adjusted_edge": 1.921481,
+   "k_mp_market": 6
+  }
+ },
+ "fig2_simulation_exact_k": {
+  "source": [
+   "kfactors/results/leaderboard.csv",
+   "kfactors/results/sim/raw.csv"
+  ],
+  "definition": "exact % = share of simulated panels with k_hat == k_true (true k = 4, or 0 for null)",
+  "verified_against_raw_csv": true,
+  "order_shown": [
+   "mp_market",
+   "parallel",
+   "onatski",
+   "mp",
+   "gavish_donoho",
+   "bai_ng",
+   "ahn_horenstein",
+   "kaiser",
+   "variance_share"
+  ],
+  "exact_pct": {
+   "overall": {
+    "mp_market": 59.594595,
+    "parallel": 55.990991,
+    "onatski": 55.315315,
+    "mp": 43.783784,
+    "gavish_donoho": 42.207207,
+    "bai_ng": 36.441441,
+    "ahn_horenstein": 31.981982,
+    "kaiser": 0.0,
+    "variance_share": 0.0
+   },
+   "family=market": {
+    "mp_market": 85.0,
+    "parallel": 50.277778,
+    "onatski": 71.944444,
+    "mp": 49.722222,
+    "gavish_donoho": 58.333333,
+    "bai_ng": 47.777778,
+    "ahn_horenstein": 40.555556,
+    "kaiser": 0.0,
+    "variance_share": 0.0
+   },
+   "family=null": {
+    "mp_market": 92.777778,
+    "parallel": 95.555556,
+    "onatski": 98.333333,
+    "mp": 92.777778,
+    "gavish_donoho": 100.0,
+    "bai_ng": 100.0,
+    "ahn_horenstein": 100.0,
+    "kaiser": 0.0,
+    "variance_share": 0.0
+   },
+   "family=pervasive": {
+    "mp_market": 70.694444,
+    "parallel": 73.611111,
+    "onatski": 76.388889,
+    "mp": 68.75,
+    "gavish_donoho": 64.583333,
+    "bai_ng": 63.194444,
+    "ahn_horenstein": 53.055556,
+    "kaiser": 0.0,
+    "variance_share": 0.0
+   },
+   "family=spiked": {
+    "mp_market": 38.75,
+    "parallel": 40.694444,
+    "onatski": 28.194444,
+    "mp": 15.833333,
+    "gavish_donoho": 11.388889,
+    "bai_ng": 0.277778,
+    "ahn_horenstein": 0.277778,
+    "kaiser": 0.0,
+    "variance_share": 0.0
+   },
+   "family=weak": {
+    "mp_market": 25.833333,
+    "parallel": 27.916667,
+    "onatski": 16.25,
+    "mp": 7.083333,
+    "gavish_donoho": 0.0,
+    "bai_ng": 0.0,
+    "ahn_horenstein": 0.0,
+    "kaiser": 0.0,
+    "variance_share": 0.0
+   }
+  },
+  "panels": {
+   "overall": 2220,
+   "family=market": 360,
+   "family=null": 180,
+   "family=pervasive": 720,
+   "family=spiked": 720,
+   "family=weak": 240
+  }
+ },
+ "fig3_pricing_kcurve": {
+  "source": [
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/summary.json",
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/curve.csv",
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/rules.csv",
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/k_used.csv"
+  ],
+  "panel": "jkp_usa_monthly",
+  "experiment": "tangency_w240",
+  "cost_bps": 0.0,
+  "kmax": 40,
+  "n_oos_months": 407,
+  "oos_period": [
+   "1992-02-29",
+   "2025-12-31"
+  ],
+  "n_boot": 1000,
+  "n_decisions": 407,
+  "oracle_k": 38,
+  "oracle_set": [
+   23,
+   27,
+   29,
+   30,
+   31,
+   36,
+   38,
+   40
+  ],
+  "sharpe_at_oracle": 1.861424,
+  "sharpe_at_oracle_90": [
+   1.541928,
+   2.227982
+  ],
+  "sharpe_by_k": {
+   "1": 0.086643,
+   "2": 0.181264,
+   "3": 0.373096,
+   "4": 0.979393,
+   "5": 1.043721,
+   "6": 1.142163,
+   "7": 1.182191,
+   "8": 1.182471,
+   "9": 1.173767,
+   "10": 1.150748,
+   "11": 1.217955,
+   "12": 1.332214,
+   "13": 1.423437,
+   "14": 1.510026,
+   "15": 1.514146,
+   "16": 1.571367,
+   "17": 1.591142,
+   "18": 1.555606,
+   "19": 1.539642,
+   "20": 1.600661,
+   "21": 1.641011,
+   "22": 1.632444,
+   "23": 1.691013,
+   "24": 1.676676,
+   "25": 1.686146,
+   "26": 1.651726,
+   "27": 1.760103,
+   "28": 1.756909,
+   "29": 1.736457,
+   "30": 1.791331,
+   "31": 1.773997,
+   "32": 1.725565,
+   "33": 1.7584,
+   "34": 1.776081,
+   "35": 1.766329,
+   "36": 1.82871,
+   "37": 1.814807,
+   "38": 1.861424,
+   "39": 1.82203,
+   "40": 1.823147
+  },
+  "rules_strip": {
+   "variance_share": {
+    "k_median": 18.0,
+    "k_q25": 18.0,
+    "k_q75": 23.0,
+    "k_mean": 19.771499,
+    "median_in_oracle_set": false
+   },
+   "kaiser": {
+    "k_median": 18.0,
+    "k_q25": 17.0,
+    "k_q75": 20.0,
+    "k_mean": 18.253071,
+    "median_in_oracle_set": false
+   },
+   "mp": {
+    "k_median": 7.0,
+    "k_q25": 7.0,
+    "k_q75": 7.0,
+    "k_mean": 7.287469,
+    "median_in_oracle_set": false
+   },
+   "mp_market": {
+    "k_median": 11.0,
+    "k_q25": 11.0,
+    "k_q75": 12.0,
+    "k_mean": 11.164619,
+    "median_in_oracle_set": false
+   },
+   "gavish_donoho": {
+    "k_median": 40.0,
+    "k_q25": 40.0,
+    "k_q75": 40.0,
+    "k_mean": 39.997543,
+    "median_in_oracle_set": true
+   },
+   "bai_ng": {
+    "k_median": 36.0,
+    "k_q25": 29.5,
+    "k_q75": 39.0,
+    "k_mean": 33.375921,
+    "median_in_oracle_set": true
+   },
+   "ahn_horenstein": {
+    "k_median": 1.0,
+    "k_q25": 1.0,
+    "k_q75": 1.0,
+    "k_mean": 1.164619,
+    "median_in_oracle_set": false
+   },
+   "onatski": {
+    "k_median": 2.0,
+    "k_q25": 1.0,
+    "k_q75": 4.0,
+    "k_mean": 2.847666,
+    "median_in_oracle_set": false
+   },
+   "parallel": {
+    "k_median": 8.0,
+    "k_q25": 8.0,
+    "k_q75": 9.0,
+    "k_mean": 8.518428,
+    "median_in_oracle_set": false
+   }
+  },
+  "decisions_at_kmax": {
+   "variance_share": 0,
+   "kaiser": 0,
+   "mp": 0,
+   "mp_market": 0,
+   "gavish_donoho": 406,
+   "bai_ng": 57,
+   "ahn_horenstein": 0,
+   "onatski": 0,
+   "parallel": 0
+  },
+  "rules_sharpe": {
+   "variance_share": 1.592447,
+   "kaiser": 1.594428,
+   "mp": 1.163523,
+   "mp_market": 1.127172,
+   "gavish_donoho": 1.82309,
+   "bai_ng": 1.762373,
+   "ahn_horenstein": 0.066991,
+   "onatski": 0.096432,
+   "parallel": 1.148847
+  },
+  "rules_regret": {
+   "variance_share": 0.268977,
+   "kaiser": 0.266996,
+   "mp": 0.697901,
+   "mp_market": 0.734252,
+   "gavish_donoho": 0.038334,
+   "bai_ng": 0.099051,
+   "ahn_horenstein": 1.794433,
+   "onatski": 1.764992,
+   "parallel": 0.712577
+  },
+  "rules_regret_90_paired": {
+   "variance_share": [
+    0.051146,
+    0.479268
+   ],
+   "kaiser": [
+    0.031026,
+    0.491587
+   ],
+   "mp": [
+    0.420096,
+    0.959542
+   ],
+   "mp_market": [
+    0.460161,
+    0.974472
+   ],
+   "gavish_donoho": [
+    -0.029764,
+    0.095061
+   ],
+   "bai_ng": [
+    -0.006753,
+    0.199226
+   ],
+   "ahn_horenstein": [
+    1.303118,
+    2.218565
+   ],
+   "onatski": [
+    1.20592,
+    2.222155
+   ],
+   "parallel": [
+    0.418507,
+    0.974286
+   ]
+  }
+ },
+ "fig4_risk_trading_kcurves": {
+  "risk": {
+   "source": [
+    "kfactors/results/real/french_100_daily/experiments/minvar_w126/summary.json",
+    "kfactors/results/real/french_100_daily/experiments/minvar_w126/curve.csv",
+    "kfactors/results/real/french_100_daily/experiments/minvar_w126/rules.csv",
+    "kfactors/results/real/french_100_daily/experiments/minvar_w126/k_used.csv"
+   ],
+   "metric": "annualised out-of-sample volatility in % (= -100 x neg_vol)",
+   "window_days": 126,
+   "rebalance_days": 21,
+   "cost_bps": 0.0,
+   "kmax": 20,
+   "n_test_days": 15792,
+   "test_period": [
+    "1964-01-02",
+    "2026-09-30"
+   ],
+   "n_decisions": 752,
+   "oracle_k": 7,
+   "oracle_set": [
+    7,
+    8,
+    9,
+    11
+   ],
+   "vol_pct_at_oracle": 8.930072,
+   "vol_pct_by_k": {
+    "0": 15.717748,
+    "1": 11.78711,
+    "2": 10.455229,
+    "3": 9.279401,
+    "4": 9.16694,
+    "5": 9.088074,
+    "6": 8.974832,
+    "7": 8.930072,
+    "8": 8.93673,
+    "9": 8.941784,
+    "10": 8.955047,
+    "11": 8.957747,
+    "12": 8.98172,
+    "13": 9.00226,
+    "14": 9.06038,
+    "15": 9.093882,
+    "16": 9.105922,
+    "17": 9.145439,
+    "18": 9.154138,
+    "19": 9.204167,
+    "20": 9.258135
+   },
+   "rules_strip": {
+    "variance_share": {
+     "k_median": 20.0,
+     "k_q25": 14.0,
+     "k_q75": 20.0,
+     "k_mean": 16.199468,
+     "median_in_oracle_set": false
+    },
+    "kaiser": {
+     "k_median": 6.0,
+     "k_q25": 4.0,
+     "k_q75": 10.0,
+     "k_mean": 7.761968,
+     "median_in_oracle_set": false
+    },
+    "mp": {
+     "k_median": 2.0,
+     "k_q25": 1.0,
+     "k_q75": 2.0,
+     "k_mean": 1.699468,
+     "median_in_oracle_set": false
+    },
+    "mp_market": {
+     "k_median": 5.0,
+     "k_q25": 4.0,
+     "k_q75": 5.0,
+     "k_mean": 4.630319,
+     "median_in_oracle_set": false
+    },
+    "gavish_donoho": {
+     "k_median": 5.0,
+     "k_q25": 3.0,
+     "k_q75": 8.0,
+     "k_mean": 5.724734,
+     "median_in_oracle_set": false
+    },
+    "bai_ng": {
+     "k_median": 3.0,
+     "k_q25": 2.0,
+     "k_q75": 3.0,
+     "k_mean": 2.730053,
+     "median_in_oracle_set": false
+    },
+    "ahn_horenstein": {
+     "k_median": 1.0,
+     "k_q25": 1.0,
+     "k_q75": 1.0,
+     "k_mean": 1.003989,
+     "median_in_oracle_set": false
+    },
+    "onatski": {
+     "k_median": 3.0,
+     "k_q25": 2.0,
+     "k_q75": 3.0,
+     "k_mean": 2.788564,
+     "median_in_oracle_set": false
+    },
+    "parallel": {
+     "k_median": 2.0,
+     "k_q25": 1.0,
+     "k_q75": 2.0,
+     "k_mean": 1.819149,
+     "median_in_oracle_set": false
+    }
+   },
+   "rules_vol_pct": {
+    "variance_share": 9.819807,
+    "kaiser": 9.196172,
+    "mp": 10.830604,
+    "mp_market": 8.99681,
+    "gavish_donoho": 8.925811,
+    "bai_ng": 9.259022,
+    "ahn_horenstein": 11.767739,
+    "onatski": 9.390424,
+    "parallel": 10.683037
+   },
+   "rules_regret_vol_pts": {
+    "variance_share": 0.889735,
+    "kaiser": 0.2661,
+    "mp": 1.900532,
+    "mp_market": 0.066738,
+    "gavish_donoho": -0.004261,
+    "bai_ng": 0.328949,
+    "ahn_horenstein": 2.837666,
+    "onatski": 0.460352,
+    "parallel": 1.752965
+   }
+  },
+  "trading": {
+   "source": [
+    "kfactors/results/real/binance_top100/experiments/statarb_w90/summary.json",
+    "kfactors/results/real/binance_top100/experiments/statarb_w90/curve.csv",
+    "kfactors/results/real/binance_top100/experiments/statarb_w90/rules.csv",
+    "kfactors/results/real/binance_top100/experiments/statarb_w90/k_used.csv",
+    "kfactors/results/real/binance_top100/experiments/statarb_w90/specs_summary.csv"
+   ],
+   "metric": "annualised net Sharpe ratio (365 days a year), 10 bps per unit of turnover, lag 1",
+   "window_days": 90,
+   "kmax_rules": 20,
+   "k_grid_max": 15,
+   "n_test_days": 1459,
+   "test_period": [
+    "2022-01-03",
+    "2025-12-31"
+   ],
+   "n_decisions": 1459,
+   "cost_bps": 10.0,
+   "oracle_k": 0,
+   "oracle_set": [
+    0
+   ],
+   "net_sharpe_by_k": {
+    "0": 0.04619,
+    "1": -1.212642,
+    "2": -1.37129,
+    "3": -1.371347,
+    "4": -1.391049,
+    "5": -1.730503,
+    "6": -1.823832,
+    "7": -1.951518,
+    "8": -1.970543,
+    "9": -2.181236,
+    "10": -2.223938,
+    "11": -1.91912,
+    "12": -1.581518,
+    "13": -1.940991,
+    "14": -2.311048,
+    "15": -2.515884
+   },
+   "net_sharpe_90_by_k": {
+    "0": [
+     -0.752646,
+     0.87708
+    ],
+    "1": [
+     -2.000159,
+     -0.433654
+    ],
+    "2": [
+     -2.139435,
+     -0.604141
+    ],
+    "3": [
+     -2.137687,
+     -0.655872
+    ],
+    "4": [
+     -2.15831,
+     -0.629878
+    ],
+    "5": [
+     -2.506045,
+     -0.936961
+    ],
+    "6": [
+     -2.688676,
+     -0.936769
+    ],
+    "7": [
+     -2.846538,
+     -1.059338
+    ],
+    "8": [
+     -2.840277,
+     -1.209435
+    ],
+    "9": [
+     -3.072702,
+     -1.285635
+    ],
+    "10": [
+     -3.070469,
+     -1.413112
+    ],
+    "11": [
+     -2.826146,
+     -1.064137
+    ],
+    "12": [
+     -2.48612,
+     -0.754901
+    ],
+    "13": [
+     -2.804655,
+     -1.156764
+    ],
+    "14": [
+     -3.124413,
+     -1.565145
+    ],
+    "15": [
+     -3.374509,
+     -1.723912
+    ]
+   },
+   "gross_sharpe_by_k": {
+    "0": 0.259152,
+    "1": -0.562941,
+    "2": -0.56467,
+    "3": -0.509353,
+    "4": -0.438187,
+    "5": -0.758349,
+    "6": -0.766724,
+    "7": -0.856963,
+    "8": -0.860668,
+    "9": -1.027257,
+    "10": -1.023549,
+    "11": -0.693534,
+    "12": -0.275985,
+    "13": -0.582478,
+    "14": -0.908731,
+    "15": -1.038291
+   },
+   "all_k_ge1_net_band_below_0": true,
+   "rules_strip": {
+    "variance_share": {
+     "k_median": 20.0,
+     "k_q25": 20.0,
+     "k_q75": 20.0,
+     "k_mean": 19.82865,
+     "median_in_oracle_set": false
+    },
+    "kaiser": {
+     "k_median": 14.0,
+     "k_q25": 12.0,
+     "k_q75": 17.0,
+     "k_mean": 14.317341,
+     "median_in_oracle_set": false
+    },
+    "mp": {
+     "k_median": 1.0,
+     "k_q25": 1.0,
+     "k_q75": 1.0,
+     "k_mean": 1.180946,
+     "median_in_oracle_set": false
+    },
+    "mp_market": {
+     "k_median": 6.0,
+     "k_q25": 5.0,
+     "k_q75": 6.0,
+     "k_mean": 5.586018,
+     "median_in_oracle_set": false
+    },
+    "gavish_donoho": {
+     "k_median": 7.0,
+     "k_q25": 6.0,
+     "k_q75": 9.0,
+     "k_mean": 7.446881,
+     "median_in_oracle_set": false
+    },
+    "bai_ng": {
+     "k_median": 1.0,
+     "k_q25": 1.0,
+     "k_q75": 1.0,
+     "k_mean": 1.285127,
+     "median_in_oracle_set": false
+    },
+    "ahn_horenstein": {
+     "k_median": 1.0,
+     "k_q25": 1.0,
+     "k_q75": 1.0,
+     "k_mean": 1.0,
+     "median_in_oracle_set": false
+    },
+    "onatski": {
+     "k_median": 1.0,
+     "k_q25": 1.0,
+     "k_q75": 1.5,
+     "k_mean": 1.347498,
+     "median_in_oracle_set": false
+    },
+    "parallel": {
+     "k_median": 1.0,
+     "k_q25": 1.0,
+     "k_q75": 1.0,
+     "k_mean": 1.30706,
+     "median_in_oracle_set": false
+    }
+   },
+   "rules_net_sharpe": {
+    "variance_share": -1.560388,
+    "kaiser": -2.044447,
+    "mp": -1.006806,
+    "mp_market": -1.75681,
+    "gavish_donoho": -1.782531,
+    "bai_ng": -1.086691,
+    "ahn_horenstein": -1.212642,
+    "onatski": -1.109284,
+    "parallel": -1.066048
+   },
+   "rules_regret": {
+    "variance_share": 1.606578,
+    "kaiser": 2.090637,
+    "mp": 1.052997,
+    "mp_market": 1.803001,
+    "gavish_donoho": 1.828721,
+    "bai_ng": 1.132882,
+    "ahn_horenstein": 1.258833,
+    "onatski": 1.155475,
+    "parallel": 1.112238
+   }
+  }
+ },
+ "fig5_detect_vs_use": {
+  "source": [
+   "kfactors/results/leaderboard.csv",
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/summary.json",
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/rules.csv",
+   "kfactors/results/real/jkp_usa_monthly/experiments/tangency_w240/k_used.csv"
+  ],
+  "x": "pooled exact % over 2,220 simulated panels (leaderboard.csv, section sim, group overall)",
+  "y": "regret = Sharpe(oracle k) - Sharpe(rule), JKP tangency, 240-month window, 0 bps; bars = 90% paired interval",
+  "exact_pct": {
+   "variance_share": 0.0,
+   "kaiser": 0.0,
+   "mp": 43.783784,
+   "mp_market": 59.594595,
+   "gavish_donoho": 42.207207,
+   "bai_ng": 36.441441,
+   "ahn_horenstein": 31.981982,
+   "onatski": 55.315315,
+   "parallel": 55.990991
+  },
+  "regret": {
+   "variance_share": 0.268977,
+   "kaiser": 0.266996,
+   "mp": 0.697901,
+   "mp_market": 0.734252,
+   "gavish_donoho": 0.038334,
+   "bai_ng": 0.099051,
+   "ahn_horenstein": 1.794433,
+   "onatski": 1.764992,
+   "parallel": 0.712577
+  },
+  "regret_90_paired": {
+   "variance_share": [
+    0.051146,
+    0.479268
+   ],
+   "kaiser": [
+    0.031026,
+    0.491587
+   ],
+   "mp": [
+    0.420096,
+    0.959542
+   ],
+   "mp_market": [
+    0.460161,
+    0.974472
+   ],
+   "gavish_donoho": [
+    -0.029764,
+    0.095061
+   ],
+   "bai_ng": [
+    -0.006753,
+    0.199226
+   ],
+   "ahn_horenstein": [
+    1.303118,
+    2.218565
+   ],
+   "onatski": [
+    1.20592,
+    2.222155
+   ],
+   "parallel": [
+    0.418507,
+    0.974286
+   ]
+  },
+  "decisions_at_kmax": {
+   "variance_share": 0,
+   "kaiser": 0,
+   "mp": 0,
+   "mp_market": 0,
+   "gavish_donoho": 406,
+   "bai_ng": 57,
+   "ahn_horenstein": 0,
+   "onatski": 0,
+   "parallel": 0
+  },
+  "n_decisions": 407,
+  "drawn_hollow": [
+   "gavish_donoho",
+   "bai_ng"
+  ]
+ },
+ "fig6_scaling": {
+  "source": "kfactors/results/derived/scaling.csv",
+  "value": "median wall-clock seconds per call (column median_s); spectrum-rule line = median of the eight rules' medians, band = their min and max",
+  "grid_A": {
+   "fixed": {
+    "n": 250
+   },
+   "varies": "p",
+   "sizes": [
+    50,
+    100,
+    250,
+    500,
+    1000,
+    2000
+   ],
+   "spectrum_rules_min_median_max": {
+    "50": [
+     0.000219,
+     0.000239,
+     0.00027
+    ],
+    "100": [
+     0.000421,
+     0.000441,
+     0.000457
+    ],
+    "250": [
+     0.001668,
+     0.001687,
+     0.0017
+    ],
+    "500": [
+     0.001885,
+     0.001915,
+     0.00195
+    ],
+    "1000": [
+     0.002194,
+     0.002234,
+     0.002293
+    ],
+    "2000": [
+     0.002832,
+     0.002851,
+     0.002871
+    ]
+   },
+   "spectrum_rules_by_rule": {
+    "variance_share": {
+     "50": 0.000238,
+     "100": 0.000444,
+     "250": 0.00168,
+     "500": 0.001919,
+     "1000": 0.002218,
+     "2000": 0.002832
+    },
+    "kaiser": {
+     "50": 0.000219,
+     "100": 0.000429,
+     "250": 0.00167,
+     "500": 0.001895,
+     "1000": 0.002194,
+     "2000": 0.002857
+    },
+    "mp": {
+     "50": 0.000239,
+     "100": 0.000421,
+     "250": 0.001682,
+     "500": 0.001897,
+     "1000": 0.002293,
+     "2000": 0.002851
+    },
+    "mp_market": {
+     "50": 0.000224,
+     "100": 0.000429,
+     "250": 0.001668,
+     "500": 0.001885,
+     "1000": 0.002253,
+     "2000": 0.002846
+    },
+    "gavish_donoho": {
+     "50": 0.000236,
+     "100": 0.000438,
+     "250": 0.001691,
+     "500": 0.00195,
+     "1000": 0.002238,
+     "2000": 0.002851
+    },
+    "bai_ng": {
+     "50": 0.000255,
+     "100": 0.000457,
+     "250": 0.001693,
+     "500": 0.00192,
+     "1000": 0.00223,
+     "2000": 0.002871
+    },
+    "ahn_horenstein": {
+     "50": 0.000245,
+     "100": 0.000444,
+     "250": 0.0017,
+     "500": 0.001916,
+     "1000": 0.002224,
+     "2000": 0.002849
+    },
+    "onatski": {
+     "50": 0.00027,
+     "100": 0.000451,
+     "250": 0.001695,
+     "500": 0.001914,
+     "1000": 0.00225,
+     "2000": 0.002856
+    }
+   },
+   "median_s": {
+    "parallel": {
+     "50": 0.038701,
+     "100": 0.089497,
+     "250": 0.294704,
+     "500": 0.321472,
+     "1000": 0.3855,
+     "2000": 0.522712
+    },
+    "report": {
+     "250": 8.10205,
+     "1000": 11.2477
+    },
+    "sklearn_variance_share": {
+     "50": 0.000838,
+     "100": 0.001836,
+     "250": 0.004264,
+     "500": 0.007945,
+     "1000": 0.012018,
+     "2000": 0.019999
+    },
+    "sklearn_mle": {
+     "50": 0.011683,
+     "100": 0.090593,
+     "250": 1.3834
+    },
+    "statsmodels_bai_ng": {
+     "50": 0.003162,
+     "100": 0.004297,
+     "250": 0.007441,
+     "500": 0.012119,
+     "1000": 0.018237,
+     "2000": 0.032091
+    },
+    "optht_threshold": {
+     "50": 0.003173,
+     "100": 0.003667,
+     "250": 0.00547,
+     "500": 0.00692,
+     "1000": 0.009042,
+     "2000": 0.013202
+    }
+   }
+  },
+  "grid_B": {
+   "fixed": {
+    "p": 250
+   },
+   "varies": "n",
+   "sizes": [
+    100,
+    250,
+    500,
+    1000,
+    2000
+   ],
+   "spectrum_rules_min_median_max": {
+    "100": [
+     0.000424,
+     0.000455,
+     0.000498
+    ],
+    "250": [
+     0.001668,
+     0.001687,
+     0.0017
+    ],
+    "500": [
+     0.001862,
+     0.001889,
+     0.0019
+    ],
+    "1000": [
+     0.002147,
+     0.002167,
+     0.002192
+    ],
+    "2000": [
+     0.002716,
+     0.00273,
+     0.002746
+    ]
+   },
+   "spectrum_rules_by_rule": {
+    "variance_share": {
+     "100": 0.000439,
+     "250": 0.00168,
+     "500": 0.001882,
+     "1000": 0.002162,
+     "2000": 0.002734
+    },
+    "kaiser": {
+     "100": 0.000424,
+     "250": 0.00167,
+     "500": 0.001862,
+     "1000": 0.002158,
+     "2000": 0.00273
+    },
+    "mp": {
+     "100": 0.000454,
+     "250": 0.001682,
+     "500": 0.001874,
+     "1000": 0.002165,
+     "2000": 0.00273
+    },
+    "mp_market": {
+     "100": 0.000444,
+     "250": 0.001668,
+     "500": 0.001891,
+     "1000": 0.002147,
+     "2000": 0.002721
+    },
+    "gavish_donoho": {
+     "100": 0.000464,
+     "250": 0.001691,
+     "500": 0.001887,
+     "1000": 0.002187,
+     "2000": 0.00273
+    },
+    "bai_ng": {
+     "100": 0.000455,
+     "250": 0.001693,
+     "500": 0.00189,
+     "1000": 0.00218,
+     "2000": 0.002746
+    },
+    "ahn_horenstein": {
+     "100": 0.000498,
+     "250": 0.0017,
+     "500": 0.001894,
+     "1000": 0.002169,
+     "2000": 0.002716
+    },
+    "onatski": {
+     "100": 0.000456,
+     "250": 0.001695,
+     "500": 0.0019,
+     "1000": 0.002192,
+     "2000": 0.002734
+    }
+   },
+   "median_s": {
+    "parallel": {
+     "100": 0.09058,
+     "250": 0.294704,
+     "500": 0.319867,
+     "1000": 0.383954,
+     "2000": 0.522531
+    },
+    "report": {
+     "250": 8.10205,
+     "1000": 17.3914
+    },
+    "sklearn_variance_share": {
+     "100": 0.001888,
+     "250": 0.004264,
+     "500": 0.007325,
+     "1000": 0.010392,
+     "2000": 0.017115
+    },
+    "sklearn_mle": {
+     "250": 1.3834,
+     "500": 1.39051,
+     "1000": 1.41294,
+     "2000": 1.43117
+    },
+    "statsmodels_bai_ng": {
+     "100": 0.004357,
+     "250": 0.007441,
+     "500": 0.011463,
+     "1000": 0.017013,
+     "2000": 0.031033
+    },
+    "optht_threshold": {
+     "100": 0.003712,
+     "250": 0.00547,
+     "500": 0.006604,
+     "1000": 0.00808,
+     "2000": 0.011935
+    }
+   }
+  },
+  "no_result": [
+   {
+    "method": "sklearn_mle",
+    "n": 250,
+    "p": 500
+   },
+   {
+    "method": "sklearn_mle",
+    "n": 250,
+    "p": 1000
+   },
+   {
+    "method": "sklearn_mle",
+    "n": 250,
+    "p": 2000
+   },
+   {
+    "method": "sklearn_mle",
+    "n": 100,
+    "p": 250
+   }
+  ]
+ }
+}
