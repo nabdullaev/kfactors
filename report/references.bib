@@ -1,0 +1,482 @@
+% references.bib for the kfactors report (HDDA course project, industrial track).
+%
+% Every journal entry below was checked against its Crossref record (title, authors, year,
+% journal, volume, issue, pages, DOI). A DOI is given only when Crossref returned it for that
+% exact paper. Software and data entries have no DOI (except skfolio, whose README gives one);
+% their URLs were opened and checked. The year of a software or data entry is the year of the
+% release or data version that was used; each such entry says where its year comes from.
+% Where sources disagree, the choice is stated in a comment next to the entry.
+% Use with natbib, e.g. \bibliographystyle{plainnat} (author-year, or numeric with
+% \PassOptionsToPackage{numbers}{natbib}) or abbrvnat. Every entry has a year, and the data
+% entry jkp_data (2026) prints differently from the paper jensen2023replication (2023).
+%
+% Which entry to cite where:
+%   selection rules ........ marchenko1967distribution, laloux1999noise, gavish2014optimal,
+%                            bai2002determining, ahn2013eigenvalue, onatski2010determining,
+%                            horn1965rationale, buja1992remarks, kunsch1989jackknife,
+%                            kaiser1960application, jolliffe2002principal
+%   simulation design ...... johnstone2001distribution, baik2005phase, bollerslev1986generalized
+%   uses / strategies ...... kozak2018interpreting, kozak2020shrinking, merton1972analytic,
+%                            avellaneda2010statistical, ledoit2004well
+%   evaluation ............. politis1994stationary, hansen2011model, mogstad2024inference,
+%                            bailey2012sharpe, bailey2014deflated, bailey2017probability
+%   data ................... jensen2023replication, jkp_data, french_data_library, binance_vision
+%   existing tools ......... pedregosa2011scikit, minka2000automatic, seabold2010statsmodels,
+%                            optht, horns, skfolio, arbitragelab
+%   software stack ......... harris2020array, virtanen2020scipy, mckinney2010data,
+%                            hunter2007matplotlib
+%   this project ........... kfactors2026
+
+% ---------------------------------------------------------------- selection rules
+
+@article{marchenko1967distribution,
+  author  = {Mar{\v{c}}enko, V. A. and Pastur, L. A.},
+  title   = {Distribution of eigenvalues for some sets of random matrices},
+  journal = {Mathematics of the USSR-Sbornik},
+  year    = {1967},
+  volume  = {1},
+  number  = {4},
+  pages   = {457--483},
+  doi     = {10.1070/SM1967v001n04ABEH001994}
+}
+
+@article{laloux1999noise,
+  author  = {Laloux, Laurent and Cizeau, Pierre and Bouchaud, Jean-Philippe and Potters, Marc},
+  title   = {Noise Dressing of Financial Correlation Matrices},
+  journal = {Physical Review Letters},
+  year    = {1999},
+  volume  = {83},
+  number  = {7},
+  pages   = {1467--1470},
+  doi     = {10.1103/PhysRevLett.83.1467}
+}
+
+@article{gavish2014optimal,
+  author  = {Gavish, Matan and Donoho, David L.},
+  title   = {The Optimal Hard Threshold for Singular Values is $4/\sqrt{3}$},
+  journal = {IEEE Transactions on Information Theory},
+  year    = {2014},
+  volume  = {60},
+  number  = {8},
+  pages   = {5040--5053},
+  doi     = {10.1109/TIT.2014.2323359}
+}
+
+@article{bai2002determining,
+  author  = {Bai, Jushan and Ng, Serena},
+  title   = {Determining the Number of Factors in Approximate Factor Models},
+  journal = {Econometrica},
+  year    = {2002},
+  volume  = {70},
+  number  = {1},
+  pages   = {191--221},
+  doi     = {10.1111/1468-0262.00273}
+}
+
+@article{ahn2013eigenvalue,
+  author  = {Ahn, Seung C. and Horenstein, Alex R.},
+  title   = {Eigenvalue Ratio Test for the Number of Factors},
+  journal = {Econometrica},
+  year    = {2013},
+  volume  = {81},
+  number  = {3},
+  pages   = {1203--1227},
+  doi     = {10.3982/ECTA8968}
+}
+
+@article{onatski2010determining,
+  author  = {Onatski, Alexei},
+  title   = {Determining the Number of Factors from Empirical Distribution of Eigenvalues},
+  journal = {Review of Economics and Statistics},
+  year    = {2010},
+  volume  = {92},
+  number  = {4},
+  pages   = {1004--1016},
+  doi     = {10.1162/REST_a_00043}
+}
+
+@article{horn1965rationale,
+  author  = {Horn, John L.},
+  title   = {A Rationale and Test for the Number of Factors in Factor Analysis},
+  journal = {Psychometrika},
+  year    = {1965},
+  volume  = {30},
+  number  = {2},
+  pages   = {179--185},
+  doi     = {10.1007/BF02289447}
+}
+
+@article{buja1992remarks,
+  author  = {Buja, Andreas and Eyuboglu, Nermin},
+  title   = {Remarks on Parallel Analysis},
+  journal = {Multivariate Behavioral Research},
+  year    = {1992},
+  volume  = {27},
+  number  = {4},
+  pages   = {509--540},
+  doi     = {10.1207/s15327906mbr2704_2}
+}
+
+@article{kunsch1989jackknife,
+  author  = {K{\"u}nsch, Hans R.},
+  title   = {The Jackknife and the Bootstrap for General Stationary Observations},
+  journal = {The Annals of Statistics},
+  year    = {1989},
+  volume  = {17},
+  number  = {3},
+  pages   = {1217--1241},
+  doi     = {10.1214/aos/1176347265}
+}
+
+@article{kaiser1960application,
+  author  = {Kaiser, Henry F.},
+  title   = {The Application of Electronic Computers to Factor Analysis},
+  journal = {Educational and Psychological Measurement},
+  year    = {1960},
+  volume  = {20},
+  number  = {1},
+  pages   = {141--151},
+  doi     = {10.1177/001316446002000116}
+}
+
+@book{jolliffe2002principal,
+  author    = {Jolliffe, I. T.},
+  title     = {Principal Component Analysis},
+  edition   = {2nd},
+  series    = {Springer Series in Statistics},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2002},
+  doi       = {10.1007/b98835},
+  note      = {Section 6.1.1 (cumulative percentage of total variation)}
+}
+
+% ---------------------------------------------------------------- random matrix theory used in the simulation design
+
+@article{johnstone2001distribution,
+  author  = {Johnstone, Iain M.},
+  title   = {On the distribution of the largest eigenvalue in principal components analysis},
+  journal = {The Annals of Statistics},
+  year    = {2001},
+  volume  = {29},
+  number  = {2},
+  pages   = {295--327},
+  doi     = {10.1214/aos/1009210544}
+}
+
+@article{baik2005phase,
+  author  = {Baik, Jinho and Ben Arous, G{\'e}rard and P{\'e}ch{\'e}, Sandrine},
+  title   = {Phase transition of the largest eigenvalue for nonnull complex sample covariance matrices},
+  journal = {The Annals of Probability},
+  year    = {2005},
+  volume  = {33},
+  number  = {5},
+  pages   = {1643--1697},
+  doi     = {10.1214/009117905000000233}
+}
+
+@article{bollerslev1986generalized,
+  author  = {Bollerslev, Tim},
+  title   = {Generalized autoregressive conditional heteroskedasticity},
+  journal = {Journal of Econometrics},
+  year    = {1986},
+  volume  = {31},
+  number  = {3},
+  pages   = {307--327},
+  doi     = {10.1016/0304-4076(86)90063-1}
+}
+
+% ---------------------------------------------------------------- uses of k: pricing, risk, trading
+
+@article{kozak2018interpreting,
+  author  = {Kozak, Serhiy and Nagel, Stefan and Santosh, Shrihari},
+  title   = {Interpreting Factor Models},
+  journal = {The Journal of Finance},
+  year    = {2018},
+  volume  = {73},
+  number  = {3},
+  pages   = {1183--1223},
+  doi     = {10.1111/jofi.12612}
+}
+
+@article{kozak2020shrinking,
+  author  = {Kozak, Serhiy and Nagel, Stefan and Santosh, Shrihari},
+  title   = {Shrinking the cross-section},
+  journal = {Journal of Financial Economics},
+  year    = {2020},
+  volume  = {135},
+  number  = {2},
+  pages   = {271--292},
+  doi     = {10.1016/j.jfineco.2019.06.008}
+}
+
+@article{merton1972analytic,
+  author  = {Merton, Robert C.},
+  title   = {An Analytic Derivation of the Efficient Portfolio Frontier},
+  journal = {The Journal of Financial and Quantitative Analysis},
+  year    = {1972},
+  volume  = {7},
+  number  = {4},
+  pages   = {1851--1872},
+  doi     = {10.2307/2329621}
+}
+
+@article{avellaneda2010statistical,
+  author  = {Avellaneda, Marco and Lee, Jeong-Hyun},
+  title   = {Statistical arbitrage in the {US} equities market},
+  journal = {Quantitative Finance},
+  year    = {2010},
+  volume  = {10},
+  number  = {7},
+  pages   = {761--782},
+  doi     = {10.1080/14697680903124632}
+}
+
+@article{ledoit2004well,
+  author  = {Ledoit, Olivier and Wolf, Michael},
+  title   = {A well-conditioned estimator for large-dimensional covariance matrices},
+  journal = {Journal of Multivariate Analysis},
+  year    = {2004},
+  volume  = {88},
+  number  = {2},
+  pages   = {365--411},
+  doi     = {10.1016/S0047-259X(03)00096-4}
+}
+
+% ---------------------------------------------------------------- evaluation and backtest statistics
+
+@article{politis1994stationary,
+  author  = {Politis, Dimitris N. and Romano, Joseph P.},
+  title   = {The Stationary Bootstrap},
+  journal = {Journal of the American Statistical Association},
+  year    = {1994},
+  volume  = {89},
+  number  = {428},
+  pages   = {1303--1313},
+  doi     = {10.1080/01621459.1994.10476870}
+}
+
+@article{hansen2011model,
+  author  = {Hansen, Peter R. and Lunde, Asger and Nason, James M.},
+  title   = {The Model Confidence Set},
+  journal = {Econometrica},
+  year    = {2011},
+  volume  = {79},
+  number  = {2},
+  pages   = {453--497},
+  doi     = {10.3982/ECTA5771}
+}
+
+% Crossref dates the online version 2023; volume 91, issue 1 is the 2024 print issue.
+@article{mogstad2024inference,
+  author  = {Mogstad, Magne and Romano, Joseph P. and Shaikh, Azeem M. and Wilhelm, Daniel},
+  title   = {Inference for Ranks with Applications to Mobility across Neighbourhoods and Academic Achievement across Countries},
+  journal = {The Review of Economic Studies},
+  year    = {2024},
+  volume  = {91},
+  number  = {1},
+  pages   = {476--518},
+  doi     = {10.1093/restud/rdad006}
+}
+
+@article{bailey2012sharpe,
+  author  = {Bailey, David H. and L{\'o}pez de Prado, Marcos},
+  title   = {The {S}harpe ratio efficient frontier},
+  journal = {The Journal of Risk},
+  year    = {2012},
+  volume  = {15},
+  number  = {2},
+  pages   = {3--44},
+  doi     = {10.21314/JOR.2012.255}
+}
+
+@article{bailey2014deflated,
+  author  = {Bailey, David H. and L{\'o}pez de Prado, Marcos},
+  title   = {The Deflated {S}harpe Ratio: Correcting for Selection Bias, Backtest Overfitting and Non-Normality},
+  journal = {The Journal of Portfolio Management},
+  year    = {2014},
+  volume  = {40},
+  number  = {5},
+  pages   = {94--107},
+  doi     = {10.3905/jpm.2014.40.5.094}
+}
+
+% Crossref record (DOI below) has the 2016 online date and no volume; volume 20(4), pages 39-69,
+% 2017 is the print issue (as listed by ResearchGate and by citing papers; not on Crossref).
+@article{bailey2017probability,
+  author  = {Bailey, David H. and Borwein, Jonathan and L{\'o}pez de Prado, Marcos and Zhu, Qiji Jim},
+  title   = {The probability of backtest overfitting},
+  journal = {The Journal of Computational Finance},
+  year    = {2017},
+  volume  = {20},
+  number  = {4},
+  pages   = {39--69},
+  doi     = {10.21314/JCF.2016.322}
+}
+
+% ---------------------------------------------------------------- data
+
+@article{jensen2023replication,
+  author  = {Jensen, Theis Ingerslev and Kelly, Bryan and Pedersen, Lasse Heje},
+  title   = {Is There a Replication Crisis in Finance?},
+  journal = {The Journal of Finance},
+  year    = {2023},
+  volume  = {78},
+  number  = {5},
+  pages   = {2465--2518},
+  doi     = {10.1111/jofi.13249}
+}
+
+% Year = the data release used: the jkpfactors.com update with data through December 2025,
+% published in 2026 (the panel ends 2025-12-31). The year also tells this data entry apart from
+% the paper jensen2023replication in author-year citations.
+@misc{jkp_data,
+  author       = {Jensen, Theis Ingerslev and Kelly, Bryan and Pedersen, Lasse Heje},
+  title        = {{JKP Global Factor Data}},
+  year         = {2026},
+  howpublished = {\url{https://jkpfactors.com}},
+  note         = {US, monthly, value-weighted (capped) factor returns, data through December 2025; licence CC BY-NC 4.0}
+}
+
+% Year = the data version used: the daily file with data through September 2026.
+@misc{french_data_library,
+  author       = {French, Kenneth R.},
+  title        = {{Data Library}},
+  year         = {2026},
+  howpublished = {\url{https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html}},
+  note         = {100 Portfolios Formed on Size and Book-to-Market (10 x 10), daily}
+}
+
+% Year = the version of the collection used, under the Binance Vision Dataset Terms version 1.0
+% (2026); the klines used cover June 2021 to December 2025.
+@misc{binance_vision,
+  author       = {{Binance}},
+  title        = {{Binance Data Collection}},
+  year         = {2026},
+  howpublished = {\url{https://data.binance.vision}},
+  note         = {Spot klines, daily, USDT pairs; licence CC BY-NC-SA 4.0 (Binance Vision Dataset Terms)}
+}
+
+% ---------------------------------------------------------------- existing tools (comparison table)
+
+@article{pedregosa2011scikit,
+  author  = {Pedregosa, Fabian and Varoquaux, Ga{\"e}l and Gramfort, Alexandre and Michel, Vincent and Thirion, Bertrand and Grisel, Olivier and Blondel, Mathieu and Prettenhofer, Peter and Weiss, Ron and Dubourg, Vincent and Vanderplas, Jake and Passos, Alexandre and Cournapeau, David and Brucher, Matthieu and Perrot, Matthieu and Duchesnay, {\'E}douard},
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  journal = {Journal of Machine Learning Research},
+  year    = {2011},
+  volume  = {12},
+  pages   = {2825--2830}
+}
+
+% Pages as in DBLP and the scikit-learn documentation; the ACM Digital Library reprint lists 577-583.
+@inproceedings{minka2000automatic,
+  author    = {Minka, Thomas P.},
+  title     = {Automatic Choice of Dimensionality for {PCA}},
+  booktitle = {Advances in Neural Information Processing Systems 13 (NIPS 2000)},
+  publisher = {MIT Press},
+  year      = {2000},
+  pages     = {598--604}
+}
+
+@inproceedings{seabold2010statsmodels,
+  author    = {Seabold, Skipper and Perktold, Josef},
+  title     = {Statsmodels: Econometric and Statistical Modeling with {P}ython},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  year      = {2010},
+  pages     = {92--96},
+  doi       = {10.25080/Majora-92bf1922-011}
+}
+
+% Year = PyPI release year of version 0.2.0 (the version installed in the kfactors .venv).
+@misc{optht,
+  author       = {Erichson, N. Benjamin and Dahdah, Steven},
+  title        = {optht: Optimal hard threshold for matrix denoising},
+  year         = {2021},
+  howpublished = {\url{https://github.com/erichson/optht}},
+  note         = {Python package, version 0.2.0}
+}
+
+% Year = PyPI release year of version 0.6.0 (the version whose metadata the tools table cites).
+@misc{horns,
+  author       = {Mathias, Sam},
+  title        = {Horns: {H}orn's parallel analysis in {P}ython},
+  year         = {2024},
+  howpublished = {\url{https://github.com/sammosummo/Horns}},
+  note         = {Python package, version 0.6.0}
+}
+
+% Authors, title, year and concept DOI as in the "Citation" section of the skfolio README; that
+% citation covers all versions. The code was read on the GitHub main branch, so no version is
+% pinned (skfolio is not a kfactors dependency).
+@misc{skfolio,
+  author       = {Delatte, Hugo and Nicolini, Carlo and Manzi, Matteo},
+  title        = {skfolio},
+  year         = {2026},
+  howpublished = {\url{https://github.com/skfolio/skfolio}},
+  doi          = {10.5281/zenodo.16148630},
+  note         = {Python library for portfolio optimization; class \texttt{DenoiseCovariance}}
+}
+
+% Author as in the PyPI metadata. Year = release 1.0.0 on PyPI; the GitHub master branch that
+% was read has not changed since the same year.
+@misc{arbitragelab,
+  author       = {{Hudson and Thames Quantitative Research}},
+  title        = {{ArbitrageLab}},
+  year         = {2024},
+  howpublished = {\url{https://github.com/hudson-and-thames/arbitragelab}},
+  note         = {Python library; class \texttt{PCAStrategy}}
+}
+
+% ---------------------------------------------------------------- software stack
+
+@article{harris2020array,
+  author  = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, St{\'e}fan J. and Gommers, Ralf and Virtanen, Pauli and Cournapeau, David and others},
+  title   = {Array programming with {NumPy}},
+  journal = {Nature},
+  year    = {2020},
+  volume  = {585},
+  number  = {7825},
+  pages   = {357--362},
+  doi     = {10.1038/s41586-020-2649-2}
+}
+
+@article{virtanen2020scipy,
+  author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E. and Haberland, Matt and Reddy, Tyler and Cournapeau, David and others},
+  title   = {{SciPy} 1.0: fundamental algorithms for scientific computing in {P}ython},
+  journal = {Nature Methods},
+  year    = {2020},
+  volume  = {17},
+  number  = {3},
+  pages   = {261--272},
+  doi     = {10.1038/s41592-019-0686-2}
+}
+
+@inproceedings{mckinney2010data,
+  author    = {McKinney, Wes},
+  title     = {Data Structures for Statistical Computing in {P}ython},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  year      = {2010},
+  pages     = {56--61},
+  doi       = {10.25080/Majora-92bf1922-00a}
+}
+
+@article{hunter2007matplotlib,
+  author  = {Hunter, John D.},
+  title   = {Matplotlib: A {2D} Graphics Environment},
+  journal = {Computing in Science \& Engineering},
+  year    = {2007},
+  volume  = {9},
+  number  = {3},
+  pages   = {90--95},
+  doi     = {10.1109/MCSE.2007.55}
+}
+
+% ---------------------------------------------------------------- this project (from the kfactors README citation block)
+
+@misc{kfactors2026,
+  author       = {Abdullaev, Nursultan and Farzalieva, Kamilla and Bariev, Adel},
+  title        = {kfactors: choosing the number of factors in high-dimensional financial panels},
+  year         = {2026},
+  howpublished = {\url{https://github.com/nabdullaev/kfactors}},
+  note         = {Version 0.1.0a1. Documentation: \url{https://nabdullaev.github.io/kfactors/}}
+}

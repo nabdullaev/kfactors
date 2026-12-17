@@ -1,0 +1,26 @@
+# Exact versions of the direct dependencies used to produce results/ (run on Python 3.11).
+# Wheels of every pin exist for Python 3.11, 3.12 and 3.13 (Linux, macOS, Windows).
+# Use it together with the editable install of the package, from the repository root:
+#   python -m venv .venv && source .venv/bin/activate
+#   python -m pip install -r requirements.txt
+#   python -m pip install -e .
+# pyproject.toml keeps looser version ranges for library users; "pip install -e ." leaves these
+# pins in place because they satisfy those ranges. The documentation build has its own pins in
+# docs/requirements.txt.
+
+# runtime
+numpy==2.4.6
+pandas==3.1.0
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+matplotlib==3.11.2
+PyYAML==6.0.3
+requests==2.34.2
+
+# tests and library baselines (the "dev" extra in pyproject.toml)
+pytest==9.2.0
+pytest-cov==7.1.0
+statsmodels==0.15.0
+optht==0.2.0
+ruff==0.17.3

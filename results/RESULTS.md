@@ -1,11 +1,13 @@
 # kfactors: results
 
 This document reports the benchmark results of kfactors: how well nine rules for the number of
-PCA factors `k` recover a known `k` in simulations, and what each rule's choice costs on real
-return panels for three uses (pricing, risk, trading). Every number below is read from the
-benchmark outputs in `results/` (or from the small scripts in `results/derived/`) of one run
-of the commands in Section 1. Independent plain-numpy replays reproduce the pricing and trading
-return series bit for bit (Section 1.6).
+PCA factors `k` recover a known `k` in simulations, what each rule's choice costs on real
+return panels for three uses (pricing, risk, trading), and how long each rule takes as the
+panel grows (Section 8). Every number below is read from the benchmark outputs in `results/`
+(or from the small scripts in `results/derived/`) of one run of the commands in Section 1; the
+runtime and scaling timings of Section 8 come from a separate run of
+`results/derived/scaling_benchmark.py`. Independent plain-numpy replays reproduce the pricing
+and trading return series bit for bit (Section 1.6).
 
 The project tested three hypotheses:
 
@@ -16,7 +18,10 @@ The project tested three hypotheses:
 
 Short answers (details in Section 6): H1 holds. H2 holds clearly for pricing and weakly for
 risk; the trading test does not inform H2 because no `k >= 1` works after costs. H3 is not
-supported in the form tested here.
+supported in the form tested here. Choosing `k` from the past part of the use's own k-curve,
+with no look-ahead in that choice, beat `report()`'s recommended rule in all seven real-data
+tests, but not the best `k` in hindsight, nor (in pricing and risk) the best rule picked in
+hindsight; in trading it settles on `k` = 0, which still loses (Section 5.4).
 
 None of the results is a claim of alpha or of investable performance (see Section 7).
 
@@ -29,7 +34,8 @@ None of the results is a claim of alpha or of investable performance (see Sectio
 5. [Can simple statistics pick the rule? (H3)](#5-can-simple-statistics-pick-the-rule-h3)
 6. [Answers to H1-H3](#6-answers-to-h1-h3)
 7. [Limitations](#7-limitations)
-8. [File index and how to reproduce](#8-file-index-and-how-to-reproduce)
+8. [Runtime and scaling of the rules](#8-runtime-and-scaling-of-the-rules)
+9. [File index and how to reproduce](#9-file-index-and-how-to-reproduce)
 
 ## 1. What was run
 
@@ -38,9 +44,9 @@ None of the results is a claim of alpha or of investable performance (see Sectio
 | item | value |
 |---|---|
 | package | `kfactors 0.1.0a1`, editable install from this repository |
-| commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/`, `tests/` and `configs/` are unchanged relative to it |
+| commit | `96a1ff1ebbfbbc092a41ddbd771138fd0645d574`; `src/` and `configs/` are unchanged relative to it; `tests/` adds `test_download_data.py` (4 offline tests of `scripts/download_data.py`) and `test_forward_k.py` (Section 5.4) |
 | code fingerprint | `kfactors.bench.code_fingerprint()` = `3a662884ef74f0b467cd` (SHA-256 over every `.py` file of the package; part of every bench cache key) |
-| tests (CI on this commit) | `ruff check` clean; `pytest`: 1,092 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.08%, on Python 3.11, 3.12 and 3.13; the same suite passes against the built wheel |
+| tests | CI on the final code: `ruff check` clean; `pytest`: 1,115 passed, 8 skipped, 3 deselected (network and slow tests), coverage 95.22%, on Python 3.11, 3.12 and 3.13; the built-wheel job skips the 23 tests of the repository scripts (`test_download_data.py`, 4; `test_forward_k.py`, 19, Section 5.4) and gives 1,092 passed, 31 skipped. At commit `96a1ff1` (the benchmark run) CI gave 1,092 passed, 8 skipped, 3 deselected, coverage 95.08% |
 | configs | `configs/default.yaml`, sha256 `85697e02e674d753e802b72d89bfbd6b75a59ef9566896db6b84a69c5e8db3b3`; `configs/statarb_sensitivity.yaml`, sha256 `9e951fe266fec74aa5f1d7e6c6116ff3d58d3fdbc639bbe8a3d8e7c514d47b5b`; resolved copies in `results/config_resolved_{sim,real}.json` and `results/statarb_sensitivity/config_resolved_real.json` |
 | seed | 0 (per-design simulation seeds, bootstrap indices and the `parallel` rule are all derived from it) |
 | Python and libraries | Python 3.11.14; numpy 2.4.6, pandas 3.1.0, scipy 1.17.1, scikit-learn 1.9.1, joblib 1.6.0, matplotlib 3.11.2, PyYAML 6.0.3, requests 2.34.2 (`.venv`) |
@@ -62,6 +68,7 @@ instead of reading `results/cache/`; the market data come from the download cach
 .venv/bin/python results/derived/spectrum_rolling.py configs/default.yaml results/derived
 .venv/bin/python results/derived/h3_useful.py results/derived results
 .venv/bin/python results/derived/trading_design_check.py results/statarb_sensitivity results/derived
+.venv/bin/python results/derived/forward_k.py
 # independent replays (Section 1.6)
 .venv/bin/python results/derived/replay_jkp.py
 .venv/bin/python results/derived/replay_statarb.py --rules
@@ -81,6 +88,7 @@ directory). The bench logs of this run are `results/bench.log` (the `sim` and `r
 | `bench real`, `default.yaml` | 3 min 11 s (bench: 190.8 s) | 3 panels, 7 experiments, 0 failed, 0 skipped |
 | `bench real`, `statarb_sensitivity.yaml` | 3 min 13 s (bench: 192.5 s) | 1 panel, 6 experiments, 0 failed, 0 skipped |
 | derived tables | 8 s | the five table scripts; re-running them reproduces their outputs byte for byte |
+| forward test | 5 s | `forward_k.py` (Section 5.4); re-running it reproduces its outputs byte for byte |
 | replays | JKP 6 s; stat-arb 97 s (main, 50 columns) and about 3 min (design check, 96 columns) | single process |
 
 ### 1.4 Data
@@ -633,6 +641,67 @@ Pooled over the seven experiments (`results/leaderboard.md`, "All experiments"),
 rates are: `bai_ng` 3/7, `gavish_donoho` 2/7, `kaiser` 2/7, `variance_share` 2/7, every
 detection rule 0/7.
 
+### 5.4 Choosing k from the past part of the k-curve (forward test)
+
+The oracle `k` of Sections 3 and 5.3 is chosen in hindsight on the period it is scored on. This
+section checks whether a `k` chosen from the *past* part of the use's own k-curve holds up on
+later data. `results/derived/forward_k.py` reads the saved fixed-`k` return series of every
+experiment (`returns.csv`; the benchmark is not re-run). At every decision date the forward rule
+takes the fixed `k` with the best metric on the returns realised up to that date (expanding
+window from the first test row; exact ties go to the smaller `k`), holds it for the next holding
+period and earns the saved return of that fixed-`k` strategy over it. A decision at row `t` sees
+rows `<= t`, as in the engine; the script checks this against the dates of every decision. The
+forward rule starts after a warm-up of 60 months (pricing), 252 days (risk) or 180 days
+(trading), and every comparison below is on exactly its holding rows. The oracle `k` here is the
+best fixed `k` on those rows, in hindsight. Intervals are 90%, from the same paired bootstrap as
+the k-curves. Sources: `results/derived/forward_k.{csv,md}`, `forward_k_paths.csv` (the chosen
+`k` at every decision).
+
+| use / experiment | forward | oracle k: metric (same rows) | regret [90%] | forward - onatski [90%] | forward - best rule in hindsight [90%] | chosen k: median [IQR], switches |
+|---|---|---|---|---|---|---|
+| pricing, w240 | 1.570 | 38: 1.663 | +0.093 [-0.006, +0.191] | +1.571 [+1.055, +2.057] | gavish_donoho: -0.035 [-0.149, +0.080] | 38 [28, 38], 15 of 346 |
+| pricing, w120 | 1.507 | 33: 1.673 | +0.166 [+0.018, +0.341] | +1.296 [+0.901, +1.697] | gavish_donoho: -0.065 [-0.245, +0.095] | 33 [26, 36], 30 of 346 |
+| pricing, w240, 10 bps | 1.344 | 38: 1.518 | +0.174 [+0.042, +0.307] | +1.371 [+0.849, +1.874] | gavish_donoho: -0.106 [-0.253, +0.038] | 31 [28, 38], 29 of 346 |
+| pricing, w120, 10 bps | 1.166 | 18: 1.374 | +0.208 [+0.113, +0.306] | +1.002 [+0.604, +1.388] | kaiser: -0.139 [-0.250, -0.027] | 18 [18, 23], 46 of 346 |
+| risk, minvar w126 | 9.02% | 7: 8.99% | +0.02 [-0.01, +0.05] | +0.44 [+0.31, +0.57] | gavish_donoho: -0.03 [-0.07, +0.02] | 4 [4, 7], 11 of 739 |
+| trading, statarb w60 | -0.115 | 0: -0.041 | +0.073 [-0.019, +0.192] | +0.856 [+0.143, +1.545] | onatski: +0.856 [+0.143, +1.545] | 0 [0, 0], 5 of 1,277 |
+| trading, statarb w90 | -0.242 | 0: -0.242 | 0 (identical to `k` = 0) | +1.128 [+0.390, +1.873] | mp: +1.019 [+0.306, +1.726] | 0 [0, 0], 0 of 1,277 |
+
+Units are net Sharpe ratio for pricing and trading and annualised volatility (points) for risk.
+Differences are signed so that a positive number means the forward rule is better (for risk:
+lower volatility). Regret = metric of the oracle `k` minus metric of the forward rule.
+
+* **Against `report()`'s recommended rule** (`onatski`), the forward rule is better in all 7
+  tests, and every interval excludes 0. It is also better than the best *detection* rule of each
+  test (intervals exclude 0) in the four pricing and the two trading tests; in risk it ties
+  `mp_market` (+0.04 [-0.01, +0.11] points).
+* **Against the best `k` in hindsight**, it loses 0.09-0.21 Sharpe units in pricing (the interval
+  excludes 0 in three of the four tests) and is within 0.02 volatility points in risk. Its chosen
+  `k` sits in the region the hindsight k-curves point to: pricing medians 18-38, and 75-94% of the
+  pricing decisions fall in the full-sample oracle set. In risk the median is 4, outside the
+  oracle set {7, 8, 9, 11} and just below the flat part of the volatility curve (about 5 to 15,
+  Section 3.3); from 2001 on it chose `k` = 5-8, and over the scored rows it ends within 0.02
+  volatility points of the best `k`.
+* **Against the best rule picked in hindsight**, it is not better in any pricing or risk test, and
+  it is worse at w120 with 10 bps (kaiser, interval excludes 0). Picking that rule needs
+  hindsight; the forward rule does not.
+* **Trading.** The forward rule settles on `k` = 0 (no hedge), the best fixed `k` of these rows,
+  but its net Sharpe ratio is still negative: it does not make the strategy work.
+* **Robustness.** Trailing windows (60 or 120 months for pricing, 252 or 1,260 days for risk, 90 or
+  365 days for trading) switch `k` more often and do worse than the expanding window in all 7
+  tests; they still beat `onatski`, with intervals excluding 0 in 12 of the 14 runs (not with the
+  90-day trailing window in either trading test). Dropping the last known row changes little.
+* **Switching costs are not in the saved returns.** When the forward rule switches `k`, the saved
+  net return of the new `k` charges the turnover from that strategy's own previous book, not from
+  the book that was held. The weights are not saved, so this cost is unknown; a worst-case bound
+  of 2 x cost per switch lowers the net Sharpe ratio from 1.344 to 1.137 (w240, 10 bps) and from
+  1.166 to 0.873 (w120, 10 bps).
+
+The test removes look-ahead only from the choice of `k`. The JKP fixed-`k` returns still use
+factor signs known afterwards (Section 7); the `k` grids, `kmax`, windows, strategies and
+warm-up were chosen after the full-sample k-curves had been seen; and there is no correction for
+multiple testing across the 7 tests and 9 rules.
+
 ## 6. Answers to H1-H3
 
 **H1: no rule is always right, even when the true k is known. Supported.** The best rule
@@ -668,9 +737,12 @@ the rule from seven diagnostics does not generalise across design families (MAE 
 useful `k` differed across the three use/panel pairs (H2), one recommendation per panel may not
 fit every use of that panel; this is an argument, not a measured result, since no panel was
 tested under more than one use. The results suggest checking the k-curve of the intended use on
-past data rather than trusting a detection rule; whether a `k` chosen this way holds up out of
-sample was not tested here. `report()` is useful as a description of how stable each rule's
-`k` is.
+past data rather than trusting a detection rule. A forward test that chooses `k` without
+look-ahead (Section 5.4) supports this in part: choosing `k` from the past part of the use's own
+k-curve beat `onatski` in all 7 tests and the best detection rule in 6 of 7, but it did not beat
+the best rule picked in hindsight in pricing or risk, lost 0.09-0.21 Sharpe units to the best `k`
+in hindsight in pricing, and did not make the trading strategy profitable. `report()` is useful as a
+description of how stable each rule's `k` is.
 
 ## 7. Limitations
 
@@ -694,9 +766,11 @@ sample was not tested here. `report()` is useful as a description of how stable 
 * **Use and panel are confounded.** Each use is tested on one panel only (pricing on JKP
   monthly factors, risk on French daily portfolios, trading on Binance daily coins), so
   differences between uses cannot be separated from differences between panels.
-* **No forward test of choosing k from a k-curve.** The oracle `k` is chosen in hindsight on
-  the same period it is scored on. No experiment chose `k` from a k-curve on past data and then
-  checked it on later data.
+* **The oracle `k` is chosen in hindsight** on the same period it is scored on. The forward test
+  of Section 5.4 chooses `k` from past data only, but it removes look-ahead only from the choice
+  of `k`: the JKP signs are still ex post, the design (grids, `kmax`, windows, strategies,
+  warm-up) was fixed after the full-sample k-curves had been seen, and switching costs are only
+  bounded, not charged.
 * **Risk test.** One dataset of 100 already diversified portfolios, one window (126 days), the
   diagonal residual only, and weights held constant between 21-day rebalancing dates (the
   implied re-balancing is not charged; costs are 0 in this experiment anyway).
@@ -720,17 +794,106 @@ sample was not tested here. `report()` is useful as a description of how stable 
   (non-commercial). Cite Jensen, Kelly and Pedersen (2023), the Kenneth R. French Data Library
   and Binance Vision.
 
-## 8. File index and how to reproduce
+## 8. Runtime and scaling of the rules
+
+How long does one call take as the panel grows? `results/derived/scaling_benchmark.py` times the
+library on simulated panels. This is a separate run from the commands of Section 1.2, with
+the same package code (code fingerprint `3a662884ef74f0b467cd`, as in Section 1.1). Sources:
+`results/derived/scaling.csv` (every cell with median, min and max) and `scaling.md` (full
+tables and the environment).
+
+| item | value |
+|---|---|
+| panels | `kfactors.sim.simulate(SimSpec(n, p, k=4, regime="pervasive", noise="gauss"), random_state=0)`: 4 strong factors plus Gaussian noise. Grid A: n = 250 rows (observations), p = 50, 100, 250, 500, 1000, 2000 columns (series). Grid B: p = 250, n = 100, 250, 500, 1000, 2000. |
+| methods | the nine rules via `select_k(X, rule, random_state=0)` with default settings (`kmax = 20`, correlation matrix; `parallel` uses 100 shuffled copies); `report(X)` with default settings (all nine rules plus 200 bootstrap re-draws) at 250 x 250, 250 x 1000 and 1000 x 250 only; the four baselines in `kfactors.baselines` (`sklearn_variance_share`, `sklearn_mle`, `statsmodels_bai_ng`, `optht_threshold`). `horns_parallel` was not timed because the optional package `horns` is not installed. |
+| timing | wall clock of the call only (the simulation is not timed), garbage collector off, one warm-up call, then the median of 5 calls. A cell whose warm-up call took at least 2 s keeps it as the first sample and gets at most 60 s: `report` at 1000 x 250 has 3 calls, every other cell has 5. |
+| machine | Apple M4 Pro, 14 cores, 48 GB RAM, macOS 26.7.3. numpy uses Apple Accelerate for linear algebra; its thread count was not pinned and is not reported by `threadpoolctl`. 1-minute load average: 1.57 at the start, 1.25 at the end. |
+| versions | Python 3.11.14; kfactors 0.1.0a1, numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1, statsmodels 0.15.0, optht 0.2.0, pandas 3.1.0 |
+| run | 133 method x size cells on 10 sizes: 129 timed, 4 not applicable (below). The timing loop took 211 s. `scaling.csv` lists the shared 250 x 250 size under both grids (147 rows). |
+
+Median time per call at the largest sizes, and the fitted scaling exponent: the slope of log
+time on log size over the sizes from 250 up (four sizes per grid). Exponent 1 means that twice
+the size takes twice the time. Exponent 0.25 means that 8 times the size takes about 1.7 times
+the time. These are slopes over 250-2,000 only, not general growth rates. For the kfactors
+rules the smaller side of the panel stays at 250 in this range, so the eigen-decomposition is a
+fixed cost and only the Gram product grows; for much wider or longer panels their time becomes
+proportional to the larger side.
+
+| method | n = 250, p = 2000 | exponent in p | n = 2000, p = 250 | exponent in n |
+|---|---|---|---|---|
+| the eight spectrum rules (all except `parallel`) | 2.83-2.87 ms | 0.25-0.26 | 2.72-2.75 ms | 0.22-0.23 |
+| `parallel` | 523 ms | 0.27 | 523 ms | 0.27 |
+| `report` (1) | 11.2 s (p = 1000) | 0.24 | 17.4 s (n = 1000) | 0.55 |
+| `sklearn_variance_share` | 20.0 ms | 0.73 | 17.1 ms | 0.65 |
+| `sklearn_mle` | no result (p > n) | n/a (2) | 1.43 s | 0.02 |
+| `statsmodels_bai_ng` | 32.1 ms | 0.69 | 31.0 ms | 0.68 |
+| `optht_threshold` | 13.2 ms | 0.42 | 11.9 ms | 0.37 |
+
+(1) `report` was timed at three sizes only (8.10 s at 250 x 250), so each of its exponents
+rests on two sizes and is a rough slope.
+
+(2) `sklearn_mle` runs only where p <= n, so grid A has a single size with p >= 250. Over
+p = 50, 100 and 250 (n = 250) its slope is 2.97: the time grows with about the cube of p.
+
+Figure: `results/derived/scaling.png` (vector version `scaling.pdf`, 11 inches wide, for
+slides). It shows the median time per call against p (left) and against n (right) on log-log
+axes. The eight spectrum rules are drawn as one line because their times overlap.
+`results/derived/scaling_report.pdf` is the same figure 5.5 inches wide, with the legend below,
+for a single-column report page.
+
+Reproduce (absolute times depend on the machine and on its load):
+
+```bash
+.venv/bin/python results/derived/scaling_benchmark.py results/derived           # times every cell, about 3.5 min
+.venv/bin/python results/derived/scaling_benchmark.py results/derived --replot  # redraws the figures from scaling.csv only
+```
+
+Reading:
+
+* **The eight spectrum rules are cheap, and they all cost the same.** Each one computes one
+  eigenvalue spectrum, and it does so on the smaller side of the panel. So about 3 ms is enough
+  even for 2,000 series or 2,000 days in this timing run. The per-call times recorded inside the
+  simulation run (`results/sim/raw.csv`, column `seconds`, 8 jobs at once) are higher at
+  250 x 625 (median `onatski` 4.55 ms, `mp` 4.50 ms, `parallel` 555 ms); the cause was not
+  profiled. Making the panel 8 times wider or longer (250 to 2,000)
+  makes a call only about 1.7 times slower. The time jumps between 100 and 250 because there the
+  smaller side itself grows. Above 250 the smaller side stays at 250, so the eigen-decomposition
+  costs the same and only the Gram product grows. At the largest sizes these
+  rules are 4-11 times faster than the three baselines that ran at every size, and the
+  baselines' times grow faster (exponents 0.37-0.73).
+* **Resampling is where the time goes.** `parallel` computes the spectrum again for 100 shuffled
+  copies of the panel. It is 160-200 times slower than a spectrum rule (0.04-0.52 s). `report`
+  runs every rule on the panel and on 200 bootstrap re-draws. It takes 8.1-17.4 s per call,
+  about 4,800-8,000 spectrum-rule calls. It grows faster with more rows than with more
+  columns (17.4 s at 1000 x 250 against 11.2 s at 250 x 1000). The cause of that difference
+  was not profiled.
+* **What fails when p > n: only scikit-learn's `sklearn_mle`.** When there are more series than
+  observations, it gives no answer (4 of the 10 sizes: 250 x 500, 250 x 1000, 250 x 2000 and
+  100 x 250). With p = 250 series (grid B) it takes about 1.4 s at every n, 520-820 times a
+  spectrum rule. With n = 250 it grows steeply with p: 11.7 ms at p = 50, 90.6 ms at p = 100
+  and 1.38 s at p = 250, about the cube of p on these three sizes (twice the series, about 8
+  times the time; footnote 2). Every kfactors rule and the other three baselines ran at every
+  size, up to p = 8n; `report` ran at all three sizes it was timed at (up to p = 4n).
+* The timed calls did real work. At 250 x 250 (true k = 4), seven of the nine rules, `report`,
+  `statsmodels_bai_ng` and `optht_threshold` return 4. `variance_share` and `kaiser` stop at the
+  cap of 20, `sklearn_variance_share` returns 90 (the over-counting of Section 2), and
+  `sklearn_mle` returns 5. This benchmark measures time only; it does not score accuracy.
+
+## 9. File index and how to reproduce
 
 ### Reproduce
 
-1. Install: `python -m venv .venv && .venv/bin/python -m pip install -e ".[dev]"` (Python >= 3.11).
-2. Data: the first `bench real` call downloads the public data into `~/.cache/kfactors` (JKP
-   about 3 MB, French about 16 MB, Binance about 19,000 monthly files). Binance downloads use
-   32 parallel requests, set by `args.n_jobs` in the panel config; `--n-jobs` does not affect
-   downloads. Compare the cache with Section 1.4 (`manifest.json` records every
-   file's SHA-256) to make sure the data are the same; the panel fingerprints in
-   `results/real/<panel>/panel.json` must match.
+The full step-by-step guide is the README section "Reproduce the results"; in short:
+
+1. Install the pinned environment (README step 1): `python3.11 -m venv .venv`, then
+   `.venv/bin/python -m pip install -r requirements.txt` and `.venv/bin/python -m pip install -e .`.
+2. Data (README step 3): `.venv/bin/python scripts/download_data.py` downloads what is missing
+   into `~/.cache/kfactors` (JKP about 3 MB, French about 16 MB, Binance about 19,000 monthly
+   files) and then checks it; `scripts/download_data.py --check` only checks and never
+   downloads. The check compares every file with the cache's `manifest.json` (SHA-256 and size)
+   and compares the file hashes and the panel fingerprints with Section 1.4 (the fingerprints
+   are also in `results/real/<panel>/panel.json`). A later update by a publisher shows up as
+   `DIFFERS`.
 3. Run the commands of Section 1.2. With the same data, seed and library versions the outputs
    are deterministic; `--n-jobs` does not change them.
 4. Check: `replay_jkp.py` and `replay_statarb.py` print the largest difference from the bench
@@ -766,9 +929,19 @@ sample was not tested here. `report()` is useful as a description of how stable 
   * `spectrum_rolling.py` -> `spectrum_rolling.csv`, `spectrum_rolling_summary.csv`;
   * `h3_useful.py` -> `h3_useful.csv`, `h3_useful_summary.csv`;
   * `trading_design_check.py` -> `trading_design_check.csv`, `trading_design_check_lag.csv`;
+  * `forward_k.py` -> `forward_k.csv`, `forward_k_paths.csv`, `forward_k.md` (Section 5.4);
   * `replay_jkp.py` -> `replay_jkp.csv`; `replay_statarb.py` -> `replay_statarb.csv`,
-    `replay_statarb_design_check.csv`.
+    `replay_statarb_design_check.csv`;
+  * `scaling_benchmark.py` -> `scaling.csv`, `scaling.md`, `scaling.png`, `scaling.pdf`,
+    `scaling_report.pdf` (Section 8; timings, so not byte-reproducible).
 * `results/cache/`, `results/statarb_sensitivity/cache/`: bench caches (git-ignored).
+* `report/` (repository root, not under `results/`): a kit of figures and LaTeX tables prepared
+  for the project report, built from the files above (the submitted report draws its own
+  figures). `report/figures/make_report_figures.py` ->
+  `fig1`-`fig6` (PDF), `figure_numbers.json`, `preview/*.png`;
+  `report/tables/make_report_tables.py` -> `tab_*.tex`. `report/README.md` lists the input
+  files of every output; both scripts are deterministic and need no data download.
 
 Figures: simulation heatmaps `results/sim/heatmap{,_mae}.png`; spectra, rolling `k` and
-`report()` plots in `results/real/<panel>/`; k-curves in `.../experiments/<experiment>/kcurve.png`.
+`report()` plots in `results/real/<panel>/`; k-curves in `.../experiments/<experiment>/kcurve.png`;
+runtime and scaling `results/derived/scaling.{png,pdf}` (report size: `scaling_report.pdf`).

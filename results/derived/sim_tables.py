@@ -4,13 +4,14 @@ Usage: python sim_tables.py <results_dir> <outdir>
 """
 import json
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from kfactors.report import calibrate_decision_table, load_decision_table, recommend
 from kfactors.bench.sim_bench import DIAG_KEYS
+from kfactors.report import calibrate_decision_table, load_decision_table, recommend
 
 res, outdir = Path(sys.argv[1]), Path(sys.argv[2])
 outdir.mkdir(parents=True, exist_ok=True)
@@ -73,7 +74,6 @@ pack = score(pick(packaged))
 # leave-one-family-out: refit on the other families with the same options, predict held-out
 cols = ["design", "rep", "rule", "k_hat", "k_true", "family"] + feats
 lofo_labels = pd.Series(index=panels.index, dtype=object)
-import warnings
 for fam in sorted(panels["family"].unique()):
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")

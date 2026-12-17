@@ -3,21 +3,26 @@ window of the real-data benchmark (same decision grid/universe as rolling_k.csv)
 
 Usage: python spectrum_rolling.py <repo>/configs/default.yaml <outdir>
 """
+import dataclasses
 import sys
 from pathlib import Path
 
-import numpy as np
 import pandas as pd
 
-from kfactors.bench import load_config, _merge
-from kfactors.bench.real_bench import (_nan_cumsum, _row_range, _walkforward_config, load_panel,
-                                       window_universe)
+from kfactors.bench import _merge, load_config
+from kfactors.bench.real_bench import (
+    _nan_cumsum,
+    _row_range,
+    _walkforward_config,
+    load_panel,
+    window_universe,
+)
 from kfactors.plots import spectrum_edges
 from kfactors.utils import eigvals_desc, preprocess
-import dataclasses
 
 cfg = load_config(sys.argv[1])
-outdir = Path(sys.argv[2]); outdir.mkdir(parents=True, exist_ok=True)
+outdir = Path(sys.argv[2])
+outdir.mkdir(parents=True, exist_ok=True)
 rc, seed = cfg["real"], cfg["seed"]
 rows_all = []
 for pc in rc["panels"]:
